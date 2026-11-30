@@ -1,3 +1,6 @@
+
 openai
 flask
 gunicorn
+requests
+python-dotenv
