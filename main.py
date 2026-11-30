@@ -1,7 +1,8 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
+from openai import OpenAI
 import os
 
 app = FastAPI(
@@ -17,8 +18,7 @@ def home():
 def health():
     return {
         "status": "online",
-        "assistant": "MUZAFFAR AI",
-        "message": "Server ishlayapti!"
+        "assistant": "MUZAFFAR AI"
     }
 
 class ChatRequest(BaseModel):
@@ -26,8 +26,47 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    return {
-        "assistant": "MUZAFFAR AI",
-        "message": "Xabaringiz qabul qilindi: " + request.message,
-        "status": "success"
-    }
+    api_key = os.getenv("OPENAI_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=500,
+            detail="OpenAI API kaliti topilmadi"
+        )
+
+    try:
+        client = OpenAI(api_key=api_key)
+
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Sen MUZAFFAR AI nomli aqlli "
+                        "shaxsiy yordamchisan. "
+                        "Foydalanuvchiga o'zbek tilida "
+                        "samimiy va foydali javob ber."
+                    )
+                },
+                {
+                    "role": "user",
+                    "content": request.message
+                }
+            ]
+        )
+
+        answer = response.choices[0].message.content
+
+        return {
+            "assistant": "MUZAFFAR AI",
+            "message": answer,
+            "status": "success"
+        }
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail="AI serverida xatolik yuz berdi: " + str(e)
+        )
+
