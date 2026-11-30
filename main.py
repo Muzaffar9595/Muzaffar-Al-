@@ -14,6 +14,7 @@ app = FastAPI(
 
 BASE_DIR = Path(__file__).resolve().parent
 
+
 @app.get("/")
 def home():
     index_file = BASE_DIR / "index.html"
@@ -25,6 +26,7 @@ def home():
         "<h1>MUZAFFAR AI</h1><p>Server ishlayapti!</p>"
     )
 
+
 @app.get("/health")
 def health():
     return {
@@ -32,8 +34,10 @@ def health():
         "assistant": "MUZAFFAR AI"
     }
 
+
 class ChatRequest(BaseModel):
     message: str
+
 
 @app.post("/chat")
 def chat(request: ChatRequest):
@@ -79,13 +83,11 @@ def chat(request: ChatRequest):
         answer = response.choices[0].message.content
 
         return {
-            "assistant": "MUZAFFAR AI",
-            "message": answer,
-            "status": "success"
+            "reply": answer
         }
 
-    except Exception:
+    except Exception as e:
         raise HTTPException(
             status_code=500,
-            detail="AI xizmatida xatolik yuz berdi. API kaliti va serverni tekshiring."
+            detail=str(e)
         )
