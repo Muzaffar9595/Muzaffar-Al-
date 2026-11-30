@@ -9,38 +9,21 @@
 
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   background: #101827;
   color: white;
   font-family: Arial, sans-serif;
 }
-
 header {
   text-align: center;
   padding: 25px 10px;
   background: #172b45;
   border-bottom: 2px solid #168ee8;
 }
-
-header h1 {
-  color: #40c5ff;
-  font-size: 30px;
-}
-
-main {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 15px;
-}
-
-.panel {
-  background: #192a40;
-  padding: 18px;
-  border-radius: 16px;
-}
-
+header h1 { color: #40c5ff; font-size: 30px; }
+main { max-width: 650px; margin: 25px auto; padding: 15px; }
+.panel { background: #192a40; padding: 18px; border-radius: 16px; }
 #chat {
   height: 350px;
   overflow-y: auto;
@@ -48,24 +31,17 @@ main {
   background: #101c2c;
   border-radius: 12px;
 }
-
 .message {
   padding: 12px;
   margin: 10px 0;
   border-radius: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
-
 .user { background: #14558a; }
 .ai { background: #30445d; }
-
-.input-area {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
-}
-
+.input-area { display: flex; gap: 8px; margin-top: 15px; }
 input {
   width: 100%;
   min-width: 0;
@@ -74,7 +50,6 @@ input {
   border-radius: 10px;
   font-size: 16px;
 }
-
 button {
   padding: 13px 16px;
   border: none;
@@ -82,26 +57,21 @@ button {
   background: #078ee8;
   color: white;
   font-size: 15px;
+  cursor: pointer;
   margin-top: 8px;
 }
-
+button:disabled { opacity: .5; }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
 }
-
-footer {
-  text-align: center;
-  color: #9db1c8;
-  padding: 20px;
-}
+footer { text-align: center; color: #9db1c8; padding: 20px; }
 </style>
 </head>
 
 <body>
-
 <header>
 <h1>MUZAFFAR AI</h1>
 <p>Shaxsiy sun’iy intellekt yordamchingiz</p>
@@ -109,20 +79,16 @@ footer {
 
 <main>
 <div class="panel">
-
 <h3>Assalomu alaykum!</h3>
 <p>Men MUZAFFAR AI yordamchisiman.</p>
 
 <div id="chat">
-<div class="message ai">
-Assalomu alaykum! Sizga qanday yordam bera olaman?
-</div>
+<div class="message ai">Assalomu alaykum! Sizga qanday yordam bera olaman?</div>
 </div>
 
 <div class="input-area">
-<input id="question"
-placeholder="Savolingizni yozing...">
-<button onclick="sendMessage()">Yuborish</button>
+<input id="question" placeholder="Savolingizni yozing...">
+<button id="sendButton" onclick="sendMessage()">Yuborish</button>
 </div>
 
 <div class="actions">
@@ -130,13 +96,10 @@ placeholder="Savolingizni yozing...">
 <button onclick="readAnswer()">🔊 Ovozli javob</button>
 <button onclick="clearChat()">🗑 Tozalash</button>
 </div>
-
 </div>
 </main>
 
-<footer>
-MUZAFFAR AI © 2026
-</footer>
+<footer>MUZAFFAR AI © 2026</footer>
 
 <script>
 const chat = document.getElementById("chat");
@@ -149,38 +112,51 @@ function addMessage(text, type) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-function sendMessage() {
+async function sendMessage() {
   const input = document.getElementById("question");
+  const button = document.getElementById("sendButton");
   const q = input.value.trim();
 
-  if (!q) return;
+  if (!q || button.disabled) return;
 
   addMessage(q, "user");
   input.value = "";
+  button.disabled = true;
 
-  let answer =
-    "Savolingiz qabul qilindi. Haqiqiy sun’iy intellekt javoblari uchun server ulanishi kerak.";
+  const loading = document.createElement("div");
+  loading.className = "message ai";
+  loading.textContent = "MUZAFFAR AI javob tayyorlamoqda...";
+  chat.appendChild(loading);
+  chat.scrollTop = chat.scrollHeight;
 
-  if (/salom|assalomu/i.test(q)) {
-    answer = "Va alaykum assalom! MUZAFFAR AI sizga yordam berishga tayyor.";
-  }
-  else if (/isming/i.test(q)) {
-    answer = "Mening ismim MUZAFFAR AI!";
-  }
-  else if (/global trade/i.test(q)) {
-    answer = "Global Trade UZ xalqaro savdo va xizmatlar platformasi.";
-  }
-  else if (/rahmat/i.test(q)) {
-    answer = "Arzimaydi! Sizga yordam berishdan mamnunman.";
-  }
+  try {
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: q })
+    });
 
-  addMessage(answer, "ai");
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Serverda xatolik yuz berdi");
+    }
+
+    loading.textContent = data.reply || "Javob bo‘sh qaytdi.";
+
+  } catch (error) {
+    loading.textContent = "Xatolik: " + error.message;
+  } finally {
+    button.disabled = false;
+    chat.scrollTop = chat.scrollHeight;
+  }
 }
 
 function startVoice() {
-  const Speech =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+  const Speech = window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
 
   if (!Speech) {
     alert("Brauzer ovozli tanishni qo‘llab-quvvatlamaydi.");
@@ -201,7 +177,6 @@ function startVoice() {
 
 function readAnswer() {
   const messages = document.querySelectorAll(".ai");
-
   if (!messages.length) return;
 
   speechSynthesis.cancel();
@@ -219,14 +194,9 @@ function clearChat() {
   addMessage("Assalomu alaykum! Men MUZAFFAR AI.", "ai");
 }
 
-document.getElementById("question")
-.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    sendMessage();
-  }
+document.getElementById("question").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
 });
 </script>
-
 </body>
-  </html>
-  
+</html>
