@@ -22,9 +22,7 @@ def home():
     if index_file.exists():
         return FileResponse(str(index_file))
 
-    return HTMLResponse(
-        "<h1>MUZAFFAR AI</h1><p>Server ishlayapti!</p>"
-    )
+    return HTMLResponse("<h1>MUZAFFAR AI</h1>")
 
 
 @app.get("/health")
@@ -41,12 +39,12 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GROQ_API_KEY")
 
     if not api_key:
         raise HTTPException(
             status_code=500,
-            detail="OPENAI_API_KEY sozlanmagan"
+            detail="GROQ_API_KEY sozlanmagan"
         )
 
     if not request.message.strip():
@@ -56,21 +54,23 @@ def chat(request: ChatRequest):
         )
 
     try:
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1"
+        )
 
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="llama-3.3-70b-versatile",
             messages=[
                 {
                     "role": "system",
                     "content": (
-                        "Sen MUZAFFAR AI nomli kuchli "
-                        "shaxsiy sun'iy intellekt yordamchisisan. "
+                        "Sen MUZAFFAR AI nomli shaxsiy "
+                        "sun'iy intellekt yordamchisisan. "
                         "O'zbek tilida javob ber. "
-                        "Savollarga aniq, tushunarli va foydali "
-                        "javoblar ber. Foydalanuvchiga "
-                        "dasturlash, biznes, ta'lim, "
-                        "texnologiya va kundalik masalalarda yordam ber."
+                        "Savollarga aniq va tushunarli "
+                        "javob ber. Dasturlash, biznes, "
+                        "ta'lim va texnologiyada yordam ber."
                     )
                 },
                 {
@@ -82,9 +82,7 @@ def chat(request: ChatRequest):
 
         answer = response.choices[0].message.content
 
-        return {
-            "reply": answer
-        }
+        return {"reply": answer}
 
     except Exception as e:
         raise HTTPException(
