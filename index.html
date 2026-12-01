@@ -9,21 +9,38 @@
 
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #101827;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
   text-align: center;
   padding: 25px 10px;
   background: #172b45;
   border-bottom: 2px solid #168ee8;
 }
-header h1 { color: #40c5ff; font-size: 30px; }
-main { max-width: 650px; margin: 25px auto; padding: 15px; }
-.panel { background: #192a40; padding: 18px; border-radius: 16px; }
+
+header h1 {
+  color: #40c5ff;
+  font-size: 30px;
+}
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.panel {
+  background: #192a40;
+  padding: 18px;
+  border-radius: 16px;
+}
+
 #chat {
   height: 350px;
   overflow-y: auto;
@@ -31,6 +48,7 @@ main { max-width: 650px; margin: 25px auto; padding: 15px; }
   background: #101c2c;
   border-radius: 12px;
 }
+
 .message {
   padding: 12px;
   margin: 10px 0;
@@ -39,9 +57,16 @@ main { max-width: 650px; margin: 25px auto; padding: 15px; }
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+
 .user { background: #14558a; }
 .ai { background: #30445d; }
-.input-area { display: flex; gap: 8px; margin-top: 15px; }
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
 input {
   width: 100%;
   min-width: 0;
@@ -50,6 +75,7 @@ input {
   border-radius: 10px;
   font-size: 16px;
 }
+
 button {
   padding: 13px 16px;
   border: none;
@@ -60,18 +86,26 @@ button {
   cursor: pointer;
   margin-top: 8px;
 }
+
 button:disabled { opacity: .5; }
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
 }
-footer { text-align: center; color: #9db1c8; padding: 20px; }
+
+footer {
+  text-align: center;
+  color: #9db1c8;
+  padding: 20px;
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <h1>MUZAFFAR AI</h1>
 <p>Shaxsiy sun’iy intellekt yordamchingiz</p>
@@ -79,11 +113,14 @@ footer { text-align: center; color: #9db1c8; padding: 20px; }
 
 <main>
 <div class="panel">
+
 <h3>Assalomu alaykum!</h3>
 <p>Men MUZAFFAR AI yordamchisiman.</p>
 
 <div id="chat">
-<div class="message ai">Assalomu alaykum! Sizga qanday yordam bera olaman?</div>
+<div class="message ai">
+Assalomu alaykum! Sizga qanday yordam bera olaman?
+</div>
 </div>
 
 <div class="input-area">
@@ -96,12 +133,17 @@ footer { text-align: center; color: #9db1c8; padding: 20px; }
 <button onclick="readAnswer()">🔊 Ovozli javob</button>
 <button onclick="clearChat()">🗑 Tozalash</button>
 </div>
+
 </div>
 </main>
 
 <footer>MUZAFFAR AI © 2026</footer>
 
 <script>
+
+// RENDER SERVER MANZILI
+const API_URL = "https://muzaffar-ai-new.onrender.com";
+
 const chat = document.getElementById("chat");
 
 function addMessage(text, type) {
@@ -127,24 +169,37 @@ async function sendMessage() {
   loading.className = "message ai";
   loading.textContent = "MUZAFFAR AI javob tayyorlamoqda...";
   chat.appendChild(loading);
-  chat.scrollTop = chat.scrollHeight;
 
   try {
-    const response = await fetch("/chat", {
+    const response = await fetch(API_URL + "/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ message: q })
+      body: JSON.stringify({
+        message: q
+      })
     });
+
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+      throw new Error(
+        "Server JSON javob bermadi. Render serverini tekshiring."
+      );
+    }
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.detail || "Serverda xatolik yuz berdi");
+      throw new Error(
+        data.detail || data.error || "Serverda xatolik yuz berdi"
+      );
     }
 
-    loading.textContent = data.reply || "Javob bo‘sh qaytdi.";
+    loading.textContent =
+      data.reply || data.response || data.answer ||
+      "Javob bo‘sh qaytdi.";
 
   } catch (error) {
     loading.textContent = "Xatolik: " + error.message;
@@ -156,7 +211,7 @@ async function sendMessage() {
 
 function startVoice() {
   const Speech = window.SpeechRecognition ||
-                window.webkitSpeechRecognition;
+                 window.webkitSpeechRecognition;
 
   if (!Speech) {
     alert("Brauzer ovozli tanishni qo‘llab-quvvatlamaydi.");
@@ -172,11 +227,16 @@ function startVoice() {
     sendMessage();
   };
 
+  recognition.onerror = function() {
+    alert("Ovoz tanishda xatolik. Qayta urinib ko‘ring.");
+  };
+
   recognition.start();
 }
 
 function readAnswer() {
   const messages = document.querySelectorAll(".ai");
+
   if (!messages.length) return;
 
   speechSynthesis.cancel();
@@ -194,9 +254,13 @@ function clearChat() {
   addMessage("Assalomu alaykum! Men MUZAFFAR AI.", "ai");
 }
 
-document.getElementById("question").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") sendMessage();
-});
+document.getElementById("question").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") sendMessage();
+  }
+);
+
 </script>
 </body>
 </html>
