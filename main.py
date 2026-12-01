@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 from openai import OpenAI
@@ -9,7 +10,20 @@ import os
 app = FastAPI(
     title="MUZAFFAR AI",
     description="Shaxsiy sun'iy intellekt yordamchisi",
-    version="1.0.0"
+    version="2.0.0"
+)
+
+# GitHub Pages va mahalliy saytga ruxsat
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://muzaffar9595.github.io",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -22,14 +36,16 @@ def home():
     if index_file.exists():
         return FileResponse(str(index_file))
 
-    return HTMLResponse("<h1>MUZAFFAR AI</h1>")
+    return HTMLResponse("<h1>MUZAFFAR AI Server Online</h1>")
 
 
 @app.get("/health")
 def health():
     return {
         "status": "online",
-        "assistant": "MUZAFFAR AI"
+        "assistant": "MUZAFFAR AI",
+        "chat": "/chat",
+        "model": "openai/gpt-oss-120b"
     }
 
 
@@ -39,53 +55,74 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 def chat(request: ChatRequest):
+
     api_key = os.getenv("GROQ_API_KEY")
 
     if not api_key:
         raise HTTPException(
             status_code=500,
-            detail="GROQ_API_KEY sozlanmagan"
+            detail="GROQ_API_KEY Render sozlamalarida topilmadi"
         )
 
-    if not request.message.strip():
+    message = request.message.strip()
+
+    if not message:
         raise HTTPException(
             status_code=400,
-            detail="Xabar bo'sh bo'lmasligi kerak"
+            detail="Savol bo'sh bo'lmasligi kerak"
         )
 
     try:
         client = OpenAI(
             api_key=api_key,
-            base_url="https://api.groq.com/openai/v1"
+            base_url="https://api.groq.com/openai/v1",
+            timeout=60.0,
+            max_retries=1
         )
 
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {
                     "role": "system",
                     "content": (
                         "Sen MUZAFFAR AI nomli shaxsiy "
                         "sun'iy intellekt yordamchisisan. "
-                        "O'zbek tilida javob ber. "
-                        "Savollarga aniq va tushunarli "
-                        "javob ber. Dasturlash, biznes, "
-                        "ta'lim va texnologiyada yordam ber."
+                        "Doimo o'zbek tilida javob ber. "
+                        "Savollarga aniq, tushunarli va "
+                        "foydali javob ber. "
+                        "Dasturlash, biznes, ta'lim, "
+                        "texnologiya va kundalik hayotda yordam ber."
                     )
                 },
                 {
                     "role": "user",
-                    "content": request.message
+                    "content": message
                 }
             ]
         )
 
         answer = response.choices[0].message.content
 
-        return {"reply": answer}
+        if not answer:
+            raise HTTPException(
+                status_code=502,
+                detail="AI javobi bo'sh qaytdi"
+            )
+
+        return {
+            "reply": answer,
+            "assistant": "MUZAFFAR AI",
+            "status": "success"
+        }
+
+    except HTTPException:
+        raise
 
     except Exception as e:
+        print("MUZAFFAR AI ERROR:", str(e))
+
         raise HTTPException(
-            status_code=500,
-            detail=str(e)
+            status_code=502,
+            detail="AI xizmatida xatolik: " + str(e)
         )
