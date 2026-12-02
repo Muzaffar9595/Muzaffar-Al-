@@ -14,12 +14,14 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from docx import Document
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment
 import os
 
 app = FastAPI(
     title="MUZAFFAR AI",
     description="Shaxsiy sun'iy intellekt yordamchisi",
-    version="3.0.0"
+    version="4.0.0"
 )
 
 app.add_middleware(
@@ -40,10 +42,8 @@ BASE_DIR = Path(__file__).resolve().parent
 @app.get("/")
 def home():
     index_file = BASE_DIR / "index.html"
-
     if index_file.exists():
         return FileResponse(str(index_file))
-
     return HTMLResponse("<h1>MUZAFFAR AI Server Online</h1>")
 
 
@@ -52,10 +52,12 @@ def health():
     return {
         "status": "online",
         "assistant": "MUZAFFAR AI",
+        "version": "4.0.0",
         "chat": "/chat",
         "pdf": "/pdf",
-        "convert": "/convert-to-pdf",
-        "model": "openai/gpt-oss-120b"
+        "docx": "/docx",
+        "xlsx": "/xlsx",
+        "convert": "/convert-to-pdf"
     }
 
 
@@ -66,6 +68,17 @@ class ChatRequest(BaseModel):
 class PDFRequest(BaseModel):
     title: str = "MUZAFFAR AI hujjati"
     content: str
+
+
+class DOCXRequest(BaseModel):
+    title: str = "MUZAFFAR AI hujjati"
+    content: str
+
+
+class ExcelRequest(BaseModel):
+    title: str = "MUZAFFAR AI hisoboti"
+    headers: list[str]
+    rows: list[list[str | int | float]]
 
 
 def create_pdf(title, content):
@@ -81,8 +94,8 @@ def create_pdf(title, content):
     )
 
     styles = getSampleStyleSheet()
-
     font_name = "Helvetica"
+
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
     if os.path.exists(font_path):
@@ -115,31 +128,22 @@ def create_pdf(title, content):
 
     for line in content.splitlines():
         if line.strip():
-            story.append(
-                Paragraph(escape(line), body_style)
-            )
+            story.append(Paragraph(escape(line), body_style))
         else:
             story.append(Spacer(1, 8))
 
     doc.build(story)
     buffer.seek(0)
-
     return buffer
 
 
 @app.post("/pdf")
 def generate_pdf(request: PDFRequest):
     if not request.content.strip():
-        raise HTTPException(
-            status_code=400,
-            detail="PDF uchun matn kiritilmadi"
-        )
+        raise HTTPException(400, "PDF uchun matn kiritilmadi")
 
     try:
-        pdf_file = create_pdf(
-            request.title,
-            request.content
-        )
+        pdf_file = create_pdf(request.title, request.content)
 
         return StreamingResponse(
             pdf_file,
@@ -149,19 +153,110 @@ def generate_pdf(request: PDFRequest):
                 'attachment; filename="muzaffar_ai.pdf"'
             }
         )
-
     except Exception as e:
         print("PDF ERROR:", str(e))
-        raise HTTPException(
-            status_code=500,
-            detail="PDF yaratishda xatolik yuz berdi"
+        raise HTTPException(500, "PDF yaratishda xatolik yuz berdi")
+
+
+@app.post("/docx")
+def generate_docx(request: DOCXRequest):
+    if not request.content.strip():
+        raise HTTPException(400, "Word uchun matn kiritilmadi")
+
+    try:
+        document = Document()
+        document.add_heading(request.title, level=1)
+
+        for line in request.content.splitlines():
+            document.add_paragraph(line)
+
+        buffer = BytesIO()
+        document.save(buffer)
+        buffer.seek(0)
+
+        return StreamingResponse(
+            buffer,
+            media_type=(
+                "application/vnd.openxmlformats-officedocument."
+                "wordprocessingml.document"
+            ),
+            headers={
+                "Content-Disposition":
+                'attachment; filename="muzaffar_ai.docx"'
+            }
         )
+    except Exception as e:
+        print("DOCX ERROR:", str(e))
+        raise HTTPException(500, "Word yaratishda xatolik yuz berdi")
+
+
+@app.post("/xlsx")
+def generate_excel(request: ExcelRequest):
+    if not request.headers:
+        raise HTTPException(400, "Excel ustunlari kiritilmadi")
+
+    if len(request.headers) > 100:
+        raise HTTPException(400, "Ustunlar soni juda ko'p")
+
+    if len(request.rows) > 10000:
+        raise HTTPException(400, "Qatorlar soni juda ko'p")
+
+    if any(len(row) != len(request.headers) for row in request.rows):
+        raise HTTPException(
+            400,
+            "Har bir qatorda ustunlar soni bir xil bo'lishi kerak"
+        )
+
+    try:
+        workbook = Workbook()
+        sheet = workbook.active
+        sheet.title = "MUZAFFAR AI"
+
+        sheet.append(request.headers)
+
+        for cell in sheet[1]:
+            cell.font = Font(bold=True, color="FFFFFF")
+            cell.fill = PatternFill(
+                start_color="17365D",
+                end_color="17365D",
+                fill_type="solid"
+            )
+            cell.alignment = Alignment(horizontal="center")
+
+        for row in request.rows:
+            sheet.append(row)
+
+        for column in sheet.columns:
+            max_length = max(
+                len(str(cell.value or ""))
+                for cell in column
+            )
+            sheet.column_dimensions[
+                column[0].column_letter
+            ].width = min(max_length + 4, 45)
+
+        buffer = BytesIO()
+        workbook.save(buffer)
+        buffer.seek(0)
+
+        return StreamingResponse(
+            buffer,
+            media_type=(
+                "application/vnd.openxmlformats-officedocument."
+                "spreadsheetml.sheet"
+            ),
+            headers={
+                "Content-Disposition":
+                'attachment; filename="muzaffar_ai.xlsx"'
+            }
+        )
+    except Exception as e:
+        print("EXCEL ERROR:", str(e))
+        raise HTTPException(500, "Excel yaratishda xatolik yuz berdi")
 
 
 @app.post("/convert-to-pdf")
-async def convert_to_pdf(
-    file: UploadFile = File(...)
-):
+async def convert_to_pdf(file: UploadFile = File(...)):
     filename = (file.filename or "").lower()
 
     try:
@@ -178,15 +273,12 @@ async def convert_to_pdf(
 
         else:
             raise HTTPException(
-                status_code=400,
-                detail="Faqat DOCX va TXT fayllar qabul qilinadi"
+                400,
+                "Faqat DOCX va TXT fayllar qabul qilinadi"
             )
 
         if not content.strip():
-            raise HTTPException(
-                status_code=400,
-                detail="Hujjat ichida matn topilmadi"
-            )
+            raise HTTPException(400, "Hujjat ichida matn topilmadi")
 
         pdf_file = create_pdf(
             "MUZAFFAR AI - " + Path(filename).stem,
@@ -204,33 +296,28 @@ async def convert_to_pdf(
 
     except HTTPException:
         raise
-
     except Exception as e:
         print("CONVERSION ERROR:", str(e))
         raise HTTPException(
-            status_code=500,
-            detail="Hujjatni PDFga aylantirishda xatolik yuz berdi"
+            500,
+            "Hujjatni PDFga aylantirishda xatolik yuz berdi"
         )
 
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-
     api_key = os.getenv("GROQ_API_KEY")
 
     if not api_key:
         raise HTTPException(
-            status_code=500,
-            detail="GROQ_API_KEY Render sozlamalarida topilmadi"
+            500,
+            "GROQ_API_KEY Render sozlamalarida topilmadi"
         )
 
     message = request.message.strip()
 
     if not message:
-        raise HTTPException(
-            status_code=400,
-            detail="Savol bo'sh bo'lmasligi kerak"
-        )
+        raise HTTPException(400, "Savol bo'sh bo'lmasligi kerak")
 
     try:
         client = OpenAI(
@@ -246,13 +333,15 @@ def chat(request: ChatRequest):
                 {
                     "role": "system",
                     "content": (
-                        "Sen MUZAFFAR AI nomli shaxsiy "
-                        "sun'iy intellekt yordamchisisan. "
+                        "Sen MUZAFFAR AI nomli shaxsiy sun'iy "
+                        "intellekt yordamchisisan. "
                         "Doimo o'zbek tilida javob ber. "
-                        "Savollarga aniq, tushunarli va "
-                        "foydali javob ber. "
-                        "Dasturlash, biznes, ta'lim, "
-                        "texnologiya va kundalik hayotda yordam ber."
+                        "Savollarga aniq, tushunarli va foydali "
+                        "javob ber. Dasturlash, biznes, ta'lim, "
+                        "texnologiya va kundalik hayotda yordam ber. "
+                        "PDF, Word yoki Excel yaratish so'ralganda "
+                        "tegishli xizmat mavjudligini tushuntir. "
+                        "Fayl yaratildi deb yolg'on aytma."
                     )
                 },
                 {
@@ -265,10 +354,7 @@ def chat(request: ChatRequest):
         answer = response.choices[0].message.content
 
         if not answer:
-            raise HTTPException(
-                status_code=502,
-                detail="AI javobi bo'sh qaytdi"
-            )
+            raise HTTPException(502, "AI javobi bo'sh qaytdi")
 
         return {
             "reply": answer,
@@ -278,11 +364,9 @@ def chat(request: ChatRequest):
 
     except HTTPException:
         raise
-
     except Exception as e:
         print("MUZAFFAR AI ERROR:", str(e))
-
         raise HTTPException(
-            status_code=502,
-            detail="AI xizmatida xatolik: " + str(e)
+            502,
+            "AI xizmatida xatolik: " + str(e)
         )
