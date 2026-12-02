@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -11,7 +10,7 @@
 body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
 header{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#172b45,#075b91);border-bottom:2px solid #168ee8}
 header h1{color:#40c5ff;font-size:32px;margin:5px}
-.owner{font-size:13px;color:#c5ddf2;margin-top:12px}
+.owner{font-size:14px;color:#c5ddf2;margin-top:12px}
 main{max-width:950px;margin:20px auto;padding:12px}
 .panel{background:#192a40;padding:18px;border-radius:16px;margin-bottom:18px}
 h2{color:#40c5ff;font-size:21px}
@@ -23,205 +22,214 @@ button:disabled{opacity:.5}
 .user{background:#14558a}
 .ai{background:#30445d}
 .input-area{display:flex;gap:8px;margin-top:12px}
+.input-area input{flex:1;min-width:0}
 .input-area button{margin:0}
 .actions,.categories{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .category{background:#263d59;border:1px solid #41617f}
 .category.active{background:#078ee8}
-.services{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
-.service{background:#243b56;border:1px solid #385875;border-radius:9px;padding:12px;text-align:left;cursor:pointer;color:white}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.service{background:#243b56;border:1px solid #385875;border-radius:9px;padding:12px;text-align:left;cursor:pointer;color:white;margin:0}
 .service:hover{background:#075b91}
 .service small{display:block;color:#b5cee6;margin-top:5px}
 .stats{color:#9dc8e8;font-size:13px}
+.empty{padding:15px;background:#101c2c;border-radius:10px;color:#ffd27a;margin-top:12px}
 footer{text-align:center;color:#9db1c8;padding:22px}
-@media(min-width:650px){.services{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:650px){.services{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.input-area{flex-direction:column}.input-area button{width:100%}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>MUZAFFAR AI</h1>
 <p>Shaxsiy sun’iy intellekt yordamchingiz</p>
 <div class="owner">Loyiha rahbari: <b>Muhammadiev Muzaffar Yuldoshivech</b></div>
 </header>
-
 <main>
-<div class="panel">
+<section class="panel">
 <h2>Assalomu alaykum!</h2>
 <p>Men MUZAFFAR AI yordamchisiman. Sizga 300 ta xizmat yo‘nalishida yordam berishga tayyorman.</p>
 <p class="stats">15 ta yo‘nalish | 300 ta xizmat | AI yordamchi</p>
-</div>
-
-<div class="panel">
+</section>
+<section class="panel" id="chatPanel">
 <h2>🤖 MUZAFFAR AI — Chat</h2>
-<div id="chat">
-<div class="message ai">Assalomu alaykum! Men MUZAFFAR AI. Savolingizni yozing yoki xizmatlar katalogidan yo‘nalish tanlang.</div>
-</div>
+<div id="chat"><div class="message ai">Assalomu alaykum! Men MUZAFFAR AI. Savolingizni yozing yoki xizmatlar katalogidan yo‘nalish tanlang.</div></div>
 <div class="input-area">
-<input id="question" placeholder="Savolingizni yozing...">
-<button id="sendButton" onclick="sendMessage()">Yuborish</button>
+<input id="question" placeholder="Savolingizni yozing..." autocomplete="off">
+<button id="sendButton" type="button">Yuborish</button>
 </div>
 <div class="actions">
-<button onclick="startVoice()">🎤 Ovozli savol</button>
-<button onclick="readAnswer()">🔊 Ovozli javob</button>
-<button onclick="clearChat()">🗑 Tozalash</button>
+<button id="voiceButton" type="button">🎤 Ovozli savol</button>
+<button id="readButton" type="button">🔊 Ovozli javob</button>
+<button id="clearButton" type="button">🗑 Tozalash</button>
 </div>
-</div>
-
-<div class="panel">
+</section>
+<section class="panel" id="catalogPanel">
 <h2>🌍 300 ta xizmat katalogi</h2>
 <p>Xizmatni qidiring yoki kategoriyani tanlang.</p>
-<input id="search" placeholder="Xizmat nomini qidiring..." oninput="renderServices()">
+<input id="search" placeholder="Xizmat nomini qidiring..." autocomplete="off">
 <div id="categories" class="categories"></div>
 <p class="stats" id="count"></p>
 <div id="services" class="services"></div>
-</div>
-
-<div class="panel">
+<div id="emptyMessage" class="empty" hidden>Bu so‘z bo‘yicha xizmat topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</div>
+</section>
+<section class="panel">
 <h2>👤 Loyiha rahbari</h2>
 <p><b>Muhammadiev Muzaffar Yuldoshivech</b></p>
 <p>MUZAFFAR AI — ko‘p yo‘nalishli sun’iy intellekt platformasi.</p>
-</div>
+</section>
 </main>
-
 <footer>MUZAFFAR AI © 2026<br>Barcha huquqlar himoyalangan.</footer>
 
 <script>
+"use strict";
 const API_URL="https://muzaffar-ai-new.onrender.com";
-const chat=document.getElementById("chat");
 
-const catalog=[
-["🤖 AI VA AXBOROT",[
-"Umumiy savol-javob","Matn yozish","Matn tahrirlash","Tarjima qilish","Maqola tayyorlash","Reja tuzish","G‘oya ishlab chiqish","Tahlil qilish","Ma’lumot izlash","Xulosa tayyorlash","Taqdimot tayyorlash","Nutq yozish","Intervyuga tayyorgarlik","Savolnoma tuzish","Hisobot yozish","E’lon tayyorlash","Reklama matni","Ijtimoiy tarmoq matni","Loyiha tavsifi","Shaxsiy maslahat"]],
-["📚 TA’LIM",[
-"Universitet tanlash","Kollej tanlash","Maktab fanlari","Matematika","Fizika","Kimyo","Biologiya","Tarix","Geografiya","Ingliz tili","Nemis tili","Rus tili","IELTS tayyorgarlik","Test tayyorlash","Imtihonga tayyorgarlik","Referat yozish","Kurs ishi rejasi","Diplom ishi rejasi","Onlayn ta’lim","Stipendiya izlash"]],
-["💼 ISH VA KARYERA",[
-"Ish qidirish","Xorijda ish","Germaniyada ish","Zavod ishchilari","Qurilish ishchilari","Qo‘riqchilik ishlari","Ombor ishlari","Haydovchilik ishlari","Mehmonxona ishlari","Restoran ishlari","Ish beruvchiga murojaat","CV tayyorlash","Rezyume tarjimasi","Motivatsion xat","Ish suhbatiga tayyorgarlik","Mehnat shartnomasi","Maosh tahlili","Kasb tanlash","Masofaviy ish","Karyera rejalashtirish"]],
-["✈️ MIGRATSIYA VA VIZA",[
-"Germaniya vizasi","Polsha vizasi","AQSH vizasi","Kanada vizasi","Turkiya vizasi","Shengen vizasi","Talaba vizasi","Ish vizasi","Sayyohlik vizasi","Taklifnoma maslahati","Hujjatlar ro‘yxati","Viza anketasi","Elchixonaga murojaat","Viza suhbatiga tayyorgarlik","O‘qish migratsiyasi","Ish migratsiyasi","Doimiy yashash","Oilaviy birlashish","Pasport masalalari","Migratsiya maslahatlari"]],
-["🏢 BIZNES",[
-"Biznes reja","Biznes g‘oya","Kichik biznes","Startap loyihasi","Kompaniya ochish","Tadbirkorlik maslahati","Bozor tahlili","Raqobatchilar tahlili","Mijoz topish","Marketing strategiyasi","Reklama strategiyasi","Savdo strategiyasi","Franshiza maslahati","Investor topish","Hamkor topish","Biznes taqdimoti","Xarajatlar hisobi","Daromad prognozi","Biznesni rivojlantirish","Eksport biznesi"]],
-["🌐 SAVDO VA HAMKORLIK",[
-"Import maslahati","Eksport maslahati","Xitoydan mahsulot","Turkiyadan mahsulot","Yevropaga eksport","Xalqaro yetkazib berish","Alibaba savdosi","Ulgurji savdo","Chakana savdo","Yetkazib beruvchi topish","Xaridor topish","Savdo shartnomasi","Mahsulot katalogi","Narx taklifi","Logistika","Bojxona maslahati","Tashqi savdo","Savdo muzokarasi","Xalqaro hamkorlik","Mahsulotni bozorga chiqarish"]],
-["⚖️ HUQUQIY XIZMATLAR",[
-"Mehnat huquqi","Fuqarolik huquqi","Shartnoma tahlili","Ijara shartnomasi","Oldi-sotdi shartnomasi","Ariza tayyorlash","Shikoyat tayyorlash","Da’vo arizasi","Ishonchnoma maslahati","Meros masalalari","Oilaviy huquq","Nikoh masalalari","Ajrim masalalari","Iste’molchi huquqi","Tadbirkorlik huquqi","Soliq huquqi","Ma’muriy masalalar","Sudga tayyorgarlik","Hujjatlarni tushuntirish","Huquqiy ma’lumot"]],
-["💰 MOLIYA VA IQTISOD",[
-"Shaxsiy budjet","Oila budjeti","Biznes budjeti","Kredit hisoblash","Kredit taqqoslash","Foiz hisoblash","To‘lov jadvali","Daromad hisoblash","Xarajatlar tahlili","Jamg‘arma rejasi","Investitsiya asoslari","Valyuta ma’lumoti","Soliq hisobi","Buxgalteriya asoslari","Moliyaviy hisobot","Tannarx hisoblash","Foyda hisoblash","Zarar tahlili","Pul oqimi rejasi","Moliyaviy savodxonlik"]],
-["🏗 QURILISH",[
-"Suvoq ishlari","G‘isht terish","Beton ishlari","Armatura ishlari","Payvandlash","Bo‘yoq ishlari","Elektr montaj","Santexnika","Tom yopish","Pol yotqizish","Kafel terish","Gipsokarton","Qurilish smetasi","Qurilish materiallari","Uy loyihasi","Ta’mirlash rejasi","Qurilishni rejalash","Muhandislik maslahati","Texnika xavfsizligi","Qurilish ishiga ishchi topish"]],
-["🌱 QISHLOQ XO‘JALIGI",[
-"Dehqonchilik","Chorvachilik","Parrandachilik","Issiqxona tashkil etish","Tomchilatib sug‘orish","Urug‘ tanlash","O‘g‘itlash rejasi","Ekin parvarishi","Hosildorlikni oshirish","Bog‘dorchilik","Uzumchilik","Asalarichilik","Baliqchilik","Veterinariya ma’lumoti","Qishloq xo‘jaligi texnikasi","Mahsulot sotish","Agrobiznes rejasi","Yer resurslari","Suv tejash","Fermer xo‘jaligi"]],
-["🏥 SOG‘LIQ VA TURMUSH",[
-"Sog‘liq haqida ma’lumot","Shifokorga savollar","Tibbiy hujjat tushuntirish","Tahlil natijalarini tushunish","Klinika topish","Shifokor mutaxassisligi","Sog‘lom ovqatlanish","Jismoniy faollik","Vazn nazorati","Uyqu gigiyenasi","Birinchi yordam ma’lumoti","Dori haqida umumiy ma’lumot","Profilaktika","Bolalar parvarishi","Oila salomatligi","Ruhiy farovonlik","Sport mashg‘ulotlari","Reabilitatsiya ma’lumoti","Tibbiy safar","Sog‘lom turmush rejasi"]],
-["🧳 SAYOHAT VA TURIZM",[
-"Sayohat rejalash","Mehmonxona qidirish","Aviachipta ma’lumoti","Poyezd sayohati","Turistik yo‘nalish","O‘zbekiston turizmi","Germaniya sayohati","Turkiya sayohati","Yevropa sayohati","Oilaviy sayohat","Sayohat budjeti","Safar hujjatlari","Sug‘urta ma’lumoti","Yo‘l xaritasi","Ekskursiya rejalash","Ziyorat sayohati","Dam olish maskanlari","Turistik biznes","Mehmon kutib olish","Sayohat maslahatlari"]],
-["📄 HUJJATLAR VA TARJIMA",[
-"Ariza yozish","Tarjimai hol","Ishga ariza","Taklifnoma matni","Rasmiy xat","Shikoyat xati","Tushuntirish xati","Tavsiyanoma","Ishonchnoma loyihasi","Ma’lumotnoma matni","PDF hujjat rejasi","Word hujjat tayyorlash","CV dizayni","Diplom tarjimasi","Hujjatni tahrirlash","Hujjatni qisqartirish","Hujjatni formatlash","Rasmiy tarjima loyihasi","Nemischa xat","Inglizcha xat"]],
-["🎨 IJOD VA MEDIA",[
-"Logo g‘oyasi","Brend nomi","Brend strategiyasi","Poster matni","Banner matni","Video ssenariysi","Reklama videosi rejasi","YouTube g‘oyasi","TikTok g‘oyasi","Instagram post","Instagram bio","Telegram kanal rejasi","Kontent reja","Foto tavsifi","Dizayn g‘oyasi","Taqdimot dizayni","Slogan yaratish","Hikoya yozish","She’r yozish","Ijodiy loyiha"]],
-["🏅 SPORT VA RIVOJLANISH",[
-"Sport reja","Taekwondo mashg‘uloti","Futbol mashg‘uloti","Boks mashg‘uloti","Kurash mashg‘uloti","Yugurish rejasi","Jismoniy tayyorgarlik","Sport akademiyasi","Murabbiylik rejasi","Sport biznesi","Musobaqaga tayyorgarlik","Sport ovqatlanishi","Mashg‘ulot jadvali","Sport loyiha","Jamoa boshqaruvi","Sport tadbiri","Motivatsiya","Maqsad qo‘yish","Vaqtni boshqarish","Shaxsiy rivojlanish"]]
-];
+/* Muhim: sahifadagi elementlar aniq o‘zgaruvchilarga bog‘landi */
+const chat=document.getElementById("chat");
+const questionInput=document.getElementById("question");
+const sendButton=document.getElementById("sendButton");
+const categoriesBox=document.getElementById("categories");
+const servicesBox=document.getElementById("services");
+const searchInput=document.getElementById("search");
+const countBox=document.getElementById("count");
+const emptyMessage=document.getElementById("emptyMessage");
 
 let selectedCategory=-1;
 let lastAnswer="";
 
-const total=()=>catalog.reduce((n,c)=>n+c[1].length,0);
+const catalog=[
+["🤖 AI VA AXBOROT",["Umumiy savol-javob","Matn yozish","Matn tahrirlash","Tarjima qilish","Maqola tayyorlash","Reja tuzish","G‘oya ishlab chiqish","Tahlil qilish","Ma’lumot izlash","Xulosa tayyorlash","Taqdimot tayyorlash","Nutq yozish","Intervyuga tayyorgarlik","Savolnoma tuzish","Hisobot yozish","E’lon tayyorlash","Reklama matni","Ijtimoiy tarmoq matni","Loyiha tavsifi","Shaxsiy maslahat"]],
+["📚 TA’LIM",["Universitet tanlash","Kollej tanlash","Maktab fanlari","Matematika","Fizika","Kimyo","Biologiya","Tarix","Geografiya","Ingliz tili","Nemis tili","Rus tili","IELTS tayyorgarlik","Test tayyorlash","Imtihonga tayyorgarlik","Referat yozish","Kurs ishi rejasi","Diplom ishi rejasi","Onlayn ta’lim","Stipendiya izlash"]],
+["💼 ISH VA KARYERA",["Ish qidirish","Xorijda ish","Germaniyada ish","Zavod ishchilari","Qurilish ishchilari","Qo‘riqchilik ishlari","Ombor ishlari","Haydovchilik ishlari","Mehmonxona ishlari","Restoran ishlari","Ish beruvchiga murojaat","CV tayyorlash","Rezyume tarjimasi","Motivatsion xat","Ish suhbatiga tayyorgarlik","Mehnat shartnomasi","Maosh tahlili","Kasb tanlash","Masofaviy ish","Karyera rejalashtirish"]],
+["✈️ MIGRATSIYA VA VIZA",["Germaniya vizasi","Polsha vizasi","AQSH vizasi","Kanada vizasi","Turkiya vizasi","Shengen vizasi","Talaba vizasi","Ish vizasi","Sayyohlik vizasi","Taklifnoma maslahati","Hujjatlar ro‘yxati","Viza anketasi","Elchixonaga murojaat","Viza suhbatiga tayyorgarlik","O‘qish migratsiyasi","Ish migratsiyasi","Doimiy yashash","Oilaviy birlashish","Pasport masalalari","Migratsiya maslahatlari"]],
+["🏢 BIZNES",["Biznes reja","Biznes g‘oya","Kichik biznes","Startap loyihasi","Kompaniya ochish","Tadbirkorlik maslahati","Bozor tahlili","Raqobatchilar tahlili","Mijoz topish","Marketing strategiyasi","Reklama strategiyasi","Savdo strategiyasi","Franshiza maslahati","Investor topish","Hamkor topish","Biznes taqdimoti","Xarajatlar hisobi","Daromad prognozi","Biznesni rivojlantirish","Eksport biznesi"]],
+["🌐 SAVDO VA HAMKORLIK",["Import maslahati","Eksport maslahati","Xitoydan mahsulot","Turkiyadan mahsulot","Yevropaga eksport","Xalqaro yetkazib berish","Alibaba savdosi","Ulgurji savdo","Chakana savdo","Yetkazib beruvchi topish","Xaridor topish","Savdo shartnomasi","Mahsulot katalogi","Narx taklifi","Logistika","Bojxona maslahati","Tashqi savdo","Savdo muzokarasi","Xalqaro hamkorlik","Mahsulotni bozorga chiqarish"]],
+["⚖️ HUQUQIY XIZMATLAR",["Mehnat huquqi","Fuqarolik huquqi","Shartnoma tahlili","Ijara shartnomasi","Oldi-sotdi shartnomasi","Ariza tayyorlash","Shikoyat tayyorlash","Da’vo arizasi","Ishonchnoma maslahati","Meros masalalari","Oilaviy huquq","Nikoh masalalari","Ajrim masalalari","Iste’molchi huquqi","Tadbirkorlik huquqi","Soliq huquqi","Ma’muriy masalalar","Sudga tayyorgarlik","Hujjatlarni tushuntirish","Huquqiy ma’lumot"]],
+["💰 MOLIYA VA IQTISOD",["Shaxsiy budjet","Oila budjeti","Biznes budjeti","Kredit hisoblash","Kredit taqqoslash","Foiz hisoblash","To‘lov jadvali","Daromad hisoblash","Xarajatlar tahlili","Jamg‘arma rejasi","Investitsiya asoslari","Valyuta ma’lumoti","Soliq hisobi","Buxgalteriya asoslari","Moliyaviy hisobot","Tannarx hisoblash","Foyda hisoblash","Zarar tahlili","Pul oqimi rejasi","Moliyaviy savodxonlik"]],
+["🏗 QURILISH",["Suvoq ishlari","G‘isht terish","Beton ishlari","Armatura ishlari","Payvandlash","Bo‘yoq ishlari","Elektr montaj","Santexnika","Tom yopish","Pol yotqizish","Kafel terish","Gipsokarton","Qurilish smetasi","Qurilish materiallari","Uy loyihasi","Ta’mirlash rejasi","Qurilishni rejalash","Muhandislik maslahati","Texnika xavfsizligi","Qurilish ishiga ishchi topish"]],
+["🌱 QISHLOQ XO‘JALIGI",["Dehqonchilik","Chorvachilik","Parrandachilik","Issiqxona tashkil etish","Tomchilatib sug‘orish","Urug‘ tanlash","O‘g‘itlash rejasi","Ekin parvarishi","Hosildorlikni oshirish","Bog‘dorchilik","Uzumchilik","Asalarichilik","Baliqchilik","Veterinariya ma’lumoti","Qishloq xo‘jaligi texnikasi","Mahsulot sotish","Agrobiznes rejasi","Yer resurslari","Suv tejash","Fermer xo‘jaligi"]],
+["🏥 SOG‘LIQ VA TURMUSH",["Sog‘liq haqida ma’lumot","Shifokorga savollar","Tibbiy hujjat tushuntirish","Tahlil natijalarini tushunish","Klinika topish","Shifokor mutaxassisligi","Sog‘lom ovqatlanish","Jismoniy faollik","Vazn nazorati","Uyqu gigiyenasi","Birinchi yordam ma’lumoti","Dori haqida umumiy ma’lumot","Profilaktika","Bolalar parvarishi","Oila salomatligi","Ruhiy farovonlik","Sport mashg‘ulotlari","Reabilitatsiya ma’lumoti","Tibbiy safar","Sog‘lom turmush rejasi"]],
+["🧳 SAYOHAT VA TURIZM",["Sayohat rejalash","Mehmonxona qidirish","Aviachipta ma’lumoti","Poyezd sayohati","Turistik yo‘nalish","O‘zbekiston turizmi","Germaniya sayohati","Turkiya sayohati","Yevropa sayohati","Oilaviy sayohat","Sayohat budjeti","Safar hujjatlari","Sug‘urta ma’lumoti","Yo‘l xaritasi","Ekskursiya rejalash","Ziyorat sayohati","Dam olish maskanlari","Turistik biznes","Mehmon kutib olish","Sayohat maslahatlari"]],
+["📄 HUJJATLAR VA TARJIMA",["Ariza yozish","Tarjimai hol","Ishga ariza","Taklifnoma matni","Rasmiy xat","Shikoyat xati","Tushuntirish xati","Tavsiyanoma","Ishonchnoma loyihasi","Ma’lumotnoma matni","PDF hujjat rejasi","Word hujjat tayyorlash","CV dizayni","Diplom tarjimasi","Hujjatni tahrirlash","Hujjatni qisqartirish","Hujjatni formatlash","Rasmiy tarjima loyihasi","Nemischa xat","Inglizcha xat"]],
+["🎨 IJOD VA MEDIA",["Logo g‘oyasi","Brend nomi","Brend strategiyasi","Poster matni","Banner matni","Video ssenariysi","Reklama videosi rejasi","YouTube g‘oyasi","TikTok g‘oyasi","Instagram post","Instagram bio","Telegram kanal rejasi","Kontent reja","Foto tavsifi","Dizayn g‘oyasi","Taqdimot dizayni","Slogan yaratish","Hikoya yozish","She’r yozish","Ijodiy loyiha"]],
+["🏅 SPORT VA RIVOJLANISH",["Sport reja","Taekwondo mashg‘uloti","Futbol mashg‘uloti","Boks mashg‘uloti","Kurash mashg‘uloti","Yugurish rejasi","Jismoniy tayyorgarlik","Sport akademiyasi","Murabbiylik rejasi","Sport biznesi","Musobaqaga tayyorgarlik","Sport ovqatlanishi","Mashg‘ulot jadvali","Sport loyiha","Jamoa boshqaruvi","Sport tadbiri","Motivatsiya","Maqsad qo‘yish","Vaqtni boshqarish","Shaxsiy rivojlanish"]]
+];
+
+function totalServices(){
+ return catalog.reduce((sum,item)=>sum+item[1].length,0);
+}
+
+function normalize(value){
+ return String(value).toLocaleLowerCase("uz-UZ").trim();
+}
 
 function renderCategories(){
- categoriesBox.innerHTML="";
+ categoriesBox.replaceChildren();
+
  const all=document.createElement("button");
- all.className="category "+(selectedCategory===-1?"active":"");
+ all.type="button";
+ all.className="category"+(selectedCategory===-1?" active":"");
  all.textContent="Barchasi";
- all.onclick=()=>{selectedCategory=-1;renderAll()};
+ all.addEventListener("click",()=>{
+  selectedCategory=-1;
+  renderAll();
+ });
  categoriesBox.appendChild(all);
 
- catalog.forEach((c,i)=>{
-  const b=document.createElement("button");
-  b.className="category "+(selectedCategory===i?"active":"");
-  b.textContent=c[0];
-  b.onclick=()=>{selectedCategory=i;renderAll()};
-  categoriesBox.appendChild(b);
+ catalog.forEach((item,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="category"+(selectedCategory===index?" active":"");
+  button.textContent=item[0];
+  button.addEventListener("click",()=>{
+   selectedCategory=index;
+   renderAll();
+  });
+  categoriesBox.appendChild(button);
  });
 }
 
 function renderServices(){
- const search=document.getElementById("search").value.toLowerCase().trim();
- servicesBox.innerHTML="";
+ const query=normalize(searchInput.value);
+ servicesBox.replaceChildren();
  let found=0;
 
- catalog.forEach((c,i)=>{
-  if(selectedCategory!==-1 && selectedCategory!==i)return;
-  c[1].forEach(service=>{
-   if(!service.toLowerCase().includes(search) &&
-      !c[0].toLowerCase().includes(search))return;
+ catalog.forEach((item,index)=>{
+  if(selectedCategory!==-1 && selectedCategory!==index)return;
+
+  const categoryName=normalize(item[0]);
+
+  item[1].forEach(service=>{
+   if(query &&
+      !normalize(service).includes(query) &&
+      !categoryName.includes(query))return;
 
    found++;
-   const b=document.createElement("button");
-   b.className="service";
-   b.innerHTML="";
+
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="service";
+
    const title=document.createElement("strong");
    title.textContent=service;
+
    const small=document.createElement("small");
-   small.textContent=c[0]+" · Tanlash";
-   b.appendChild(title);
-   b.appendChild(small);
-   b.onclick=()=>selectService(service,c[0]);
-   servicesBox.appendChild(b);
+   small.textContent=item[0]+" · Tanlash";
+
+   button.append(title,small);
+   button.addEventListener("click",()=>selectService(service,item[0]));
+   servicesBox.appendChild(button);
   });
  });
 
- document.getElementById("count").textContent=
- "Jami xizmatlar: "+total()+" | Ko‘rsatilmoqda: "+found;
+ countBox.textContent="Jami xizmatlar: "+totalServices()+
+  " | Ko‘rsatilmoqda: "+found;
+ emptyMessage.hidden=found!==0;
 }
 
-function renderAll(){renderCategories();renderServices()}
+function renderAll(){
+ renderCategories();
+ renderServices();
+}
 
 function selectService(service,category){
- document.getElementById("question").value=
- service+" bo‘yicha menga yordam bering. Yo‘riqnoma va kerakli ma’lumotlarni taqdim eting.";
- document.getElementById("question").focus();
- document.querySelector(".panel:nth-of-type(2)").scrollIntoView({behavior:"smooth"});
+ questionInput.value=service+
+  " bo‘yicha menga yordam bering. Yo‘riqnoma va kerakli ma’lumotlarni taqdim eting.";
+ document.getElementById("chatPanel").scrollIntoView({
+  behavior:"smooth",block:"start"
+ });
+ questionInput.focus();
 }
 
-function addMessage(text,type){
+function addMessage(message,type){
  const div=document.createElement("div");
  div.className="message "+type;
- div.textContent=text;
+ div.textContent=message;
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
  return div;
 }
 
 async function sendMessage(){
- const input=document.getElementById("question");
- const button=document.getElementById("sendButton");
- const q=input.value.trim();
- if(!q||button.disabled)return;
+ const q=questionInput.value.trim();
+ if(!q || sendButton.disabled)return;
 
  addMessage(q,"user");
- input.value="";
- button.disabled=true;
-
+ questionInput.value="";
+ sendButton.disabled=true;
  const loading=addMessage("MUZAFFAR AI javob tayyorlamoqda...","ai");
 
  try{
   const response=await fetch(API_URL+"/chat",{
    method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Accept":"application/json"
-   },
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
    body:JSON.stringify({message:q})
   });
 
   const raw=await response.text();
   let data;
-
-  try{data=JSON.parse(raw)}
-  catch{
-   throw new Error("Server JSON qaytarmadi. HTTP: "+response.status+" "+raw.slice(0,150));
-  }
+  try{data=JSON.parse(raw);}
+  catch(e){throw new Error("Server JSON javob bermadi. HTTP: "+response.status);}
 
   if(!response.ok){
    throw new Error(data.detail||data.error||"HTTP xatolik: "+response.status);
@@ -232,11 +240,10 @@ async function sendMessage(){
 
   loading.textContent=answer;
   lastAnswer=answer;
-
  }catch(error){
   loading.textContent="Xatolik: "+error.message;
  }finally{
-  button.disabled=false;
+  sendButton.disabled=false;
   chat.scrollTop=chat.scrollHeight;
  }
 }
@@ -250,7 +257,7 @@ function startVoice(){
  const recognition=new Speech();
  recognition.lang="uz-UZ";
  recognition.onresult=e=>{
-  document.getElementById("question").value=e.results[0][0].transcript;
+  questionInput.value=e.results[0][0].transcript;
   sendMessage();
  };
  recognition.onerror=()=>alert("Ovoz tanishda xatolik. Qayta urinib ko‘ring.");
@@ -269,17 +276,22 @@ function readAnswer(){
 }
 
 function clearChat(){
- chat.innerHTML="";
+ chat.replaceChildren();
  lastAnswer="";
  addMessage("Assalomu alaykum! Men MUZAFFAR AI. Sizga qanday yordam bera olaman?","ai");
 }
 
-document.getElementById("question").addEventListener("keydown",e=>{
+sendButton.addEventListener("click",sendMessage);
+questionInput.addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
+document.getElementById("voiceButton").addEventListener("click",startVoice);
+document.getElementById("readButton").addEventListener("click",readAnswer);
+document.getElementById("clearButton").addEventListener("click",clearChat);
+searchInput.addEventListener("input",renderServices);
 
+// Sahifa ochilganda katalogni chiqarish
 renderAll();
-
 </script>
 </body>
 </html>
