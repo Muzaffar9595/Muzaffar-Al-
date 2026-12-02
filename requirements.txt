@@ -8,3 +8,5 @@ python-dotenv
 python-multipart
 reportlab
 python-docx
+openpyxl
+
