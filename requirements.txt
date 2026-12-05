@@ -9,4 +9,5 @@ python-multipart
 reportlab
 python-docx
 openpyxl
+huggingface-hub
 
