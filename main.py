@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from openai import OpenAI
 from huggingface_hub import InferenceClient
 from pathlib import Path
@@ -19,6 +19,10 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 import os
 import re
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("muzaffar-ai")
 
 app = FastAPI(
     title="MUZAFFAR AI",
@@ -63,43 +67,51 @@ def health():
     return {
         "status": "online",
         "assistant": "MUZAFFAR AI",
-        "version": "6.0.0",
-        "chat": "/chat",
-        "pdf": "/pdf",
-        "docx": "/docx",
-        "xlsx": "/xlsx",
-        "convert": "/convert-to-pdf",
-        "image": "/generate-image",
-        "video": "/generate-video"
+        "version": app.version,
+        "endpoints": {
+            "chat": "/chat",
+            "pdf": "/pdf",
+            "docx": "/docx",
+            "xlsx": "/xlsx",
+            "convert": "/convert-to-pdf",
+            "image": "/generate-image",
+            "video": "/generate-video"
+        },
+        "configuration": {
+            "groq_token": bool(os.getenv("GROQ_API_KEY")),
+            "hf_token": bool(os.getenv("HF_TOKEN")),
+            "hf_image_model": os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell"),
+            "hf_video_model": os.getenv("HF_VIDEO_MODEL", "Wan-AI/Wan2.2-TI2V-5B")
+        }
     }
 
 
 class ChatRequest(BaseModel):
-    message: str
+    message: str = Field(min_length=1, max_length=12000)
 
 
 class PDFRequest(BaseModel):
-    title: str = "MUZAFFAR AI hujjati"
-    content: str
+    title: str = Field(default="MUZAFFAR AI hujjati", max_length=200)
+    content: str = Field(min_length=1, max_length=100000)
 
 
 class DOCXRequest(BaseModel):
-    title: str = "MUZAFFAR AI hujjati"
-    content: str
+    title: str = Field(default="MUZAFFAR AI hujjati", max_length=200)
+    content: str = Field(min_length=1, max_length=100000)
 
 
 class ExcelRequest(BaseModel):
-    title: str = "MUZAFFAR AI hisoboti"
+    title: str = Field(default="MUZAFFAR AI hisoboti", max_length=31)
     headers: list[str]
     rows: list[list[str | int | float]]
 
 
 class ImageRequest(BaseModel):
-    prompt: str
+    prompt: str = Field(min_length=1, max_length=2000)
 
 
 class VideoRequest(BaseModel):
-    prompt: str
+    prompt: str = Field(min_length=1, max_length=2000)
 
 
 def register_pdf_font():
@@ -146,23 +158,19 @@ def create_pdf(title, content):
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(
         name="MAITitle", parent=styles["Title"], fontName=bold,
-        fontSize=21, leading=27, textColor=NAVY, alignment=0,
-        spaceAfter=10
+        fontSize=21, leading=27, textColor=NAVY, alignment=0, spaceAfter=10
     ))
     styles.add(ParagraphStyle(
         name="MAIBody", parent=styles["BodyText"], fontName=regular,
-        fontSize=10, leading=15, textColor=DARK, spaceAfter=7,
-        wordWrap="CJK"
+        fontSize=10, leading=15, textColor=DARK, spaceAfter=7, wordWrap="CJK"
     ))
     styles.add(ParagraphStyle(
         name="MAIH1", parent=styles["Heading1"], fontName=bold,
-        fontSize=16, leading=20, textColor=NAVY, spaceBefore=12,
-        spaceAfter=7
+        fontSize=16, leading=20, textColor=NAVY, spaceBefore=12, spaceAfter=7
     ))
     styles.add(ParagraphStyle(
         name="MAIH2", parent=styles["Heading2"], fontName=bold,
-        fontSize=12, leading=16, textColor=BLUE, spaceBefore=9,
-        spaceAfter=5
+        fontSize=12, leading=16, textColor=BLUE, spaceBefore=9, spaceAfter=5
     ))
     styles.add(ParagraphStyle(
         name="MAISmall", parent=styles["Normal"], fontName=regular,
@@ -172,11 +180,10 @@ def create_pdf(title, content):
     doc = SimpleDocTemplate(
         buffer, pagesize=A4, rightMargin=20*mm, leftMargin=20*mm,
         topMargin=24*mm, bottomMargin=22*mm,
-        title=title[:200], author="MUZAFFAR AI"
+        title=(title or "MUZAFFAR AI hujjati")[:200], author="MUZAFFAR AI"
     )
     story = [
-        Table([[Paragraph(safe_markup(title or "MUZAFFAR AI hujjati"),
-                          styles["MAITitle"])]],
+        Table([[Paragraph(safe_markup(title or "MUZAFFAR AI hujjati"), styles["MAITitle"])]],
               colWidths=[doc.width],
               style=TableStyle([
                   ("BACKGROUND", (0, 0), (-1, -1), LIGHT_BLUE),
@@ -188,8 +195,7 @@ def create_pdf(title, content):
                   ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
               ])),
         Spacer(1, 4*mm),
-        Paragraph("MUZAFFAR AI tomonidan tayyorlangan hujjat",
-                  styles["MAISmall"]),
+        Paragraph("MUZAFFAR AI tomonidan tayyorlangan hujjat", styles["MAISmall"]),
         Spacer(1, 4*mm)
     ]
 
@@ -208,8 +214,7 @@ def create_pdf(title, content):
         if rows:
             count = max(len(r) for r in rows)
             rows = [r + [""] * (count-len(r)) for r in rows]
-            data = [[Paragraph(safe_markup(c), styles["MAISmall"]) for c in r]
-                    for r in rows]
+            data = [[Paragraph(safe_markup(c), styles["MAISmall"]) for c in r] for r in rows]
             table = Table(data, colWidths=[doc.width/count]*count, repeatRows=1)
             table.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (-1, 0), NAVY),
@@ -242,8 +247,7 @@ def create_pdf(title, content):
         elif line in ("---", "***", "___"):
             story.append(HRFlowable(width="100%", thickness=0.7, color=LINE))
         elif re.match(r"^[-*•]\s+", line):
-            story.append(Paragraph("• " + safe_markup(re.sub(r"^[-*•]\s+", "", line)),
-                                   styles["MAIBody"]))
+            story.append(Paragraph("• " + safe_markup(re.sub(r"^[-*•]\s+", "", line)), styles["MAIBody"]))
         else:
             story.append(Paragraph(safe_markup(line), styles["MAIBody"]))
     flush_table()
@@ -274,23 +278,19 @@ def create_pdf(title, content):
 
 @app.post("/pdf")
 def generate_pdf(request: PDFRequest):
-    if not request.content.strip():
-        raise HTTPException(400, "PDF uchun matn kiritilmadi")
     try:
         return StreamingResponse(
             create_pdf(request.title, request.content),
             media_type="application/pdf",
             headers={"Content-Disposition": 'attachment; filename="muzaffar_ai.pdf"'}
         )
-    except Exception as e:
-        print("PDF ERROR:", str(e))
+    except Exception:
+        logger.exception("PDF ERROR")
         raise HTTPException(500, "PDF yaratishda xatolik yuz berdi")
 
 
 @app.post("/docx")
 def generate_docx(request: DOCXRequest):
-    if not request.content.strip():
-        raise HTTPException(400, "Word uchun matn kiritilmadi")
     try:
         document = Document()
         document.add_heading(request.title, level=1)
@@ -304,8 +304,8 @@ def generate_docx(request: DOCXRequest):
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={"Content-Disposition": 'attachment; filename="muzaffar_ai.docx"'}
         )
-    except Exception as e:
-        print("DOCX ERROR:", str(e))
+    except Exception:
+        logger.exception("DOCX ERROR")
         raise HTTPException(500, "Word yaratishda xatolik yuz berdi")
 
 
@@ -320,12 +320,11 @@ def generate_excel(request: ExcelRequest):
     try:
         workbook = Workbook()
         sheet = workbook.active
-        sheet.title = "MUZAFFAR AI"
+        sheet.title = request.title[:31] or "MUZAFFAR AI"
         sheet.append(request.headers)
         for cell in sheet[1]:
             cell.font = Font(bold=True, color="FFFFFF")
-            cell.fill = PatternFill(start_color="17365D", end_color="17365D",
-                                    fill_type="solid")
+            cell.fill = PatternFill(start_color="17365D", end_color="17365D", fill_type="solid")
             cell.alignment = Alignment(horizontal="center")
         for row in request.rows:
             sheet.append(row)
@@ -342,8 +341,8 @@ def generate_excel(request: ExcelRequest):
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             headers={"Content-Disposition": 'attachment; filename="muzaffar_ai.xlsx"'}
         )
-    except Exception as e:
-        print("EXCEL ERROR:", str(e))
+    except Exception:
+        logger.exception("EXCEL ERROR")
         raise HTTPException(500, "Excel yaratishda xatolik yuz berdi")
 
 
@@ -367,9 +366,11 @@ async def convert_to_pdf(file: UploadFile = File(...)):
         )
     except HTTPException:
         raise
-    except Exception as e:
-        print("CONVERSION ERROR:", str(e))
+    except Exception:
+        logger.exception("CONVERSION ERROR")
         raise HTTPException(500, "Hujjatni PDFga aylantirishda xatolik yuz berdi")
+    finally:
+        await file.close()
 
 
 @app.post("/chat")
@@ -408,9 +409,9 @@ def chat(request: ChatRequest):
         return {"reply": answer, "assistant": "MUZAFFAR AI", "status": "success"}
     except HTTPException:
         raise
-    except Exception as e:
-        print("MUZAFFAR AI ERROR:", str(e))
-        raise HTTPException(502, "AI xizmatida xatolik: " + str(e))
+    except Exception:
+        logger.exception("CHAT ERROR")
+        raise HTTPException(502, "AI xizmatida xatolik yuz berdi")
 
 
 def get_hf_client(provider="auto"):
@@ -429,13 +430,12 @@ def generate_image(request: ImageRequest):
     prompt = request.prompt.strip()
     if not prompt:
         raise HTTPException(400, "Rasm tavsifi kiritilmadi")
-    if len(prompt) > 2000:
-        raise HTTPException(400, "Rasm tavsifi 2000 belgidan oshmasin")
     try:
         client = get_hf_client(os.getenv("HF_IMAGE_PROVIDER", "auto"))
+        model = os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell")
         image = client.text_to_image(
             prompt=prompt,
-            model=os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell"),
+            model=model,
             width=1024,
             height=1024
         )
@@ -445,13 +445,16 @@ def generate_image(request: ImageRequest):
         return StreamingResponse(
             output,
             media_type="image/png",
-            headers={"Content-Disposition": 'attachment; filename="muzaffar_ai_image.png"'}
+            headers={"Content-Disposition": 'inline; filename="muzaffar_ai_image.png"'}
         )
     except HTTPException:
         raise
-    except Exception as e:
-        print("IMAGE GENERATION ERROR:", repr(e))
-        raise HTTPException(502, "Rasm yaratilmadi. HF modeli yoki provayder sozlamasini tekshiring.")
+    except Exception:
+        logger.exception("IMAGE GENERATION ERROR")
+        raise HTTPException(
+            502,
+            "Rasm yaratilmadi. HF_TOKEN ruxsati, model va Inference Provider sozlamalarini tekshiring."
+        )
 
 
 @app.post("/generate-video")
@@ -459,18 +462,25 @@ def generate_video(request: VideoRequest):
     prompt = request.prompt.strip()
     if not prompt:
         raise HTTPException(400, "Video tavsifi kiritilmadi")
-    if len(prompt) > 2000:
-        raise HTTPException(400, "Video tavsifi 2000 belgidan oshmasin")
     try:
-        client = get_hf_client(os.getenv("HF_VIDEO_PROVIDER", "fal-ai"))
-        video_bytes = client.text_to_video(
+        provider = os.getenv("HF_VIDEO_PROVIDER", "fal-ai")
+        model = os.getenv("HF_VIDEO_MODEL", "Wan-AI/Wan2.2-TI2V-5B")
+        client = get_hf_client(provider)
+        video_result = client.text_to_video(
             prompt=prompt,
-            model=os.getenv("HF_VIDEO_MODEL", "Wan-AI/Wan2.2-TI2V-5B"),
-            num_frames=33,
-            num_inference_steps=20
+            model=model
         )
-        if not video_bytes:
+        if not video_result:
             raise HTTPException(502, "Video xizmati bo'sh javob qaytardi")
+
+        # Hugging Face InferenceClient odatda video natijasini bytes ko'rinishida qaytaradi.
+        if isinstance(video_result, bytes):
+            video_bytes = video_result
+        elif hasattr(video_result, "read"):
+            video_bytes = video_result.read()
+        else:
+            video_bytes = bytes(video_result)
+
         return StreamingResponse(
             BytesIO(video_bytes),
             media_type="video/mp4",
@@ -478,9 +488,9 @@ def generate_video(request: VideoRequest):
         )
     except HTTPException:
         raise
-    except Exception as e:
-        print("VIDEO GENERATION ERROR:", repr(e))
+    except Exception:
+        logger.exception("VIDEO GENERATION ERROR")
         raise HTTPException(
             502,
-            "Video yaratilmadi. HF token ruxsati, fal-ai provayderi, model va billing holatini tekshiring."
+            "Video yaratilmadi. HF token ruxsati, fal-ai provayderi, model mavjudligi va hisob/billing holatini tekshiring."
         )
