@@ -10,4 +10,5 @@ reportlab
 python-docx
 openpyxl
 huggingface-hub
+Pillow
 
