@@ -2,147 +2,189 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>MUZAFFAR AI — Professional AI yordamchi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>MUZAFFAR AI 7.0 — Professional AI yordamchi</title>
 <style>
-:root{--bg:#0b1220;--panel:#121e30;--border:#2b405c;--text:#f2f7ff;--muted:#9fb4ce;--blue:#168ee8;--cyan:#48c8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b45 0,#0b1220 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{padding:24px 14px 20px;text-align:center;background:linear-gradient(135deg,#172b45,#075b91);border-bottom:1px solid var(--blue)}
-header h1{color:var(--cyan);font-size:clamp(27px,5vw,38px);margin:0 0 8px;letter-spacing:1px}header p{color:#d5eaff;margin:0}.owner{font-size:13px;color:#c5ddf2;margin-top:12px}
-main{max-width:1100px;margin:22px auto;padding:0 14px}.panel{background:rgba(18,30,48,.96);padding:18px;border-radius:18px;margin-bottom:16px;border:1px solid var(--border);box-shadow:0 8px 30px #0002}
-h2{color:var(--cyan);font-size:20px;margin:0 0 13px}h3{color:#d9edff;margin:8px 0}p{line-height:1.55}label{display:block;color:#cce4fa;margin-top:8px;font-size:14px}
-input,textarea{width:100%;padding:13px;border:1px solid #45617d;border-radius:10px;background:#0c1727;color:white;font-size:15px;margin:5px 0 10px}textarea{min-height:120px;resize:vertical;font-family:inherit;line-height:1.55}
-button{border:0;border-radius:10px;padding:12px 15px;background:var(--blue);color:white;cursor:pointer;font-size:14px;font-weight:600;margin:3px}button:disabled{opacity:.55;cursor:wait}.secondary{background:#2a405d;border:1px solid #45617d}.green{background:#16834d}.red{background:#b93838}.purple{background:#684ac4}.gold{background:#9a6a19}
-#chat{height:min(48vh,500px);min-height:280px;overflow-y:auto;padding:12px;background:#0c1727;border-radius:13px;border:1px solid #263c56}.message{padding:12px 14px;margin:10px 0;border-radius:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.user{background:#14558a;margin-left:8%}.ai{background:#263b55;margin-right:5%}
-.input-area{display:flex;gap:8px;margin-top:12px}.input-area input{flex:1;min-width:0;margin:0}.input-area button{margin:0}.actions,.tools,.categories{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.stats,.hint{color:var(--muted);font-size:13px;line-height:1.6}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:12px}.service{background:#243b56;border:1px solid #385875;border-radius:10px;padding:12px;text-align:left;color:white;margin:0}.service small{display:block;color:#b5cee6;margin-top:5px}
-.category{background:#263d59;border:1px solid #41617f}.category.active{background:var(--blue)}.file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.file-card{background:#0c1727;border:1px solid #385875;border-radius:12px;padding:14px}.file-card button{width:100%;margin:5px 0}.pdf{background:#bd3535}.docx{background:#1674c5}.xlsx{background:#16834d}
-.status{font-size:13px;color:#a9d5f5;white-space:pre-wrap;margin-top:10px;line-height:1.5}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#203b58;color:#bde7ff;font-size:12px}.notice{border:1px solid #6d5525;background:#302817;color:#ffe0a3;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
-.preview{display:none;margin-top:14px;padding:12px;background:#0c1727;border:1px solid #385875;border-radius:12px}.preview img,.preview video{display:block;max-width:100%;max-height:500px;margin:10px auto;border-radius:10px}
-footer{text-align:center;color:var(--muted);padding:22px}
-@media(max-width:600px){main{padding:0 9px}.panel{padding:14px}.input-area{flex-direction:column}.input-area button{width:100%}.user{margin-left:2%}.ai{margin-right:2%}}
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102844;--line:#23415f;--text:#edf5ff;--muted:#a8bad0;--blue:#398bff;--cyan:#42d6e8;--gold:#e8bd65;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#14365a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;color:white;background:linear-gradient(135deg,#2879e8,#1854b2);font-weight:650}button:disabled{opacity:.55;cursor:wait}.secondary{background:#1a3553;border:1px solid var(--line)}.gold{background:linear-gradient(135deg,#d9ad55,#91651e);color:#101827}.danger{background:#743747}.wrap{max-width:1180px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#398bff,#42d6e8);font-size:24px;font-weight:900;color:#06162a}.brand h1{font-size:21px;line-height:1.2;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.owner{font-size:12px;color:var(--muted);text-align:right}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0;position:sticky;top:0;background:#071426ed;z-index:5}nav a{white-space:nowrap;text-decoration:none;color:#c8d9ed;background:#102844;border:1px solid var(--line);padding:8px 12px;border-radius:20px;font-size:13px}
+.hero{padding:28px 0 20px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1.6px;font-weight:800}.hero h2{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:9px 0}.hero p{color:var(--muted);max-width:720px;margin:10px 0 18px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#102844;padding:6px 10px;border-radius:20px;font-size:12px;color:#cfe2f8}
+section{scroll-margin-top:75px;margin:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section-head h2{font-size:22px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile,.panel{background:linear-gradient(150deg,#102844,#0b1c31);border:1px solid var(--line);border-radius:17px;padding:17px}.tile .ico{font-size:25px}.tile h3{margin:7px 0 4px;font-size:16px}.tile p{color:var(--muted);font-size:13px;margin:0}
+.panel{padding:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.field{width:100%;background:#07182b;color:var(--text);border:1px solid #2a4969;border-radius:11px;padding:12px;outline:none}.field:focus{border-color:var(--cyan)}textarea.field{min-height:105px;resize:vertical}.hint{color:var(--muted);font-size:12px;margin:7px 0}
+.chatbox{height:310px;overflow:auto;background:#061426;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}.msg{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.user{background:#174c83;margin-left:auto}.bot{background:#142b45}.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px}.preview{max-width:100%;max-height:250px;display:none;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:22px 0;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner{max-width:130px}.wrap{padding:13px}.tile{padding:13px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.brand h1{font-size:18px}.owner{font-size:10px}}
 </style>
 </head>
 <body>
-<header><h1>MUZAFFAR AI</h1><p>Professional sun'iy intellekt yordamchingiz</p><div class="owner">Loyiha rahbari: <b>Muhammadiev Muzaffar Yuldoshivech</b></div></header>
-<main>
-<section class="panel"><span class="badge">AI platforma · O'zbek tilida</span><h2 style="margin-top:12px">Assalomu alaykum!</h2><p>Men MUZAFFAR AI yordamchisiman. Savollaringizga javob beraman, hujjatlar, rasm va video yaratishga yordam beraman.</p><p class="stats">AI Chat · PDF · Word · Excel · Rasm · Video · Ovozli yordam</p></section>
-<section class="panel" id="chatPanel"><h2>🤖 MUZAFFAR AI — Chat</h2><div id="chat" aria-live="polite"><div class="message ai">Assalomu alaykum! Men MUZAFFAR AI. Savolingizni yozing.</div></div><div class="input-area"><input id="question" placeholder="Savolingizni yozing..." autocomplete="off"><button id="sendButton">Yuborish</button></div><div class="tools"><button class="secondary" id="voiceButton">🎤 Ovozli savol</button><button class="secondary" id="readButton">🔊 Javobni o'qish</button><button class="secondary" id="copyButton">📋 Javobni nusxalash</button><button class="red" id="clearButton">🗑 Chatni tozalash</button></div><div class="status" id="chatStatus"></div></section>
-<section class="panel" id="documents"><h2>📁 Hujjat yaratish markazi</h2><p class="hint">Matn kiriting yoki AI javobini hujjatga o'tkazing.</p><label for="docTitle">Hujjat nomi</label><input id="docTitle" value="MUZAFFAR AI hujjati"><label for="docContent">Hujjat matni</label><textarea id="docContent" placeholder="Hujjat matnini yozing..."></textarea><div class="file-grid"><div class="file-card"><h3>📕 PDF</h3><button class="pdf" id="pdfButton">PDF yaratish</button></div><div class="file-card"><h3>📘 Word</h3><button class="docx" id="docxButton">Word yaratish</button></div><div class="file-card"><h3>📗 Excel</h3><button class="xlsx" id="xlsxButton">Excel bo'limiga o'tish</button></div></div><div class="status" id="documentStatus"></div></section>
-<section class="panel" id="excelPanel"><h2>📊 Excel jadval yaratish</h2><label for="excelTitle">Excel fayl nomi</label><input id="excelTitle" value="MUZAFFAR AI hisoboti"><label for="excelHeaders">Ustun nomlari (vergul bilan)</label><input id="excelHeaders" value="Mahsulot,Narx"><label for="excelRows">Jadval qatorlari (har qatorda bitta yozuv)</label><textarea id="excelRows">Kitob,25000
-Daftar,10000
-Ruchka,5000</textarea><button class="xlsx" id="excelCreateButton">Excel faylini yaratish</button><div class="status" id="excelStatus"></div></section>
-<section class="panel" id="catalogPanel"><h2>🌍 Xizmatlar katalogi</h2><p class="hint">Xizmatni qidiring yoki kategoriyani tanlang. Xizmat tanlansa, savol chatga tayyor tushadi.</p><input id="search" placeholder="Xizmat nomini qidiring..."><div id="categories" class="categories"></div><p class="stats" id="count"></p><div id="services" class="services"></div><div id="emptyMessage" class="notice" hidden>Xizmat topilmadi.</div></section>
-<section class="panel"><h2>🎨 Rasm va video yaratish</h2><p class="hint">Matnli tavsif yozing. Generatsiya Render serveridagi Hugging Face integratsiyasiga bog'liq.</p><label for="mediaPrompt">Rasm yoki video tavsifi</label><textarea id="mediaPrompt" placeholder="Masalan: tog'lar orasidagi chiroyli zamonaviy uy, fotorealistik..."></textarea><div class="tools"><button class="purple" id="imageButton">🖼 Rasm yaratish</button><button class="gold" id="videoButton">🎬 Video yaratish</button></div><div class="status" id="mediaStatus"></div><div class="preview" id="mediaPreview"><div id="mediaResult"></div><a id="mediaDownload" download="muzaffar-ai-media">Yaratilgan faylni yuklab olish</a></div></section>
-<section class="panel"><h2>👤 Loyiha rahbari</h2><p><b>Muhammadiev Muzaffar Yuldoshivech</b></p><p class="hint">MUZAFFAR AI — ko'p yo'nalishli sun'iy intellekt platformasi.</p></section>
-</main>
-<footer>MUZAFFAR AI © 2026<br>Barcha huquqlar himoyalangan.</footer>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">M</div><div><h1>MUZAFFAR AI 7.0</h1><p>Professional sun’iy intellekt yordamchingiz</p></div></div>
+ <div class="owner">Loyiha rahbari:<br><b>Muhammadiev Muzaffar Yuldoshivech</b></div>
+</header>
+<nav>
+ <a href="#chat">AI suhbat</a><a href="#services">Yo‘nalishlar</a><a href="#studio">AI Studio</a><a href="#docs">Hujjatlar</a><a href="#future">2076 markazi</a>
+</nav>
+<div class="hero">
+ <div class="eyebrow">YANGI AVLOD AI PLATFORMASI</div>
+ <h2>G‘oyangizni natijaga aylantiring.</h2>
+ <p>Bilim, ijod, hujjatlar va kundalik vazifalar uchun yagona yordamchi. Erkak yoki ayol yordamchini tanlang, matn orqali suhbatlashing yoki ovozdan foydalaning.</p>
+ <div class="pills"><span class="pill">12 asosiy yo‘nalish</span><span class="pill">O‘zbek tilida</span><span class="pill">AI Studio</span><span class="pill">Ovozli boshqaruv</span></div>
+</div>
+
+<section id="chat">
+ <div class="section-head"><div><h2>🤖 AI suhbat</h2><p>Savolingizni yozing yoki ovoz orqali yuboring.</p></div></div>
+ <div class="panel">
+  <div class="row">
+   <div><label class="hint" for="assistantGender">Virtual yordamchi</label><select id="assistantGender" class="field"><option value="female">Ayol yordamchi</option><option value="male">Erkak yordamchi</option></select></div>
+   <div><label class="hint" for="voiceSelect">Javob ovozi</label><select id="voiceSelect" class="field"><option value="default">Avtomatik</option></select></div>
+  </div>
+  <div id="chatbox" class="chatbox" aria-live="polite"><div class="msg bot">Assalomu alaykum! Men MUZAFFAR AI yordamchisiman. Sizga qanday yordam beray?</div></div>
+  <textarea id="chatInput" class="field" placeholder="Savolingizni shu yerga yozing..."></textarea>
+  <div class="row" style="margin-top:10px">
+   <button id="sendBtn">Yuborish</button><button class="secondary" id="micBtn">🎤 Ovozli savol</button><button class="secondary" id="speakBtn">🔊 Oxirgi javob</button><button class="secondary" id="copyBtn">Nusxa olish</button>
+  </div>
+  <div id="chatStatus" class="status">Server: https://muzaffar-ai-new.onrender.com</div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="section-head"><div><h2>Asosiy yo‘nalishlar</h2><p>Eng ko‘p kerak bo‘ladigan xizmatlar.</p></div></div>
+ <div class="grid">
+  <div class="tile"><div class="ico">🧠</div><h3>AI va bilim</h3><p>Savol-javob, tahlil, reja va kundalik maslahatlar.</p></div>
+  <div class="tile"><div class="ico">🎓</div><h3>Ta’lim va tillar</h3><p>Dars, tarjima, til o‘rganish va imtihonga tayyorgarlik.</p></div>
+  <div class="tile"><div class="ico">💼</div><h3>Ish va karyera</h3><p>Rezyume, ish qidirish va suhbatga tayyorgarlik.</p></div>
+  <div class="tile"><div class="ico">📈</div><h3>Biznes</h3><p>Biznes-reja, marketing va tadbirkorlik g‘oyalari.</p></div>
+  <div class="tile"><div class="ico">🌍</div><h3>Moliya va iqtisod</h3><p>Iqtisodiy tushunchalar, budjet va bozor tahlili.</p></div>
+  <div class="tile"><div class="ico">📄</div><h3>Hujjatlar</h3><p>Ariza, xat, shartnoma loyihasi va tarjimalar.</p></div>
+  <div class="tile"><div class="ico">💻</div><h3>IT va dasturlash</h3><p>Kod, sayt, ilova va texnik muammolar bo‘yicha yordam.</p></div>
+  <div class="tile"><div class="ico">📣</div><h3>Marketing</h3><p>Reklama matni, kontent reja va brend g‘oyalari.</p></div>
+  <div class="tile"><div class="ico">⚖️</div><h3>Huquqiy ma’lumot</h3><p>Qonunchilikni tushuntirish va hujjat tayyorlashga ko‘mak.</p></div>
+  <div class="tile"><div class="ico">🌿</div><h3>Sog‘liq va turmush</h3><p>Sog‘lom turmush haqida umumiy ma’lumotlar.</p></div>
+  <div class="tile"><div class="ico">✈️</div><h3>Sayohat va migratsiya</h3><p>Safar rejalari, viza va qonuniy migratsiya ma’lumotlari.</p></div>
+  <div class="tile"><div class="ico">🎬</div><h3>MUZAFFAR AI STUDIO</h3><p>Rasm, video, film, animatsiya va ijodiy loyihalar.</p></div>
+ </div>
+</section>
+
+<section id="studio">
+ <div class="section-head"><div><h2>🎬 MUZAFFAR AI STUDIO</h2><p>Ijodiy loyihangiz uchun tavsif yozing yoki surat yuklang.</p></div></div>
+ <div class="grid">
+  <div class="panel">
+   <h3>🖼️ AI rasm yaratish</h3>
+   <textarea id="imagePrompt" class="field" placeholder="Masalan: qadimiy Samarqandda tarixiy libosdagi qahramon, kino uslubida..."></textarea>
+   <button id="imageBtn" style="margin-top:10px;width:100%">Rasm yaratish</button>
+   <div id="imageStatus" class="status"></div><img id="imageResult" class="preview" alt="Yaratilgan rasm">
+  </div>
+  <div class="panel">
+   <h3>✨ Suratni uslubda o‘zgartirish</h3>
+   <input id="photoFile" class="field" type="file" accept="image/*">
+   <img id="photoPreview" class="preview" alt="Yuklangan surat">
+   <select id="photoStyle" class="field" style="margin-top:10px"><option>Tarixiy film qahramoni</option><option>Afsonaviy va sehrli olam</option><option>Futuristik kelajak</option><option>Kino portreti</option><option>Multfilm uslubi</option></select>
+   <button id="photoBtn" style="margin-top:10px;width:100%">Suratni qayta ishlash</button>
+   <div id="photoStatus" class="status"></div><img id="photoResult" class="preview" alt="Qayta ishlangan surat">
+  </div>
+  <div class="panel">
+   <h3>🎥 Video va film g‘oyasi</h3>
+   <textarea id="videoPrompt" class="field" placeholder="Film mazmuni, qahramonlar, sahnalar va ovoz haqida yozing..."></textarea>
+   <button id="videoBtn" class="gold" style="margin-top:10px;width:100%">Video yaratish so‘rovi</button>
+   <div id="videoStatus" class="status">Video yaratish uchun serverda mos AI video xizmati ulangan bo‘lishi kerak.</div>
+   <video id="videoResult" class="preview" controls></video>
+  </div>
+ </div>
+ <p class="hint">Eslatma: rasmni jonlantirish, yuz/lab sinxronizatsiyasi, film montaji va MP4 eksporti server hamda maxsus AI modellari ulanganidan keyin ishlaydi. Bu sahifa hozircha so‘rov yuborish interfeysini taqdim etadi.</p>
+</section>
+
+<section id="docs">
+ <div class="section-head"><div><h2>📁 Hujjatlar markazi</h2><p>Matningizdan PDF, Word yoki Excel fayli tayyorlash.</p></div></div>
+ <div class="panel">
+  <input id="docTitle" class="field" value="MUZAFFAR AI hujjati" placeholder="Hujjat nomi">
+  <textarea id="docContent" class="field" style="margin-top:10px" placeholder="Hujjat matnini shu yerga kiriting..."></textarea>
+  <div class="row" style="margin-top:10px"><button data-doc="pdf">PDF yaratish</button><button data-doc="docx" class="secondary">Word yaratish</button><button data-doc="xlsx" class="secondary">Excel yaratish</button></div>
+  <div id="docStatus" class="status"></div>
+ </div>
+</section>
+
+<section id="future">
+ <div class="section-head"><div><h2>🚀 2076 — Kelajak markazi</h2><p>Kelajak texnologiyalari haqida g‘oyalar va tadqiqotlar.</p></div></div>
+ <div class="panel">
+  <h3>Kelajakni tasavvur qiling</h3>
+  <p class="hint">Robototexnika, sun’iy intellekt, kosmik texnologiyalar, aqlli shaharlar, yangi energiya va kelajak kasblari haqida savol bering.</p>
+  <button class="secondary" id="futureAsk">2076-yil haqida suhbatni boshlash</button>
+ </div>
+</section>
+
+<footer>MUZAFFAR AI © 2026–2027 · Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</footer>
+</div>
 <script>
 "use strict";
 const API_URL="https://muzaffar-ai-new.onrender.com";
 const $=id=>document.getElementById(id);
-let lastAnswer="",busy=false,mediaUrl=null;
-
-const catalog=[
-["🤖 AI VA AXBOROT",["Umumiy savol-javob","Matn yozish","Matn tahrirlash","Tarjima qilish","Maqola tayyorlash","Reja tuzish","G'oya ishlab chiqish","Tahlil qilish","Ma'lumot izlash","Xulosa tayyorlash","Taqdimot tayyorlash","Nutq yozish","Intervyuga tayyorgarlik","Savolnoma tuzish","Hisobot yozish","E'lon tayyorlash","Reklama matni","Ijtimoiy tarmoq matni","Loyiha tavsifi","Shaxsiy maslahat"]],
-["📚 TA'LIM",["Universitet tanlash","Kollej tanlash","Maktab fanlari","Matematika","Fizika","Kimyo","Biologiya","Tarix","Geografiya","Ingliz tili","Nemis tili","Rus tili","IELTS tayyorgarlik","Test tayyorlash","Imtihonga tayyorgarlik","Referat yozish","Kurs ishi rejasi","Diplom ishi rejasi","Onlayn ta'lim","Stipendiya izlash"]],
-["💼 ISH VA KARYERA",["Ish qidirish","Xorijda ish","Germaniyada ish","Zavod ishchilari","Qurilish ishchilari","Qo'riqchilik ishlari","Ombor ishlari","Haydovchilik ishlari","Mehmonxona ishlari","Restoran ishlari","Ish beruvchiga murojaat","CV tayyorlash","Rezyume tarjimasi","Motivatsion xat","Ish suhbatiga tayyorgarlik","Mehnat shartnomasi","Maosh tahlili","Kasb tanlash","Masofaviy ish","Karyera rejalashtirish"]],
-["✈️ MIGRATSIYA VA VIZA",["Germaniya vizasi","Polsha vizasi","AQSH vizasi","Kanada vizasi","Turkiya vizasi","Shengen vizasi","Talaba vizasi","Ish vizasi","Sayyohlik vizasi","Taklifnoma maslahati","Hujjatlar ro'yxati","Viza anketasi","Elchixonaga murojaat","Viza suhbatiga tayyorgarlik","O'qish migratsiyasi","Ish migratsiyasi","Doimiy yashash","Oilaviy birlashish","Pasport masalalari","Migratsiya maslahatlari"]],
-["🏢 BIZNES",["Biznes reja","Biznes g'oya","Kichik biznes","Startap loyihasi","Kompaniya ochish","Tadbirkorlik maslahati","Bozor tahlili","Raqobatchilar tahlili","Mijoz topish","Marketing strategiyasi","Reklama strategiyasi","Savdo strategiyasi","Franshiza maslahati","Investor topish","Hamkor topish","Biznes taqdimoti","Xarajatlar hisobi","Daromad prognozi","Biznesni rivojlantirish","Eksport biznesi"]],
-["🌐 SAVDO VA HAMKORLIK",["Import maslahati","Eksport maslahati","Xitoydan mahsulot","Turkiyadan mahsulot","Yevropaga eksport","Xalqaro yetkazib berish","Alibaba savdosi","Ulgurji savdo","Chakana savdo","Yetkazib beruvchi topish","Xaridor topish","Savdo shartnomasi","Mahsulot katalogi","Narx taklifi","Logistika","Bojxona maslahati","Tashqi savdo","Savdo muzokarasi","Xalqaro hamkorlik","Mahsulotni bozorga chiqarish"]],
-["⚖️ HUQUQIY MA'LUMOT",["Mehnat huquqi haqida","Fuqarolik huquqi haqida","Shartnoma tahlili","Ijara shartnomasi loyihasi","Oldi-sotdi shartnomasi","Ariza tayyorlash","Shikoyat tayyorlash","Da'vo arizasi loyihasi","Ishonchnoma maslahati","Meros masalalari","Oilaviy huquq","Nikoh masalalari","Ajrim masalalari","Iste'molchi huquqi","Tadbirkorlik huquqi","Soliq huquqi","Ma'muriy masalalar","Sudga tayyorgarlik","Hujjatlarni tushuntirish","Huquqiy ma'lumot"]],
-["💰 MOLIYA",["Shaxsiy budjet","Oila budjeti","Biznes budjeti","Kredit hisoblash","Kredit taqqoslash","Foiz hisoblash","To'lov jadvali","Daromad hisoblash","Xarajatlar tahlili","Jamg'arma rejasi","Investitsiya asoslari","Valyuta ma'lumoti","Soliq hisobi","Buxgalteriya asoslari","Moliyaviy hisobot","Tannarx hisoblash","Foyda hisoblash","Zarar tahlili","Pul oqimi rejasi","Moliyaviy savodxonlik"]],
-["🏗 QURILISH",["Suvoq ishlari","G'isht terish","Beton ishlari","Armatura ishlari","Payvandlash","Bo'yoq ishlari","Elektr montaj","Santexnika","Tom yopish","Pol yotqizish","Kafel terish","Gipsokarton","Qurilish smetasi","Qurilish materiallari","Uy loyihasi","Ta'mirlash rejasi","Qurilishni rejalash","Muhandislik maslahati","Texnika xavfsizligi","Qurilish ishiga ishchi topish"]],
-["🌱 QISHLOQ XO'JALIGI",["Dehqonchilik","Chorvachilik","Parrandachilik","Issiqxona tashkil etish","Tomchilatib sug'orish","Urug' tanlash","O'g'itlash rejasi","Ekin parvarishi","Hosildorlikni oshirish","Bog'dorchilik","Uzumchilik","Asalarichilik","Baliqchilik","Veterinariya ma'lumoti","Qishloq xo'jaligi texnikasi","Mahsulot sotish","Agrobiznes rejasi","Yer resurslari","Suv tejash","Fermer xo'jaligi"]],
-["🏥 SOG'LIQ VA TURMUSH",["Sog'liq haqida ma'lumot","Shifokorga savollar","Tibbiy hujjat tushuntirish","Tahlil natijalarini tushunish","Klinika topish","Shifokor mutaxassisligi","Sog'lom ovqatlanish","Jismoniy faollik","Vazn nazorati","Uyqu gigiyenasi","Birinchi yordam ma'lumoti","Dori haqida umumiy ma'lumot","Profilaktika","Bolalar parvarishi","Oila salomatligi","Ruhiy farovonlik","Sport mashg'ulotlari","Reabilitatsiya ma'lumoti","Tibbiy safar","Sog'lom turmush rejasi"]],
-["🧳 SAYOHAT VA TURIZM",["Sayohat rejalash","Mehmonxona qidirish","Aviachipta ma'lumoti","Poyezd sayohati","Turistik yo'nalish","O'zbekiston turizmi","Germaniya sayohati","Turkiya sayohati","Yevropa sayohati","Oilaviy sayohat","Sayohat budjeti","Safar hujjatlari","Sug'urta ma'lumoti","Yo'l xaritasi","Ekskursiya rejalash","Ziyorat sayohati","Dam olish maskanlari","Turistik biznes","Mehmon kutib olish","Sayohat maslahatlari"]],
-["📄 HUJJATLAR",["Ariza yozish","Tarjimai hol","Ishga ariza","Taklifnoma matni","Rasmiy xat","Shikoyat xati","Tushuntirish xati","Tavsiyanoma","Ishonchnoma loyihasi","Ma'lumotnoma matni","PDF hujjat tayyorlash","Word hujjat tayyorlash","CV dizayni","Diplom tarjimasi","Hujjatni tahrirlash","Hujjatni qisqartirish","Hujjatni formatlash","Rasmiy tarjima loyihasi","Nemischa xat","Inglizcha xat"]],
-["🎨 IJOD VA MEDIA",["Logo g'oyasi","Brend nomi","Brend strategiyasi","Poster matni","Banner matni","Video ssenariysi","Reklama videosi rejasi","YouTube g'oyasi","TikTok g'oyasi","Instagram post","Instagram bio","Telegram kanal rejasi","Kontent reja","Foto tavsifi","Dizayn g'oyasi","Taqdimot dizayni","Slogan yaratish","Hikoya yozish","She'r yozish","Ijodiy loyiha"]],
-["🏅 SPORT VA RIVOJLANISH",["Sport reja","Taekwondo mashg'uloti","Futbol mashg'uloti","Boks mashg'uloti","Kurash mashg'uloti","Yugurish rejasi","Jismoniy tayyorgarlik","Sport akademiyasi","Murabbiylik rejasi","Sport biznesi","Musobaqaga tayyorgarlik","Sport ovqatlanishi","Mashg'ulot jadvali","Sport loyiha","Jamoa boshqaruvi","Sport tadbiri","Motivatsiya","Maqsad qo'yish","Vaqtni boshqarish","Shaxsiy rivojlanish"]]
-];
-
-function addMessage(text,type){const el=document.createElement("div");el.className="message "+type;el.textContent=text;$("chat").appendChild(el);$("chat").scrollTop=$("chat").scrollHeight;return el}
-function setDocument(text,title="MUZAFFAR AI hujjati"){$("docTitle").value=title;$("docContent").value=text;$("documents").scrollIntoView({behavior:"smooth"})}
-async function sendMessage(){
- const prompt=$("question").value.trim();if(!prompt||busy)return;
- addMessage(prompt,"user");$("question").value="";busy=true;$("sendButton").disabled=true;
- const loading=addMessage("MUZAFFAR AI javob tayyorlamoqda...","ai");
- try{
-  const r=await fetch(API_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt})});
-  const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{throw new Error("Server JSON javob bermadi. HTTP "+r.status)}
-  if(!r.ok)throw new Error(data.detail||"Server xatosi: "+r.status);
-  const answer=data.reply||data.response||data.answer;if(!answer)throw new Error("AI javobi bo'sh qaytdi.");
-  lastAnswer=String(answer);loading.textContent=lastAnswer;
-  const bar=document.createElement("div");bar.className="actions";
-  [["📕 PDF yuklab olish","pdf"],["📘 Word yuklab olish","docx"],["✍️ Hujjatga o'tkazish","edit"]].forEach(([label,kind])=>{const b=document.createElement("button");b.textContent=label;b.className=kind==="pdf"?"pdf":kind==="docx"?"docx":"secondary";b.onclick=()=>kind==="edit"?setDocument(lastAnswer):downloadFile("/"+kind,{title:"MUZAFFAR AI hujjati",content:lastAnswer},kind==="pdf"?"muzaffar_ai.pdf":"muzaffar_ai.docx",b,$("documentStatus"));bar.appendChild(b)});
-  loading.appendChild(bar);
- }catch(e){loading.textContent="Xatolik: "+e.message}
- finally{busy=false;$("sendButton").disabled=false;$("question").focus()}
+let lastAnswer="";
+function status(id,msg){$(id).textContent=msg}
+function addMessage(text,who="bot"){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("chatbox").appendChild(d);$("chatbox").scrollTop=$("chatbox").scrollHeight}
+async function readResponse(res){
+ const type=res.headers.get("content-type")||"";
+ if(!res.ok){let t=await res.text();throw new Error(t.slice(0,350)||("HTTP "+res.status))}
+ if(type.includes("application/json")){const j=await res.json();return j}
+ return res.blob();
 }
-async function downloadFile(endpoint,payload,filename,button,status){
- const old=button.textContent;button.disabled=true;button.textContent="Tayyorlanmoqda...";status.textContent="Server fayl tayyorlamoqda...";
+async function sendChat(text){
+ text=(text||"").trim();if(!text)return;
+ addMessage(text,"user");$("chatInput").value="";$("sendBtn").disabled=true;status("chatStatus","Javob tayyorlanmoqda...");
+ try{
+  const r=await fetch(API_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,gender:$("assistantGender").value})});
+  const data=await readResponse(r);
+  let answer=typeof data==="string"?data:(data.answer||data.response||data.reply||data.message||JSON.stringify(data));
+  lastAnswer=answer;addMessage(answer,"bot");status("chatStatus","Tayyor.");
+ }catch(e){addMessage("Server bilan bog‘lanishda xatolik: "+e.message,"bot");status("chatStatus","Ulanish xatosi. Render server holatini tekshiring.");}
+ finally{$("sendBtn").disabled=false}
+}
+$("sendBtn").onclick=()=>sendChat($("chatInput").value);
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat($("chatInput").value)}});
+$("speakBtn").onclick=()=>{if(!lastAnswer)return status("chatStatus","Hali o‘qiladigan javob yo‘q.");if(!("speechSynthesis"in window))return status("chatStatus","Bu brauzer ovoz chiqarishni qo‘llamaydi.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAnswer);u.lang="uz-UZ";const voices=speechSynthesis.getVoices();const selected=$("voiceSelect").value;if(selected!=="default"){const v=voices.find(x=>x.name===selected);if(v)u.voice=v;}speechSynthesis.speak(u)};
+$("copyBtn").onclick=async()=>{if(!lastAnswer)return status("chatStatus","Nusxa olish uchun javob yo‘q.");try{await navigator.clipboard.writeText(lastAnswer);status("chatStatus","Javob nusxalandi.");}catch(e){status("chatStatus","Nusxa olish bu brauzerda ruxsat etilmadi.")}};
+function loadVoices(){const s=$("voiceSelect");if(s.options.length>1)return;speechSynthesis.getVoices().forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;s.appendChild(o)})}
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+$("micBtn").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return status("chatStatus","Ovozli kiritish uchun Chrome brauzeridan foydalaning.");const rec=new SR();rec.lang="uz-UZ";rec.onstart=()=>status("chatStatus","Tinglayapman...");rec.onresult=e=>{$("chatInput").value=e.results[0][0].transcript;status("chatStatus","Ovoz matnga aylantirildi. Yuborish tugmasini bosing.")};rec.onerror=e=>status("chatStatus","Mikrofon xatosi: "+e.error);rec.start()};
+$("futureAsk").onclick=()=>{location.hash="#chat";sendChat("2076-yilda dunyo texnologiyalari, sun’iy intellekt, robototexnika va inson hayoti qanday o‘zgarishi mumkin? Dalillangan ma’lumot va taxminlarni ajratib tushuntir.")};
+
+async function mediaRequest(endpoint,payload,statusId,resultId){
+ status(statusId,"So‘rov yuborilmoqda...");
  try{
   const r=await fetch(API_URL+endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  if(!r.ok){const t=await r.text();let m=t;try{m=JSON.parse(t).detail||t}catch{}throw new Error(m||"HTTP "+r.status)}
-  const blob=await r.blob();if(!blob.size)throw new Error("Bo'sh fayl qaytdi.");
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  status.textContent="Tayyor: "+filename+" — yuklab olish boshlandi.";
- }catch(e){status.textContent="Xatolik: "+e.message}
- finally{button.disabled=false;button.textContent=old}
+  const type=r.headers.get("content-type")||"";
+  if(!r.ok){const t=await r.text();throw new Error(t.slice(0,300)||("HTTP "+r.status))}
+  if(type.includes("application/json")){const j=await r.json();const url=j.url||j.image_url||j.video_url||j.result_url;if(url){const el=$(resultId);if(el.tagName==="VIDEO")el.src=url;else el.src=url;el.style.display="block";status(statusId,"Natija tayyor.");}else status(statusId,j.message||j.status||"So‘rov serverga qabul qilindi. Natija formati server javobiga bog‘liq.");}
+  else{const blob=await r.blob();const url=URL.createObjectURL(blob);const el=$(resultId);el.src=url;el.style.display="block";status(statusId,"Natija tayyor.");}
+ }catch(e){status(statusId,"Xatolik: "+e.message+" | Server endpointi va AI token sozlamalarini tekshirish kerak.");}
 }
-$("sendButton").onclick=sendMessage;
-$("question").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-$("pdfButton").onclick=()=>{const content=$("docContent").value.trim();if(!content)return alert("Hujjat matnini kiriting.");downloadFile("/pdf",{title:$("docTitle").value||"MUZAFFAR AI hujjati",content},"muzaffar_ai.pdf",$("pdfButton"),$("documentStatus"))};
-$("docxButton").onclick=()=>{const content=$("docContent").value.trim();if(!content)return alert("Hujjat matnini kiriting.");downloadFile("/docx",{title:$("docTitle").value||"MUZAFFAR AI hujjati",content},"muzaffar_ai.docx",$("docxButton"),$("documentStatus"))};
-$("xlsxButton").onclick=()=>$("excelPanel").scrollIntoView({behavior:"smooth"});
-function parseRows(s){return s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(line=>line.split(",").map(v=>{v=v.trim();return /^-?\d+(\.\d+)?$/.test(v)?Number(v):v}))}
-$("excelCreateButton").onclick=()=>{const headers=$("excelHeaders").value.split(",").map(x=>x.trim()).filter(Boolean),rows=parseRows($("excelRows").value);if(!headers.length||!rows.length)return alert("Ustun va qatorlarni kiriting.");if(rows.some(r=>r.length!==headers.length))return alert("Har bir qatordagi ustunlar soni mos bo'lsin.");downloadFile("/xlsx",{title:$("excelTitle").value,headers,rows},"muzaffar_ai.xlsx",$("excelCreateButton"),$("excelStatus"))};
-
-function renderCatalog(){
- let selected=-1;const cats=$("categories"),services=$("services"),search=$("search");
- function draw(){
-  cats.replaceChildren();services.replaceChildren();let count=0;const q=search.value.toLocaleLowerCase("uz-UZ").trim();
-  const all=document.createElement("button");all.className="category"+(selected===-1?" active":"");all.textContent="Barchasi";all.onclick=()=>{selected=-1;draw()};cats.appendChild(all);
-  catalog.forEach((cat,i)=>{const b=document.createElement("button");b.className="category"+(selected===i?" active":"");b.textContent=cat[0];b.onclick=()=>{selected=i;draw()};cats.appendChild(b)});
-  catalog.forEach((cat,i)=>{if(selected!==-1&&selected!==i)return;cat[1].forEach(s=>{if(q&&!s.toLocaleLowerCase("uz-UZ").includes(q)&&!cat[0].toLocaleLowerCase("uz-UZ").includes(q))return;count++;const b=document.createElement("button");b.className="service";const strong=document.createElement("strong");strong.textContent=s;const small=document.createElement("small");small.textContent=cat[0]+" · Tanlash";b.append(strong,small);b.onclick=()=>{$("question").value=s+" bo'yicha menga batafsil yordam bering."; $("chatPanel").scrollIntoView({behavior:"smooth"});$("question").focus()};services.appendChild(b)})});
-  $("count").textContent=count+" ta xizmat ko'rsatilmoqda. Jami: "+catalog.reduce((n,c)=>n+c[1].length,0)+" ta xizmat.";
-  $("emptyMessage").hidden=count!==0;
- }
- search.addEventListener("input",draw);draw();
-}
-renderCatalog();
-
-$("voiceButton").onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$("chatStatus").textContent="Brauzeringiz ovozli kiritishni qo'llab-quvvatlamaydi.";return}
- const rec=new SR();rec.lang="uz-UZ";rec.interimResults=false;
- $("chatStatus").textContent="Tinglayapman...";
- rec.onresult=e=>{$("question").value=e.results[0][0].transcript;$("chatStatus").textContent="Ovoz matnga aylantirildi.";sendMessage()};
- rec.onerror=e=>$("chatStatus").textContent="Ovoz xatosi: "+e.error;rec.start();
+$("imageBtn").onclick=()=>{const p=$("imagePrompt").value.trim();if(!p)return status("imageStatus","Avval rasm tavsifini yozing.");mediaRequest("/generate-image",{prompt:p},"imageStatus","imageResult")};
+$("videoBtn").onclick=()=>{const p=$("videoPrompt").value.trim();if(!p)return status("videoStatus","Avval video yoki film tavsifini yozing.");mediaRequest("/generate-video",{prompt:p},"videoStatus","videoResult")};
+$("photoFile").onchange=()=>{const f=$("photoFile").files[0];if(!f)return;const u=URL.createObjectURL(f);$("photoPreview").src=u;$("photoPreview").style.display="block"};
+$("photoBtn").onclick=async()=>{
+ const f=$("photoFile").files[0];if(!f)return status("photoStatus","Avval surat yuklang.");
+ const fd=new FormData();fd.append("file",f);fd.append("style",$("photoStyle").value);fd.append("prompt",$("photoStyle").value);
+ status("photoStatus","Surat serverga yuborilmoqda...");
+ try{const r=await fetch(API_URL+"/generate-image",{method:"POST",body:fd});if(!r.ok)throw new Error((await r.text()).slice(0,300));const ct=r.headers.get("content-type")||"";if(ct.includes("application/json")){const j=await r.json();const u=j.url||j.image_url||j.result_url;if(u){$("photoResult").src=u;$("photoResult").style.display="block";status("photoStatus","Natija tayyor.")}else status("photoStatus",j.message||"Server so‘rovni qabul qildi.")}else{const u=URL.createObjectURL(await r.blob());$("photoResult").src=u;$("photoResult").style.display="block";status("photoStatus","Natija tayyor.")}}
+ catch(e){status("photoStatus","Xatolik: "+e.message+" | Backend fayl yuklash formatini qo‘llashi kerak.")}
 };
-$("readButton").onclick=()=>{if(!lastAnswer)return alert("Hali AI javobi yo'q.");if(!("speechSynthesis"in window))return alert("Ovozli o'qish qo'llab-quvvatlanmaydi.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAnswer);u.lang="uz-UZ";speechSynthesis.speak(u)};
-$("copyButton").onclick=async()=>{if(!lastAnswer)return alert("Hali AI javobi yo'q.");try{await navigator.clipboard.writeText(lastAnswer);$("chatStatus").textContent="Javob nusxalandi."}catch{$("chatStatus").textContent="Nusxalash uchun brauzer ruxsati kerak."}};
-$("clearButton").onclick=()=>{$("chat").replaceChildren();addMessage("Chat tozalandi. Yangi savolingizni yozing.","ai");lastAnswer=""};
-
-async function generateMedia(type){
- const prompt=$("mediaPrompt").value.trim();if(!prompt)return alert("Avval rasm yoki video tavsifini yozing.");
- const button=$(type==="image"?"imageButton":"videoButton"),status=$("mediaStatus"),old=button.textContent;
- button.disabled=true;button.textContent="Yaratilmoqda...";status.textContent="Server generatsiyani boshladi. Bu biroz vaqt olishi mumkin.";
+async function makeDoc(kind){
+ const title=$("docTitle").value.trim()||"MUZAFFAR AI hujjati",content=$("docContent").value.trim();if(!content)return status("docStatus","Avval hujjat matnini kiriting.");
+ status("docStatus",kind.toUpperCase()+" tayyorlanmoqda...");
  try{
-  const r=await fetch(API_URL+(type==="image"?"/generate-image":"/generate-video"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-  if(!r.ok){const t=await r.text();let m=t;try{m=JSON.parse(t).detail||t}catch{}throw new Error(m||"HTTP "+r.status)}
-  const blob=await r.blob();if(!blob.size)throw new Error("Server bo'sh fayl qaytardi.");
-  if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(blob);
-  const box=$("mediaResult");box.replaceChildren();
-  if(type==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="MUZAFFAR AI yaratgan rasm";box.appendChild(img);$("mediaDownload").download="muzaffar-ai-rasm.png"}
-  else{const video=document.createElement("video");video.src=mediaUrl;video.controls=true;video.playsInline=true;box.appendChild(video);$("mediaDownload").download="muzaffar-ai-video.mp4"}
-  $("mediaDownload").href=mediaUrl;$("mediaPreview").style.display="block";status.textContent="Tayyor! Faylni ko'rishingiz yoki yuklab olishingiz mumkin.";
- }catch(e){status.textContent="Xatolik: "+e.message}
- finally{button.disabled=false;button.textContent=old}
+  const r=await fetch(API_URL+"/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,content,text:content})});
+  if(!r.ok)throw new Error((await r.text()).slice(0,300));
+  const blob=await r.blob();const ext=kind==="pdf"?"pdf":kind==="docx"?"docx":"xlsx";const a=document.createElement("a");const u=URL.createObjectURL(blob);a.href=u;a.download="muzaffar-ai-hujjat."+ext;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);status("docStatus","Fayl yuklab olindi.");
+ }catch(e){status("docStatus","Xatolik: "+e.message+" | Backend hujjat endpointi formatini tekshiring.")}
 }
-$("imageButton").onclick=()=>generateMedia("image");
-$("videoButton").onclick=()=>generateMedia("video");
+document.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>makeDoc(b.dataset.doc));
 </script>
 </body>
 </html>
