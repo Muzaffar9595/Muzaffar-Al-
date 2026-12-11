@@ -11,4 +11,5 @@ python-docx
 openpyxl
 huggingface-hub
 Pillow
+google-genai
 
