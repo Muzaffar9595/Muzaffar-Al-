@@ -1,15 +1,9 @@
 
-openai
 fastapi
 uvicorn
 gunicorn
-requests
-python-dotenv
 python-multipart
 reportlab
 python-docx
 openpyxl
-huggingface-hub
-Pillow
 google-genai
-
