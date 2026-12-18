@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b20">
+<title>MUZAFFAR AI — Creator Studio 2070</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MUZAFFAR AI</h1>
+  <p>CREATOR STUDIO · FUTURE INTELLIGENCE 2070</p>
+  <span>● AI STUDIO ONLINE</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Kelajakni o'z tasavvuringiz bilan yarating</h2>
+    <p>Rasm · Video · Kino · Multfilm</p>
+  </section>
+
+  <section class="studio">
+    <h2>AI CREATOR</h2>
+    <textarea id="prompt" placeholder="Nima yaratmoqchisiz? Batafsil yozing..."></textarea>
+
+    <label for="upload">Rasm yuklash</label>
+    <input type="file" id="upload" accept="image/*">
+
+    <div class="buttons">
+      <button onclick="create('image')">🎨 Rasm yaratish</button>
+      <button onclick="create('video')">🎬 Video yaratish</button>
+      <button onclick="create('film')">🎥 Qisqa film</button>
+      <button onclick="create('cartoon')">🧸 Multfilm</button>
+    </div>
+
+    <div id="status">Ijod qilish uchun tavsif yozing.</div>
+    <div id="result"></div>
+  </section>
+</main>
+
+<footer>MUZAFFAR AI © 2026 · Creator Studio 2070</footer>
+<script src="app.js"></script>
+</body>
+</html>
