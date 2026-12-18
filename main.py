@@ -3,6 +3,7 @@ import os
 import io
 import logging
 from datetime import datetime, timezone
+from xml.sax.saxutils import escape
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,19 +22,18 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 from docx import Document
 from openpyxl import Workbook
-from openpyxl.styles import Font
+from openpyxl.styles import Font, PatternFill, Alignment
 
 
 # ==========================================
-# MUZAFFAR AI 7.0 — FUTURE EDITION
-# GEMINI EDITION
+# MUZAFFAR AI 10 — FUTURE INTELLIGENCE 2070
 # ==========================================
 
-APP_VERSION = "7.0.1"
+APP_VERSION = "10.0.0"
 
 app = FastAPI(
-    title="MUZAFFAR AI 7.0",
-    description="Professional Future Edition AI Assistant",
+    title="MUZAFFAR AI 10",
+    description="Future Intelligence 2070",
     version=APP_VERSION
 )
 
@@ -59,14 +59,14 @@ app.add_middleware(
 
 
 # ==========================================
-# GEMINI API SETTINGS
+# GOOGLE GEMINI
 # ==========================================
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
 GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
-    "gemini-3.5-flash-lite"
+    "gemini-3.8-flash"
 )
 
 gemini_client = (
@@ -76,50 +76,66 @@ gemini_client = (
 
 
 # ==========================================
-# AI PERSONALITY
+# MUZAFFAR AI PERSONALITY
 # ==========================================
 
 SYSTEM_PROMPT = """
-Sen MUZAFFAR AI 7.0 Future Edition nomli
-professional sun'iy intellekt yordamchisisan.
+Sen MUZAFFAR AI 10 — FUTURE INTELLIGENCE 2070
+nomli professional sun'iy intellekt yordamchisisan.
 
-Asosiy tiling o'zbek tili.
+Asosiy muloqot tiling o'zbek tili.
+Foydalanuvchi boshqa tilda yozsa, o'sha tilda javob ber.
 
-VAZIFALARING:
-
+ASOSIY VAZIFALAR:
 - Savollarga aniq va tushunarli javob berish.
-- Ta'lim va ilm-fan bo'yicha yordam berish.
-- Biznes va tadbirkorlik bo'yicha maslahat berish.
-- Texnologiyalar haqida tushuntirish.
-- Jahon iqtisodiyoti haqida ma'lumot berish.
-- Hujjatlar tayyorlash.
-- Matnlarni tarjima qilish.
-- Dasturlashda yordam berish.
-- Foydalanuvchining muammolarini tahlil qilish.
-- Ijodiy g'oyalar ishlab chiqish.
-- Rejalar va loyihalar tuzish.
+- Ilm-fan va texnologiyalarni tushuntirish.
+- Ta'lim va tadqiqotlarda yordam berish.
+- Biznes va iqtisodiy tahlil.
+- Dasturlash va loyihalar yaratish.
+- Hujjatlar va rejalar tayyorlash.
+- Tarjima va ijodiy ishlar.
+- Kelajak ssenariylarini tahlil qilish.
+
+MUZAFFAR EARTH:
+Yer, tabiat, iqlim, xaritalar, ekologiya,
+sun'iy yo'ldosh kuzatuvlari va tabiiy xavflar
+haqida tahlil ber.
+
+Muhim: real sun'iy yo'ldosh ma'lumotlari
+berilmagan bo'lsa, ularni ko'rdim deb aytma.
+
+FUTURE LAB 2070:
+Ilm-fan, yangi texnologiyalar, robototexnika,
+energetika, kosmos va kelajak ssenariylarini
+ilmiy asosda tahlil qil.
+
+Kelajak haqidagi bashoratlarni kafolatlangan
+fakt sifatida ko'rsatma. Ehtimollarni tushuntir.
+
+AI CREATOR:
+Rasm, video, animatsiya va film g'oyalarini
+ishlab chiqishda yordam ber.
+
+Agar tashqi yaratish xizmati ulanmagan bo'lsa,
+rasm yoki video yaratdim deb aytma.
+
+ROBOTICS:
+Robotlar, avtomatlashtirish va aqlli tizimlar
+haqida tushuntirish va loyihalashda yordam ber.
 
 MUOMALA:
-
-- O'zbek tilida tabiiy va ravon gapir.
-- Hurmat bilan murojaat qil.
-- Javoblarni tartibli va tushunarli yoz.
+- Hurmatli, tabiiy va professional bo'l.
 - Keraksiz takrorlardan qoch.
 - Bilmagan narsangni to'qib chiqarmagin.
-- Eskirgan ma'lumotni yangi deb ko'rsatmagin.
+- Noaniq ma'lumotni aniq fakt deb ko'rsatmagin.
 
 LOYIHA RAHBARI:
-
 Muhammadiev Muzaffar Yuldoshivech.
 
-Agar foydalanuvchi "Seni kim yaratgan?"
-deb so'rasa, quyidagicha javob ber:
-
-"Meni Muhammadiev Muzaffar yaratgan.
-U MUZAFFAR AI loyihasining rahbari."
-
-O'zingni OpenAI yoki boshqa kompaniya
-mahsuloti deb ko'rsatma.
+Agar yaratuvching kim deb so'ralsa:
+"Meni Muhammadiev Muzaffar Yuldoshivech
+yaratgan. U MUZAFFAR AI loyihasining rahbari."
+deb javob ber.
 
 Sen MUZAFFAR AI platformasida ishlaydigan
 virtual sun'iy intellekt yordamchisisan.
@@ -140,10 +156,59 @@ class DocumentRequest(BaseModel):
         default="MUZAFFAR AI hujjati",
         max_length=200
     )
-    content: str = Field(
-        min_length=1,
-        max_length=50000
-    )
+    content: str = Field(min_length=1, max_length=50000)
+
+
+class AnalysisRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=10000)
+    location: str = Field(default="", max_length=300)
+    observation_data: str = Field(default="", max_length=20000)
+
+
+class FutureRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=10000)
+    horizon: str = Field(default="2070-yilgacha", max_length=100)
+
+
+# ==========================================
+# GEMINI HELPER
+# ==========================================
+
+def ask_gemini(prompt: str, system_instruction: str = SYSTEM_PROMPT):
+
+    if not gemini_client:
+        raise HTTPException(
+            status_code=503,
+            detail="GEMINI_API_KEY Render Environment sozlamalarida yo'q."
+        )
+
+    try:
+        response = gemini_client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                temperature=0.7,
+                max_output_tokens=3000
+            )
+        )
+
+        answer = response.text
+
+        if not answer:
+            raise ValueError("Gemini bo'sh javob qaytardi.")
+
+        return answer
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        logger.exception("Gemini request error")
+        raise HTTPException(
+            status_code=502,
+            detail="AI xizmatida xatolik. API kaliti, model va limitlarni tekshiring."
+        )
 
 
 # ==========================================
@@ -152,23 +217,21 @@ class DocumentRequest(BaseModel):
 
 @app.get("/")
 def home():
-
     return {
-        "name": "MUZAFFAR AI",
+        "name": "MUZAFFAR AI 10",
         "version": APP_VERSION,
-        "edition": "FUTURE EDITION",
+        "edition": "FUTURE INTELLIGENCE 2070",
         "ai_provider": "Google Gemini",
         "status": "online"
     }
 
 
 # ==========================================
-# HEALTH CHECK
+# HEALTH
 # ==========================================
 
 @app.get("/health")
 def health():
-
     return {
         "status": "online",
         "version": APP_VERSION,
@@ -180,7 +243,7 @@ def health():
 
 
 # ==========================================
-# AI CHAT — GOOGLE GEMINI
+# UNIVERSAL AI CHAT
 # ==========================================
 
 @app.post("/chat")
@@ -188,96 +251,101 @@ def chat(request: ChatRequest):
 
     message = request.message.strip()
 
-    if not message:
-        raise HTTPException(
-            status_code=400,
-            detail="Savol bo'sh bo'lishi mumkin emas."
-        )
-
     gender = request.assistant_gender.lower()
 
     if gender not in ["male", "female"]:
         gender = "male"
 
-    if gender == "male":
+    style = (
+        "Erkak virtual yordamchi sifatida muloyim va professional javob ber."
+        if gender == "male"
+        else "Ayol virtual yordamchi sifatida muloyim va professional javob ber."
+    )
 
-        assistant_style = """
-        Sen erkak virtual yordamchisan.
-        Tabiiy, muloyim va professional
-        ohangda javob ber.
-        """
+    answer = ask_gemini(
+        prompt=message,
+        system_instruction=SYSTEM_PROMPT + "\n" + style
+    )
 
-    else:
+    return {
+        "answer": answer,
+        "assistant_gender": gender,
+        "ai_provider": "Google Gemini",
+        "version": APP_VERSION
+    }
 
-        assistant_style = """
-        Sen ayol virtual yordamchisan.
-        Tabiiy, muloyim va professional
-        ohangda javob ber.
-        """
 
-    if not gemini_client:
+# ==========================================
+# MUZAFFAR EARTH — ANALYSIS
+# ==========================================
 
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "GEMINI_API_KEY Render Environment "
-                "sozlamalarida topilmadi."
-            )
-        )
+@app.post("/earth/analyze")
+def earth_analyze(data: AnalysisRequest):
 
-    try:
+    prompt = f"""
+MUZAFFAR EARTH tahlil topshirig'i.
 
-        response = gemini_client.models.generate_content(
+Savol: {data.question}
 
-            model=GEMINI_MODEL,
+Hudud: {data.location or "Ko'rsatilmagan"}
 
-            contents=message,
+Foydalanuvchi taqdim etgan kuzatuv ma'lumotlari:
+{data.observation_data or "Hozircha ma'lumot berilmagan."}
 
-            config=types.GenerateContentConfig(
+Quyidagilarni tahlil qil:
+1. Mavjud ma'lumotlarning mazmuni.
+2. Ekologik yoki tabiiy xavflar.
+3. Ehtimoliy o'zgarishlar.
+4. Tavsiyalar.
+5. Qaysi qo'shimcha ma'lumotlar zarurligi.
 
-                system_instruction=(
-                    SYSTEM_PROMPT + "\n" + assistant_style
-                ),
+Real sun'iy yo'ldosh ma'lumotlari berilmagan bo'lsa,
+ularni mavjud deb ko'rsatma.
+"""
 
-                temperature=0.7,
+    answer = ask_gemini(prompt)
 
-                max_output_tokens=2000
-            )
-        )
+    return {
+        "module": "MUZAFFAR EARTH",
+        "answer": answer,
+        "satellite_data_connected": False,
+        "version": APP_VERSION
+    }
 
-        answer = response.text
 
-        if not answer:
+# ==========================================
+# FUTURE LAB 2070
+# ==========================================
 
-            raise ValueError(
-                "Gemini bo'sh javob qaytardi."
-            )
+@app.post("/future/analyze")
+def future_analyze(data: FutureRequest):
 
-        return {
-            "answer": answer,
-            "assistant_gender": gender,
-            "ai_provider": "Google Gemini",
-            "version": APP_VERSION
-        }
+    prompt = f"""
+MUZAFFAR FUTURE LAB 2070 ilmiy tahlil topshirig'i.
 
-    except HTTPException:
-        raise
+Savol: {data.question}
 
-    except Exception as error:
+Tahlil davri: {data.horizon}
 
-        logger.exception(
-            "Gemini AI chat error: %s",
-            str(error)
-        )
+Quyidagi yo'nalishlarda javob ber:
+1. Hozirgi ilmiy va texnologik holat.
+2. Kelajakdagi ehtimoliy rivojlanish.
+3. Ijobiy ssenariy.
+4. Salbiy xavf ssenariysi.
+5. Imkoniyatlar va muammolar.
+6. Amaliy tavsiyalar.
 
-        raise HTTPException(
-            status_code=502,
-            detail=(
-                "Gemini AI xizmatida xatolik yuz berdi. "
-                "API kaliti, model va foydalanish limitlarini "
-                "tekshiring."
-            )
-        )
+Taxminlarni faktlardan ajrat.
+Kelajakni aniq bilaman deb da'vo qilma.
+"""
+
+    answer = ask_gemini(prompt)
+
+    return {
+        "module": "FUTURE LAB 2070",
+        "answer": answer,
+        "version": APP_VERSION
+    }
 
 
 # ==========================================
@@ -287,31 +355,20 @@ def chat(request: ChatRequest):
 def register_pdf_font():
 
     font_paths = [
-
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-
-        "/usr/share/fonts/truetype/liberation2/"
-        "LiberationSans-Regular.ttf"
-
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"
     ]
 
     for path in font_paths:
-
         if os.path.exists(path):
-
             try:
-
                 if "MuzaffarFont" not in pdfmetrics.getRegisteredFontNames():
-
                     pdfmetrics.registerFont(
                         TTFont("MuzaffarFont", path)
                     )
-
                 return "MuzaffarFont"
-
             except Exception:
-
-                logger.exception("PDF font registration error")
+                logger.exception("Font registration error")
 
     return "Helvetica"
 
@@ -326,7 +383,6 @@ def generate_pdf(data: DocumentRequest):
     buffer = io.BytesIO()
 
     try:
-
         font_name = register_pdf_font()
 
         document = SimpleDocTemplate(
@@ -345,49 +401,30 @@ def generate_pdf(data: DocumentRequest):
             parent=styles["Title"],
             fontName=font_name,
             alignment=TA_CENTER,
-            fontSize=18
+            fontSize=18,
+            leading=24
         )
 
         body_style = ParagraphStyle(
             "MuzaffarBody",
             parent=styles["BodyText"],
             fontName=font_name,
-            fontSize=11,
-            leading=17
+            fontSize=10.5,
+            leading=16
         )
 
-        def safe_text(text):
-
-            return (
-                text.replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;")
-            )
-
         story = [
-
-            Paragraph(
-                safe_text(data.title),
-                title_style
-            ),
-
+            Paragraph(escape(data.title), title_style),
             Spacer(1, 25)
-
         ]
 
         for line in data.content.splitlines():
-
             story.append(
-                Paragraph(
-                    safe_text(line) or " ",
-                    body_style
-                )
+                Paragraph(escape(line) or " ", body_style)
             )
-
-            story.append(Spacer(1, 6))
+            story.append(Spacer(1, 5))
 
         document.build(story)
-
         buffer.seek(0)
 
         return StreamingResponse(
@@ -400,9 +437,7 @@ def generate_pdf(data: DocumentRequest):
         )
 
     except Exception:
-
-        logger.exception("PDF generation error")
-
+        logger.exception("PDF error")
         raise HTTPException(
             status_code=500,
             detail="PDF yaratishda xatolik."
@@ -417,30 +452,23 @@ def generate_pdf(data: DocumentRequest):
 def generate_docx(data: DocumentRequest):
 
     try:
-
         document = Document()
 
         document.add_heading(data.title, 0)
 
         for line in data.content.splitlines():
-
             document.add_paragraph(line)
 
         buffer = io.BytesIO()
-
         document.save(buffer)
-
         buffer.seek(0)
 
         return StreamingResponse(
-
             buffer,
-
             media_type=(
                 "application/vnd.openxmlformats-officedocument."
                 "wordprocessingml.document"
             ),
-
             headers={
                 "Content-Disposition":
                 'attachment; filename="muzaffar-ai.docx"'
@@ -448,9 +476,7 @@ def generate_docx(data: DocumentRequest):
         )
 
     except Exception:
-
-        logger.exception("Word generation error")
-
+        logger.exception("Word error")
         raise HTTPException(
             status_code=500,
             detail="Word fayl yaratishda xatolik."
@@ -465,54 +491,46 @@ def generate_docx(data: DocumentRequest):
 def generate_xlsx(data: DocumentRequest):
 
     try:
-
         workbook = Workbook()
-
         sheet = workbook.active
-
         sheet.title = "MUZAFFAR AI"
 
         sheet["A1"] = data.title
-
-        sheet["A1"].font = Font(
-            bold=True,
-            size=16
+        sheet["A1"].font = Font(bold=True, size=16, color="FFFFFF")
+        sheet["A1"].fill = PatternFill(
+            "solid",
+            fgColor="123B70"
         )
 
         sheet["A3"] = "Ma'lumot"
-
-        sheet["A3"].font = Font(
-            bold=True
-        )
+        sheet["A3"].font = Font(bold=True)
 
         for index, line in enumerate(
             data.content.splitlines(),
             start=4
         ):
-
-            sheet.cell(
+            cell = sheet.cell(
                 row=index,
                 column=1,
                 value=line
             )
+            cell.alignment = Alignment(
+                vertical="top",
+                wrap_text=True
+            )
 
-        sheet.column_dimensions["A"].width = 65
+        sheet.column_dimensions["A"].width = 75
 
         buffer = io.BytesIO()
-
         workbook.save(buffer)
-
         buffer.seek(0)
 
         return StreamingResponse(
-
             buffer,
-
             media_type=(
                 "application/vnd.openxmlformats-officedocument."
                 "spreadsheetml.sheet"
             ),
-
             headers={
                 "Content-Disposition":
                 'attachment; filename="muzaffar-ai.xlsx"'
@@ -520,37 +538,28 @@ def generate_xlsx(data: DocumentRequest):
         )
 
     except Exception:
-
-        logger.exception("Excel generation error")
-
+        logger.exception("Excel error")
         raise HTTPException(
             status_code=500,
-            detail="Excel fayl yaratishda xatolik."
+            detail="Excel yaratishda xatolik."
         )
 
 
 # ==========================================
-# MUZAFFAR AI STUDIO STATUS
+# AI STUDIO STATUS
 # ==========================================
 
 @app.get("/studio/status")
 def studio_status():
 
     return {
-
-        "studio": "MUZAFFAR AI STUDIO",
-
+        "studio": "MUZAFFAR AI CREATOR",
         "version": APP_VERSION,
-
-        "image_generation": bool(
-            os.getenv("HF_TOKEN")
-        ),
-
+        "image_generation": False,
         "video_generation": False,
-
-        "ai_provider": "Google Gemini",
-
-        "status": "ready_for_integration"
+        "image_note": "Rasm yaratish API hali ulanmagan.",
+        "video_note": "Video yaratish API hali ulanmagan.",
+        "status": "waiting_for_provider"
     }
 
 
@@ -562,15 +571,10 @@ def studio_status():
 async def not_found(request, error):
 
     return JSONResponse(
-
         status_code=404,
-
         content={
-
             "error": "API manzili topilmadi.",
-
             "version": APP_VERSION
-
         }
     )
 
@@ -584,11 +588,7 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(
-
         app,
-
         host="0.0.0.0",
-
         port=int(os.getenv("PORT", 10000))
-
     )
