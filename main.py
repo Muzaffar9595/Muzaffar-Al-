@@ -1,11 +1,12 @@
 
 import os
 import io
+import time
 import logging
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
 from pydantic import BaseModel, Field
@@ -29,7 +30,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 # MUZAFFAR AI 10 — FUTURE INTELLIGENCE 2070
 # ==========================================
 
-APP_VERSION = "10.0.0"
+APP_VERSION = "10.1.0"
 
 app = FastAPI(
     title="MUZAFFAR AI 10",
@@ -64,8 +65,13 @@ app.add_middleware(
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
-GEMINI_MODEL = os.getenv(
-    "GEMINI_MODEL",
+GEMINI_PRIMARY_MODEL = os.getenv(
+    "GEMINI_PRIMARY_MODEL",
+    "gemini-3.5-flash-lite"
+)
+
+GEMINI_FALLBACK_MODEL = os.getenv(
+    "GEMINI_FALLBACK_MODEL",
     "gemini-3.8-flash"
 )
 
@@ -101,22 +107,22 @@ Yer, tabiat, iqlim, xaritalar, ekologiya,
 sun'iy yo'ldosh kuzatuvlari va tabiiy xavflar
 haqida tahlil ber.
 
-Muhim: real sun'iy yo'ldosh ma'lumotlari
-berilmagan bo'lsa, ularni ko'rdim deb aytma.
+Real sun'iy yo'ldosh ma'lumotlari berilmagan
+bo'lsa, ularni ko'rdim deb aytma.
 
 FUTURE LAB 2070:
 Ilm-fan, yangi texnologiyalar, robototexnika,
 energetika, kosmos va kelajak ssenariylarini
 ilmiy asosda tahlil qil.
 
-Kelajak haqidagi bashoratlarni kafolatlangan
-fakt sifatida ko'rsatma. Ehtimollarni tushuntir.
+Kelajak bashoratlarini kafolatlangan fakt
+sifatida ko'rsatma.
 
 AI CREATOR:
 Rasm, video, animatsiya va film g'oyalarini
 ishlab chiqishda yordam ber.
 
-Agar tashqi yaratish xizmati ulanmagan bo'lsa,
+Tashqi yaratish xizmati ulanmagan bo'lsa,
 rasm yoki video yaratdim deb aytma.
 
 ROBOTICS:
@@ -127,7 +133,7 @@ MUOMALA:
 - Hurmatli, tabiiy va professional bo'l.
 - Keraksiz takrorlardan qoch.
 - Bilmagan narsangni to'qib chiqarmagin.
-- Noaniq ma'lumotni aniq fakt deb ko'rsatmagin.
+- Noaniq ma'lumotni fakt deb ko'rsatmagin.
 
 LOYIHA RAHBARI:
 Muhammadiev Muzaffar Yuldoshivech.
@@ -172,9 +178,13 @@ class FutureRequest(BaseModel):
 
 # ==========================================
 # GEMINI HELPER
+# PRIMARY + FALLBACK + RETRY
 # ==========================================
 
-def ask_gemini(prompt: str, system_instruction: str = SYSTEM_PROMPT):
+def ask_gemini(
+    prompt: str,
+    system_instruction: str = SYSTEM_PROMPT
+):
 
     if not gemini_client:
         raise HTTPException(
@@ -182,33 +192,75 @@ def ask_gemini(prompt: str, system_instruction: str = SYSTEM_PROMPT):
             detail="GEMINI_API_KEY Render Environment sozlamalarida yo'q."
         )
 
-    try:
-        response = gemini_client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.7,
-                max_output_tokens=3000
-            )
+    models = [
+        GEMINI_PRIMARY_MODEL,
+        GEMINI_FALLBACK_MODEL
+    ]
+
+    temporary_errors = [429, 500, 502, 503, 504]
+
+    for model in models:
+
+        for attempt in range(2):
+
+            try:
+                logger.info(
+                    "Gemini so'rovi: model=%s, urinish=%s",
+                    model,
+                    attempt + 1
+                )
+
+                response = gemini_client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        max_output_tokens=3000
+                    )
+                )
+
+                answer = response.text
+
+                if answer and answer.strip():
+                    logger.info(
+                        "Gemini muvaffaqiyatli javob berdi: %s",
+                        model
+                    )
+                    return answer.strip()
+
+                logger.warning(
+                    "Gemini bo'sh javob qaytardi: %s",
+                    model
+                )
+
+            except Exception as error:
+
+                status = (
+                    getattr(error, "code", None)
+                    or getattr(error, "status_code", None)
+                )
+
+                logger.exception(
+                    "Gemini xatosi: model=%s, status=%s",
+                    model,
+                    status
+                )
+
+                if status not in temporary_errors:
+                    break
+
+                if attempt == 0:
+                    time.sleep(1.5)
+
+    logger.error("Barcha Gemini modellari javob bermadi.")
+
+    raise HTTPException(
+        status_code=503,
+        detail=(
+            "AI xizmatlari vaqtincha band. "
+            "Iltimos, 20-30 soniyadan keyin qayta urinib ko'ring."
         )
-
-        answer = response.text
-
-        if not answer:
-            raise ValueError("Gemini bo'sh javob qaytardi.")
-
-        return answer
-
-    except HTTPException:
-        raise
-
-    except Exception:
-        logger.exception("Gemini request error")
-        raise HTTPException(
-            status_code=502,
-            detail="AI xizmatida xatolik. API kaliti, model va limitlarni tekshiring."
-        )
+    )
 
 
 # ==========================================
@@ -217,6 +269,7 @@ def ask_gemini(prompt: str, system_instruction: str = SYSTEM_PROMPT):
 
 @app.get("/")
 def home():
+
     return {
         "name": "MUZAFFAR AI 10",
         "version": APP_VERSION,
@@ -232,12 +285,14 @@ def home():
 
 @app.get("/health")
 def health():
+
     return {
         "status": "online",
         "version": APP_VERSION,
         "ai_provider": "Google Gemini",
         "ai_configured": bool(GEMINI_API_KEY),
-        "model": GEMINI_MODEL,
+        "model": GEMINI_PRIMARY_MODEL,
+        "fallback_model": GEMINI_FALLBACK_MODEL,
         "time": datetime.now(timezone.utc).isoformat()
     }
 
@@ -251,15 +306,24 @@ def chat(request: ChatRequest):
 
     message = request.message.strip()
 
+    if not message:
+        raise HTTPException(
+            status_code=400,
+            detail="Xabar bo'sh bo'lmasligi kerak."
+        )
+
     gender = request.assistant_gender.lower()
 
     if gender not in ["male", "female"]:
         gender = "male"
 
     style = (
-        "Erkak virtual yordamchi sifatida muloyim va professional javob ber."
+        "Erkak virtual yordamchi sifatida muloyim "
+        "va professional javob ber."
         if gender == "male"
-        else "Ayol virtual yordamchi sifatida muloyim va professional javob ber."
+        else
+        "Ayol virtual yordamchi sifatida muloyim "
+        "va professional javob ber."
     )
 
     answer = ask_gemini(
@@ -271,6 +335,7 @@ def chat(request: ChatRequest):
         "answer": answer,
         "assistant_gender": gender,
         "ai_provider": "Google Gemini",
+        "model": GEMINI_PRIMARY_MODEL,
         "version": APP_VERSION
     }
 
@@ -299,8 +364,8 @@ Quyidagilarni tahlil qil:
 4. Tavsiyalar.
 5. Qaysi qo'shimcha ma'lumotlar zarurligi.
 
-Real sun'iy yo'ldosh ma'lumotlari berilmagan bo'lsa,
-ularni mavjud deb ko'rsatma.
+Real sun'iy yo'ldosh ma'lumotlari berilmagan
+bo'lsa, ularni mavjud deb ko'rsatma.
 """
 
     answer = ask_gemini(prompt)
@@ -360,13 +425,17 @@ def register_pdf_font():
     ]
 
     for path in font_paths:
+
         if os.path.exists(path):
+
             try:
                 if "MuzaffarFont" not in pdfmetrics.getRegisteredFontNames():
                     pdfmetrics.registerFont(
                         TTFont("MuzaffarFont", path)
                     )
+
                 return "MuzaffarFont"
+
             except Exception:
                 logger.exception("Font registration error")
 
@@ -383,6 +452,7 @@ def generate_pdf(data: DocumentRequest):
     buffer = io.BytesIO()
 
     try:
+
         font_name = register_pdf_font()
 
         document = SimpleDocTemplate(
@@ -419,9 +489,11 @@ def generate_pdf(data: DocumentRequest):
         ]
 
         for line in data.content.splitlines():
+
             story.append(
                 Paragraph(escape(line) or " ", body_style)
             )
+
             story.append(Spacer(1, 5))
 
         document.build(story)
@@ -437,7 +509,9 @@ def generate_pdf(data: DocumentRequest):
         )
 
     except Exception:
+
         logger.exception("PDF error")
+
         raise HTTPException(
             status_code=500,
             detail="PDF yaratishda xatolik."
@@ -452,6 +526,7 @@ def generate_pdf(data: DocumentRequest):
 def generate_docx(data: DocumentRequest):
 
     try:
+
         document = Document()
 
         document.add_heading(data.title, 0)
@@ -476,7 +551,9 @@ def generate_docx(data: DocumentRequest):
         )
 
     except Exception:
+
         logger.exception("Word error")
+
         raise HTTPException(
             status_code=500,
             detail="Word fayl yaratishda xatolik."
@@ -491,12 +568,19 @@ def generate_docx(data: DocumentRequest):
 def generate_xlsx(data: DocumentRequest):
 
     try:
+
         workbook = Workbook()
         sheet = workbook.active
         sheet.title = "MUZAFFAR AI"
 
         sheet["A1"] = data.title
-        sheet["A1"].font = Font(bold=True, size=16, color="FFFFFF")
+
+        sheet["A1"].font = Font(
+            bold=True,
+            size=16,
+            color="FFFFFF"
+        )
+
         sheet["A1"].fill = PatternFill(
             "solid",
             fgColor="123B70"
@@ -509,11 +593,13 @@ def generate_xlsx(data: DocumentRequest):
             data.content.splitlines(),
             start=4
         ):
+
             cell = sheet.cell(
                 row=index,
                 column=1,
                 value=line
             )
+
             cell.alignment = Alignment(
                 vertical="top",
                 wrap_text=True
@@ -538,10 +624,12 @@ def generate_xlsx(data: DocumentRequest):
         )
 
     except Exception:
+
         logger.exception("Excel error")
+
         raise HTTPException(
             status_code=500,
-            detail="Excel yaratishda xatolik."
+            detail="Excel fayl yaratishda xatolik."
         )
 
 
@@ -568,7 +656,7 @@ def studio_status():
 # ==========================================
 
 @app.exception_handler(404)
-async def not_found(request, error):
+async def not_found(request: Request, error):
 
     return JSONResponse(
         status_code=404,
