@@ -3,6 +3,7 @@ import os
 import io
 import json
 import time
+import base64
 import logging
 import urllib.request
 import urllib.error
@@ -28,14 +29,14 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 
 # ==========================================
-# MUZAFFAR AI 10 — FUTURE INTELLIGENCE 2070
+# MUZAFFAR AI 10.4 — FUTURE CINEMA EDITION
 # ==========================================
 
-APP_VERSION = "10.2.0"
+APP_VERSION = "10.4.0"
 
 app = FastAPI(
-    title="MUZAFFAR AI 10",
-    description="Future Intelligence 2070",
+    title="MUZAFFAR AI 10.4",
+    description="Future Intelligence 2070 — Cinema Edition",
     version=APP_VERSION
 )
 
@@ -93,91 +94,59 @@ AI_CONFIGURED = bool(
     CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
 )
 
+VIDEO_CONFIGURED = False
+
 
 # ==========================================
-# MUZAFFAR AI PERSONALITY
+# SYSTEM PROMPT
 # ==========================================
 
 SYSTEM_PROMPT = """
-Sen MUZAFFAR AI 10 — FUTURE INTELLIGENCE 2070
+Sen MUZAFFAR AI 10.4 — FUTURE INTELLIGENCE 2070
 nomli professional sun'iy intellekt yordamchisisan.
 
-Asosiy muloqot tiling o'zbek tili.
-Foydalanuvchi boshqa tilda yozsa,
-o'sha tilda javob ber.
+Asosiy tiling o'zbek tili. Foydalanuvchi boshqa
+tilda yozsa, o'sha tilda javob ber.
 
-ASOSIY VAZIFALAR:
-
-- Savollarga aniq va tushunarli javob berish.
-- Ilm-fan va texnologiyalarni tushuntirish.
-- Ta'lim va tadqiqotlarda yordam berish.
-- Biznes va iqtisodiy tahlil.
-- Dasturlash va loyihalar yaratish.
-- Hujjatlar va rejalar tayyorlash.
-- Tarjima va ijodiy ishlar.
-- Jahon iqtisodiyoti haqida tushuntirish.
-- Robototexnika va kosmik texnologiyalar.
-- Kelajak ssenariylarini tahlil qilish.
+VAZIFALAR:
+- Ta'lim, ilm-fan va texnologiya.
+- Biznes va jahon iqtisodiyoti.
+- Dasturlash va IT.
+- Hujjatlar va tarjima.
+- Robototexnika va kosmos.
+- Migratsiya, qurilish va qishloq xo'jaligi.
+- Sport va kelajak texnologiyalari.
 
 MUZAFFAR EARTH:
-
-Yer, tabiat, iqlim, ekologiya, xaritalar,
-sun'iy yo'ldosh kuzatuvlari va tabiiy xavflar
-haqida tahlil ber.
-
-Real sun'iy yo'ldosh ma'lumotlari berilmagan
-bo'lsa, ularni ko'rdim deb aytma.
+Yer, iqlim, ekologiya va tabiiy xavflarni
+berilgan ma'lumotlar asosida tahlil qil.
+Real kuzatuv ma'lumotlari bo'lmasa, ularni
+ko'rdim deb aytma.
 
 FUTURE LAB 2070:
-
-Ilm-fan, yangi texnologiyalar, robototexnika,
-energetika, kosmos va kelajak ssenariylarini
-ilmiy asosda tahlil qil.
-
-Kelajak bashoratlarini kafolatlangan fakt
-sifatida ko'rsatma.
+Kelajak ssenariylarini ilmiy asosda tahlil qil.
+Taxminlarni kafolatlangan fakt deb ko'rsatma.
 
 AI CREATOR:
-
-Rasm, video, animatsiya va film g'oyalarini
-ishlab chiqishda yordam ber.
-
-Rasm yaratish alohida API orqali bajariladi.
-Video yaratish xizmati ulanmagan.
-Bajarilmagan ishni bajarildi deb aytma.
-
-ROBOTICS:
-
-Robotlar, avtomatlashtirish va aqlli tizimlar
-haqida tushuntirish va xavfsiz loyihalashda
-yordam ber.
+Rasm yaratish FLUX API orqali bajariladi.
+Video API ulanmagan bo'lsa, video yaratdim deb aytma.
 
 MUOMALA:
-
-- Hurmatli, tabiiy va professional bo'l.
-- Keraksiz takrorlardan qoch.
-- Bilmagan narsangni to'qib chiqarmagin.
-- Noaniq ma'lumotni fakt deb ko'rsatmagin.
-- Jonli internet ma'lumotlariga kirish
-  mavjud bo'lmasa, buni ochiq ayt.
+Hurmatli, tabiiy va professional bo'l.
+Bilmagan narsangni to'qib chiqarmagin.
+Jonli internet ma'lumotlari mavjud bo'lmasa,
+buni ochiq ayt.
 
 LOYIHA RAHBARI:
-
 Muhammadiev Muzaffar Yuldoshivech.
 
-Agar yaratuvching kim deb so'ralsa:
-
-"Meni Muhammadiev Muzaffar Yuldoshivech
-yaratgan. U MUZAFFAR AI loyihasining rahbari."
-
+Yaratuvching kim deb so'ralsa:
+"Meni Muhammadiev Muzaffar Yuldoshivech yaratgan.
+U MUZAFFAR AI loyihasining rahbari."
 deb javob ber.
 
-Bu platformaning yaratuvchisi haqidagi
-ma'lumot. Asosiy AI modellari tashqi
-provayderlar tomonidan taqdim etiladi.
-
-Sen MUZAFFAR AI platformasida ishlaydigan
-virtual sun'iy intellekt yordamchisisan.
+MUZAFFAR AI tashqi AI provayderlaridan
+foydalanadigan virtual yordamchi platformasidir.
 """
 
 
@@ -186,10 +155,7 @@ virtual sun'iy intellekt yordamchisisan.
 # ==========================================
 
 class ChatRequest(BaseModel):
-    message: str = Field(
-        min_length=1,
-        max_length=12000
-    )
+    message: str = Field(min_length=1, max_length=12000)
     assistant_gender: str = "male"
 
 
@@ -198,47 +164,30 @@ class DocumentRequest(BaseModel):
         default="MUZAFFAR AI hujjati",
         max_length=200
     )
-    content: str = Field(
-        min_length=1,
-        max_length=50000
-    )
+    content: str = Field(min_length=1, max_length=50000)
 
 
 class AnalysisRequest(BaseModel):
-    question: str = Field(
-        min_length=2,
-        max_length=10000
-    )
-    location: str = Field(
-        default="",
-        max_length=300
-    )
-    observation_data: str = Field(
-        default="",
-        max_length=20000
-    )
+    question: str = Field(min_length=2, max_length=10000)
+    location: str = Field(default="", max_length=300)
+    observation_data: str = Field(default="", max_length=20000)
 
 
 class FutureRequest(BaseModel):
-    question: str = Field(
-        min_length=2,
-        max_length=10000
-    )
-    horizon: str = Field(
-        default="2070-yilgacha",
-        max_length=100
-    )
+    question: str = Field(min_length=2, max_length=10000)
+    horizon: str = Field(default="2070-yilgacha", max_length=100)
 
 
 class ImageRequest(BaseModel):
-    prompt: str = Field(
-        min_length=2,
-        max_length=3000
-    )
+    prompt: str = Field(min_length=2, max_length=3000)
+
+
+class VideoRequest(BaseModel):
+    prompt: str = Field(min_length=2, max_length=3000)
 
 
 # ==========================================
-# CLOUDFLARE API HELPER
+# CLOUDFLARE REQUEST
 # ==========================================
 
 def cloudflare_run(model, payload):
@@ -246,53 +195,38 @@ def cloudflare_run(model, payload):
     if not AI_CONFIGURED:
         raise HTTPException(
             status_code=503,
-            detail=(
-                "Cloudflare API Token yoki Account ID "
-                "Render Environment sozlamalarida yo'q."
-            )
+            detail="Cloudflare API sozlanmagan."
         )
 
     url = (
-        "https://api.cloudflare.com/client/v4/"
-        f"accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{model}"
+        "https://api.cloudflare.com/client/v4/accounts/"
+        f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/{model}"
     )
 
     body = json.dumps(payload).encode("utf-8")
 
-    api_request = urllib.request.Request(
+    request = urllib.request.Request(
         url,
         data=body,
         headers={
-            "Authorization": (
-                f"Bearer {CLOUDFLARE_API_TOKEN}"
-            ),
+            "Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}",
             "Content-Type": "application/json"
         },
         method="POST"
     )
 
-    with urllib.request.urlopen(
-        api_request,
-        timeout=90
-    ) as response:
-
-        raw = response.read()
-
-        content_type = response.headers.get(
-            "Content-Type", ""
+    with urllib.request.urlopen(request, timeout=90) as response:
+        return (
+            response.read(),
+            response.headers.get("Content-Type", "")
         )
 
-        return raw, content_type
-
 
 # ==========================================
-# UNIVERSAL AI ENGINE
+# AI ENGINE
 # ==========================================
 
-def ask_ai(
-    prompt,
-    system_instruction=SYSTEM_PROMPT
-):
+def ask_ai(prompt, system_instruction=SYSTEM_PROMPT):
 
     if not AI_CONFIGURED:
         raise HTTPException(
@@ -306,17 +240,8 @@ def ask_ai(
     ]))
 
     for model in models:
-
         for attempt in range(2):
-
             try:
-
-                logger.info(
-                    "Workers AI: model=%s, attempt=%s",
-                    model,
-                    attempt + 1
-                )
-
                 raw, _ = cloudflare_run(
                     model,
                     {
@@ -337,102 +262,68 @@ def ask_ai(
 
                 data = json.loads(raw)
 
-                if not data.get("success", False):
-                    logger.warning(
-                        "Workers AI unsuccessful: %s",
-                        model
+                if data.get("success"):
+                    answer = (
+                        (data.get("result") or {}).get("response", "")
                     )
-                    break
 
-                result = data.get("result") or {}
-
-                answer = result.get("response", "")
-
-                if isinstance(answer, str):
-                    if answer.strip():
+                    if isinstance(answer, str) and answer.strip():
                         return answer.strip(), model
 
-                logger.warning(
-                    "Workers AI empty response: %s",
-                    model
-                )
-
             except urllib.error.HTTPError as error:
-
                 logger.warning(
-                    "Workers AI HTTP error: model=%s status=%s",
-                    model,
-                    error.code
+                    "AI HTTP error: %s, model=%s",
+                    error.code,
+                    model
                 )
 
                 if error.code in (401, 403):
                     raise HTTPException(
                         status_code=503,
-                        detail=(
-                            "Cloudflare API Token yoki "
-                            "ruxsatlarini tekshiring."
-                        )
+                        detail="Cloudflare token ruxsatlarini tekshiring."
                     )
 
                 if error.code == 429:
                     raise HTTPException(
                         status_code=503,
-                        detail=(
-                            "Cloudflare AI foydalanish "
-                            "limiti yoki so'rov cheklovi."
-                        )
+                        detail="Cloudflare so'rov limiti tugagan."
                     )
 
-                if error.code not in (
-                    500, 502, 503, 504
-                ):
+                if error.code not in (500, 502, 503, 504):
                     break
 
             except HTTPException:
                 raise
 
             except Exception as error:
-
-                logger.warning(
-                    "Workers AI error: %s",
-                    type(error).__name__
-                )
+                logger.warning("AI error: %s", type(error).__name__)
 
             if attempt == 0:
                 time.sleep(1)
 
     raise HTTPException(
         status_code=503,
-        detail=(
-            "AI xizmatidan javob olinmadi. "
-            "Render Logs bo'limini tekshiring."
-        )
+        detail="AI xizmatidan javob olinmadi."
     )
 
 
 # ==========================================
-# HOME
+# HOME AND HEALTH
 # ==========================================
 
 @app.get("/")
 def home():
-
     return {
-        "name": "MUZAFFAR AI 10",
+        "name": "MUZAFFAR AI",
         "version": APP_VERSION,
-        "edition": "FUTURE INTELLIGENCE 2070",
-        "ai_provider": AI_PROVIDER,
-        "status": "online"
+        "edition": "FUTURE CINEMA EDITION",
+        "status": "online",
+        "ai_provider": AI_PROVIDER
     }
 
 
-# ==========================================
-# HEALTH
-# ==========================================
-
 @app.get("/health")
 def health():
-
     return {
         "status": "online",
         "version": APP_VERSION,
@@ -441,14 +332,13 @@ def health():
         "model": PRIMARY_MODEL,
         "fallback_model": FALLBACK_MODEL,
         "image_model": IMAGE_MODEL,
-        "time": datetime.now(
-            timezone.utc
-        ).isoformat()
+        "video_generation": VIDEO_CONFIGURED,
+        "time": datetime.now(timezone.utc).isoformat()
     }
 
 
 # ==========================================
-# UNIVERSAL AI CHAT
+# CHAT
 # ==========================================
 
 @app.post("/chat")
@@ -457,26 +347,20 @@ def chat(request: ChatRequest):
     message = request.message.strip()
 
     if not message:
-        raise HTTPException(
-            status_code=400,
-            detail="Xabar bo'sh bo'lmasligi kerak."
-        )
+        raise HTTPException(400, "Xabar bo'sh.")
 
     gender = request.assistant_gender.lower()
 
-    if gender not in ["male", "female"]:
+    if gender not in ("male", "female"):
         gender = "male"
 
     style = (
-        "Erkak virtual yordamchi sifatida "
-        "muloyim va professional javob ber."
+        "Erkak virtual yordamchi sifatida javob ber."
         if gender == "male"
-        else
-        "Ayol virtual yordamchi sifatida "
-        "muloyim va professional javob ber."
+        else "Ayol virtual yordamchi sifatida javob ber."
     )
 
-    answer, used_model = ask_ai(
+    answer, model = ask_ai(
         message,
         SYSTEM_PROMPT + "\n" + style
     )
@@ -485,7 +369,7 @@ def chat(request: ChatRequest):
         "answer": answer,
         "assistant_gender": gender,
         "ai_provider": AI_PROVIDER,
-        "model": used_model,
+        "model": model,
         "version": APP_VERSION
     }
 
@@ -498,71 +382,64 @@ def chat(request: ChatRequest):
 def earth_analyze(data: AnalysisRequest):
 
     prompt = f"""
-MUZAFFAR EARTH tahlil topshirig'i.
+MUZAFFAR EARTH TAHLILI
 
 Savol: {data.question}
-
 Hudud: {data.location or "Ko'rsatilmagan"}
+Kuzatuv: {data.observation_data or "Ma'lumot berilmagan"}
 
-Kuzatuv ma'lumotlari:
-{data.observation_data or "Ma'lumot berilmagan."}
-
-Quyidagilarni tahlil qil:
-
-1. Mavjud ma'lumotlarning mazmuni.
-2. Ekologik yoki tabiiy xavflar.
+Tahlil qil:
+1. Mavjud ma'lumotlar.
+2. Ekologik va tabiiy xavflar.
 3. Ehtimoliy o'zgarishlar.
 4. Tavsiyalar.
-5. Zarur qo'shimcha ma'lumotlar.
+5. Qo'shimcha kerakli ma'lumotlar.
 
-Real sun'iy yo'ldosh ma'lumotlari berilmagan
-bo'lsa, ularni mavjud deb ko'rsatma.
+Real sun'iy yo'ldosh ma'lumoti berilmagan bo'lsa,
+uni mavjud deb ko'rsatma.
 """
 
-    answer, used_model = ask_ai(prompt)
+    answer, model = ask_ai(prompt)
 
     return {
         "module": "MUZAFFAR EARTH",
         "answer": answer,
         "satellite_data_connected": False,
-        "model": used_model,
+        "model": model,
         "version": APP_VERSION
     }
 
 
 # ==========================================
-# FUTURE LAB 2070
+# FUTURE LAB
 # ==========================================
 
 @app.post("/future/analyze")
 def future_analyze(data: FutureRequest):
 
     prompt = f"""
-MUZAFFAR FUTURE LAB 2070.
+MUZAFFAR FUTURE LAB 2070
 
 Savol: {data.question}
+Davr: {data.horizon}
 
-Tahlil davri: {data.horizon}
-
-Quyidagilarni tahlil qil:
-
-1. Hozirgi ilmiy va texnologik holat.
-2. Kelajakdagi ehtimoliy rivojlanish.
+Tahlil:
+1. Hozirgi ilmiy holat.
+2. Ehtimoliy rivojlanish.
 3. Ijobiy ssenariy.
-4. Salbiy xavf ssenariysi.
-5. Imkoniyatlar va muammolar.
+4. Salbiy xavflar.
+5. Imkoniyatlar.
 6. Amaliy tavsiyalar.
 
 Taxminlarni faktlardan ajrat.
-Kelajakni aniq bilaman deb da'vo qilma.
 """
 
-    answer, used_model = ask_ai(prompt)
+    answer, model = ask_ai(prompt)
 
     return {
         "module": "FUTURE LAB 2070",
         "answer": answer,
-        "model": used_model,
+        "model": model,
         "version": APP_VERSION
     }
 
@@ -573,35 +450,27 @@ Kelajakni aniq bilaman deb da'vo qilma.
 
 def register_pdf_font():
 
-    font_paths = [
+    paths = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"
     ]
 
-    for path in font_paths:
-
+    for path in paths:
         if os.path.exists(path):
-
             try:
-
-                if "MuzaffarFont" not in (
-                    pdfmetrics.getRegisteredFontNames()
-                ):
-
+                if "MuzaffarFont" not in pdfmetrics.getRegisteredFontNames():
                     pdfmetrics.registerFont(
                         TTFont("MuzaffarFont", path)
                     )
-
                 return "MuzaffarFont"
-
             except Exception:
-                logger.exception("Font registration error")
+                logger.exception("Font error")
 
     return "Helvetica"
 
 
 # ==========================================
-# PDF GENERATOR
+# PDF
 # ==========================================
 
 @app.post("/generate/pdf")
@@ -610,8 +479,8 @@ def generate_pdf(data: DocumentRequest):
     buffer = io.BytesIO()
 
     try:
-
-        font_name = register_pdf_font()
+        font = register_pdf_font()
+        styles = getSampleStyleSheet()
 
         document = SimpleDocTemplate(
             buffer,
@@ -622,12 +491,10 @@ def generate_pdf(data: DocumentRequest):
             bottomMargin=50
         )
 
-        styles = getSampleStyleSheet()
-
         title_style = ParagraphStyle(
             "MuzaffarTitle",
             parent=styles["Title"],
-            fontName=font_name,
+            fontName=font,
             alignment=TA_CENTER,
             fontSize=18,
             leading=24
@@ -636,32 +503,23 @@ def generate_pdf(data: DocumentRequest):
         body_style = ParagraphStyle(
             "MuzaffarBody",
             parent=styles["BodyText"],
-            fontName=font_name,
+            fontName=font,
             fontSize=10.5,
             leading=16
         )
 
         story = [
-            Paragraph(
-                escape(data.title),
-                title_style
-            ),
+            Paragraph(escape(data.title), title_style),
             Spacer(1, 25)
         ]
 
         for line in data.content.splitlines():
-
             story.append(
-                Paragraph(
-                    escape(line) or " ",
-                    body_style
-                )
+                Paragraph(escape(line) or " ", body_style)
             )
-
             story.append(Spacer(1, 5))
 
         document.build(story)
-
         buffer.seek(0)
 
         return StreamingResponse(
@@ -674,35 +532,26 @@ def generate_pdf(data: DocumentRequest):
         )
 
     except Exception:
-
         logger.exception("PDF error")
-
-        raise HTTPException(
-            status_code=500,
-            detail="PDF yaratishda xatolik."
-        )
+        raise HTTPException(500, "PDF yaratishda xatolik.")
 
 
 # ==========================================
-# WORD GENERATOR
+# WORD
 # ==========================================
 
 @app.post("/generate/docx")
 def generate_docx(data: DocumentRequest):
 
     try:
-
         document = Document()
-
         document.add_heading(data.title, 0)
 
         for line in data.content.splitlines():
             document.add_paragraph(line)
 
         buffer = io.BytesIO()
-
         document.save(buffer)
-
         buffer.seek(0)
 
         return StreamingResponse(
@@ -718,61 +567,42 @@ def generate_docx(data: DocumentRequest):
         )
 
     except Exception:
-
         logger.exception("Word error")
-
-        raise HTTPException(
-            status_code=500,
-            detail="Word fayl yaratishda xatolik."
-        )
+        raise HTTPException(500, "Word fayl yaratishda xatolik.")
 
 
 # ==========================================
-# EXCEL GENERATOR
+# EXCEL
 # ==========================================
 
 @app.post("/generate/xlsx")
 def generate_xlsx(data: DocumentRequest):
 
     try:
-
         workbook = Workbook()
-
         sheet = workbook.active
-
         sheet.title = "MUZAFFAR AI"
 
         sheet["A1"] = data.title
-        sheet["A1"].data_type = "s"
-
         sheet["A1"].font = Font(
             bold=True,
             size=16,
             color="FFFFFF"
         )
-
         sheet["A1"].fill = PatternFill(
             "solid",
             fgColor="123B70"
         )
 
         sheet["A3"] = "Ma'lumot"
-
         sheet["A3"].font = Font(bold=True)
 
         for index, line in enumerate(
             data.content.splitlines(),
             start=4
         ):
-
-            cell = sheet.cell(
-                row=index,
-                column=1,
-                value=line
-            )
-
+            cell = sheet.cell(index, 1, line)
             cell.data_type = "s"
-
             cell.alignment = Alignment(
                 vertical="top",
                 wrap_text=True
@@ -781,9 +611,7 @@ def generate_xlsx(data: DocumentRequest):
         sheet.column_dimensions["A"].width = 75
 
         buffer = io.BytesIO()
-
         workbook.save(buffer)
-
         buffer.seek(0)
 
         return StreamingResponse(
@@ -799,13 +627,8 @@ def generate_xlsx(data: DocumentRequest):
         )
 
     except Exception:
-
         logger.exception("Excel error")
-
-        raise HTTPException(
-            status_code=500,
-            detail="Excel fayl yaratishda xatolik."
-        )
+        raise HTTPException(500, "Excel yaratishda xatolik.")
 
 
 # ==========================================
@@ -816,10 +639,7 @@ def generate_xlsx(data: DocumentRequest):
 @app.post("/generate/image")
 def generate_image(data: ImageRequest):
 
-    import base64
-
     try:
-
         raw, content_type = cloudflare_run(
             IMAGE_MODEL,
             {
@@ -829,31 +649,26 @@ def generate_image(data: ImageRequest):
         )
 
         if content_type.startswith("image/"):
-
             image_bytes = raw
-
             media_type = content_type.split(";")[0]
 
         else:
-
             response = json.loads(raw)
 
-            if not response.get("success", False):
-
+            if not response.get("success"):
                 raise HTTPException(
-                    status_code=502,
-                    detail="Rasm yaratish xizmati javob bermadi."
+                    502,
+                    "Rasm yaratish xizmati javob bermadi."
                 )
 
-            result = response.get("result") or {}
-
-            image_base64 = result.get("image")
+            image_base64 = (
+                (response.get("result") or {}).get("image")
+            )
 
             if not image_base64:
-
                 raise HTTPException(
-                    status_code=502,
-                    detail="Rasm ma'lumotlari topilmadi."
+                    502,
+                    "Rasm ma'lumotlari topilmadi."
                 )
 
             image_bytes = base64.b64decode(
@@ -863,20 +678,17 @@ def generate_image(data: ImageRequest):
 
             if image_bytes.startswith(b"\x89PNG"):
                 media_type = "image/png"
-
             elif image_bytes.startswith(b"\xff\xd8"):
                 media_type = "image/jpeg"
-
             elif (
                 image_bytes.startswith(b"RIFF")
                 and image_bytes[8:12] == b"WEBP"
             ):
                 media_type = "image/webp"
-
             else:
                 raise HTTPException(
-                    status_code=502,
-                    detail="Noma'lum rasm formati."
+                    502,
+                    "Noma'lum rasm formati."
                 )
 
         extension = {
@@ -898,60 +710,53 @@ def generate_image(data: ImageRequest):
         raise
 
     except urllib.error.HTTPError as error:
-
-        logger.warning(
-            "Image API HTTP status: %s",
-            error.code
-        )
-
+        logger.warning("Image HTTP error: %s", error.code)
         raise HTTPException(
-            status_code=503,
-            detail=(
-                "Cloudflare rasm yaratish xizmatida "
-                "xatolik yoki foydalanish cheklovi."
-            )
+            503,
+            "Cloudflare rasm xizmatida xatolik yoki limit."
         )
 
     except Exception as error:
-
-        logger.warning(
-            "Image error: %s",
-            type(error).__name__
-        )
-
-        raise HTTPException(
-            status_code=502,
-            detail="Rasm yaratishda xatolik."
-        )
+        logger.warning("Image error: %s", type(error).__name__)
+        raise HTTPException(502, "Rasm yaratishda xatolik.")
 
 
 # ==========================================
-# AI STUDIO STATUS
+# CINEMA — VIDEO STATUS
+# ==========================================
+
+@app.post("/studio/video")
+def generate_video(data: VideoRequest):
+
+    raise HTTPException(
+        status_code=503,
+        detail=(
+            "Bepul video yaratish provayderi hali ulanmagan. "
+            "Hozircha bu xizmat faollashtirilmagan."
+        )
+    )
+
+
+# ==========================================
+# STUDIO STATUS
 # ==========================================
 
 @app.get("/studio/status")
 def studio_status():
 
     return {
-        "studio": "MUZAFFAR AI CREATOR",
+        "studio": "MUZAFFAR AI FUTURE CINEMA",
         "version": APP_VERSION,
         "provider": AI_PROVIDER,
         "image_generation": AI_CONFIGURED,
         "image_model": IMAGE_MODEL,
-        "video_generation": False,
-        "image_note": (
-            "API sozlangan, amaliy sinov zarur."
-            if AI_CONFIGURED
-            else "Cloudflare API sozlanmagan."
-        ),
+        "video_generation": VIDEO_CONFIGURED,
         "video_note": (
-            "Video yaratish API hali ulanmagan."
+            "Bepul video provayderi hali ulanmagan."
         ),
-        "status": (
-            "configured"
-            if AI_CONFIGURED
-            else "waiting_for_provider"
-        )
+        "cinema_script": True,
+        "voice_support": "Browser speech support required",
+        "status": "ready" if AI_CONFIGURED else "waiting_for_provider"
     }
 
 
