@@ -1,4 +1,3 @@
-
 import os
 import io
 import json
@@ -30,15 +29,15 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 
 # ==========================================
-# MUZAFFAR AI 10.5
-# FUTURE CINEMA EDITION
+# MUZAFFAR AI 10.6
+# FUTURE MOTION EDITION
 # ==========================================
 
-APP_VERSION = "10.5.0"
+APP_VERSION = "10.6.0"
 
 app = FastAPI(
-    title="MUZAFFAR AI 10.5",
-    description="Future Intelligence 2070 — Cinema Edition",
+    title="MUZAFFAR AI 10.6",
+    description="Future Intelligence 2070 — Motion Edition",
     version=APP_VERSION
 )
 
@@ -97,10 +96,30 @@ IMAGE_FALLBACK_MODEL = (
 AI_PROVIDER = "Cloudflare Workers AI"
 
 AI_CONFIGURED = bool(
-    CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+    CLOUDFLARE_API_TOKEN
+    and CLOUDFLARE_ACCOUNT_ID
 )
 
-VIDEO_CONFIGURED = False
+
+# ==========================================
+# HUGGING FACE VIDEO AI
+# ==========================================
+
+HF_TOKEN = os.getenv(
+    "HF_TOKEN", ""
+).strip()
+
+VIDEO_MODEL = os.getenv(
+    "HF_VIDEO_MODEL",
+    "Wan-AI/Wan2.2-TI2V-5B"
+)
+
+VIDEO_PROVIDER = os.getenv(
+    "HF_VIDEO_PROVIDER",
+    "auto"
+)
+
+VIDEO_CONFIGURED = bool(HF_TOKEN)
 
 
 # ==========================================
@@ -108,7 +127,7 @@ VIDEO_CONFIGURED = False
 # ==========================================
 
 SYSTEM_PROMPT = """
-Sen MUZAFFAR AI 10.5 — FUTURE INTELLIGENCE 2070
+Sen MUZAFFAR AI 10.6 — FUTURE MOTION EDITION
 nomli professional sun'iy intellekt yordamchisisan.
 
 Asosiy tiling o'zbek tili.
@@ -145,8 +164,10 @@ MUZAFFAR AI CINEMA:
 Film ssenariylari, dialoglar, personajlar,
 multfilm g'oyalari va treyler matnlarini yarat.
 
-Video API ulanmagan bo'lsa,
-video yaratdim deb aytma.
+Video yaratish alohida Studio API orqali
+amalga oshiriladi.
+Haqiqiy video natijasi olinmagan bo'lsa,
+video yaratildi deb aytma.
 
 MUOMALA:
 Hurmatli, tabiiy va professional bo'l.
@@ -296,11 +317,9 @@ def cloudflare_request(model, body, content_type):
 
 def cloudflare_run(model, payload):
 
-    body = json.dumps(payload).encode("utf-8")
-
     return cloudflare_request(
         model,
-        body,
+        json.dumps(payload).encode("utf-8"),
         "application/json"
     )
 
@@ -474,9 +493,10 @@ def home():
     return {
         "name": "MUZAFFAR AI",
         "version": APP_VERSION,
-        "edition": "FUTURE CINEMA EDITION",
+        "edition": "FUTURE MOTION EDITION",
         "status": "online",
-        "ai_provider": AI_PROVIDER
+        "ai_provider": AI_PROVIDER,
+        "video_provider": "Hugging Face"
     }
 
 
@@ -495,11 +515,14 @@ def health():
         "model": PRIMARY_MODEL,
         "fallback_model": FALLBACK_MODEL,
         "image_model": IMAGE_MODEL,
-        "image_fallback_model":
-            IMAGE_FALLBACK_MODEL,
+        "image_fallback_model": IMAGE_FALLBACK_MODEL,
         "image_editing":
             AI_CONFIGURED and "flux-2" in IMAGE_MODEL,
         "video_generation": VIDEO_CONFIGURED,
+        "video_configured": VIDEO_CONFIGURED,
+        "video_provider": "Hugging Face",
+        "video_model": VIDEO_MODEL,
+        "video_verified": False,
         "time": datetime.now(
             timezone.utc
         ).isoformat()
@@ -718,7 +741,7 @@ def generate_pdf(data: DocumentRequest):
             media_type="application/pdf",
             headers={
                 "Content-Disposition":
-                'attachment; filename="muzaffar-ai.pdf"'
+                    'attachment; filename="muzaffar-ai.pdf"'
             }
         )
 
@@ -764,7 +787,7 @@ def generate_docx(data: DocumentRequest):
             ),
             headers={
                 "Content-Disposition":
-                'attachment; filename="muzaffar-ai.docx"'
+                    'attachment; filename="muzaffar-ai.docx"'
             }
         )
 
@@ -842,7 +865,7 @@ def generate_xlsx(data: DocumentRequest):
             ),
             headers={
                 "Content-Disposition":
-                'attachment; filename="muzaffar-ai.xlsx"'
+                    'attachment; filename="muzaffar-ai.xlsx"'
             }
         )
 
@@ -959,15 +982,13 @@ def generate_image(data: ImageRequest):
 
             if "flux-2" in model:
 
-                raw, content_type = (
-                    cloudflare_multipart(
-                        model,
-                        {
-                            "prompt": data.prompt,
-                            "width": data.width,
-                            "height": data.height
-                        }
-                    )
+                raw, content_type = cloudflare_multipart(
+                    model,
+                    {
+                        "prompt": data.prompt,
+                        "width": data.width,
+                        "height": data.height
+                    }
                 )
 
             else:
@@ -1099,8 +1120,7 @@ def edit_image(data: ImageEditRequest):
 
             raise HTTPException(
                 400,
-                "Rasm o'lchami va formatini tekshiring. "
-                "512x512 dan kichik rasm ishlating."
+                "Rasm o'lchami va formatini tekshiring."
             )
 
         raise HTTPException(
@@ -1160,16 +1180,165 @@ Video fayl yaratildi deb aytma.
 
 
 # ==========================================
-# CINEMA — VIDEO
+# CINEMA — TEXT TO VIDEO
 # ==========================================
 
 @app.post("/studio/video")
+@app.post("/generate/video")
 def generate_video(data: VideoRequest):
 
-    raise HTTPException(
-        503,
-        "Video yaratish provayderi hali ulanmagan."
-    )
+    if not VIDEO_CONFIGURED:
+
+        raise HTTPException(
+            503,
+            "HF_TOKEN sozlanmagan."
+        )
+
+    prompt = data.prompt.strip()
+
+    if not prompt:
+
+        raise HTTPException(
+            400,
+            "Video tavsifini kiriting."
+        )
+
+    try:
+
+        from huggingface_hub import InferenceClient
+
+        client = InferenceClient(
+            provider=VIDEO_PROVIDER,
+            api_key=HF_TOKEN,
+            timeout=300
+        )
+
+        logger.info(
+            "Video generation started. Model=%s",
+            VIDEO_MODEL
+        )
+
+        video = client.text_to_video(
+            prompt,
+            model=VIDEO_MODEL
+        )
+
+        if not isinstance(video, (bytes, bytearray)):
+
+            raise HTTPException(
+                502,
+                "Video ma'lumotlari noto'g'ri."
+            )
+
+        if len(video) < 12 or video[4:8] != b"ftyp":
+
+            raise HTTPException(
+                502,
+                "MP4 video olinmadi."
+            )
+
+        logger.info(
+            "Video generation completed."
+        )
+
+        return StreamingResponse(
+            io.BytesIO(video),
+            media_type="video/mp4",
+            headers={
+                "Content-Disposition":
+                    'inline; filename="muzaffar-ai.mp4"',
+                "X-AI-Model": VIDEO_MODEL,
+                "X-AI-Provider": "Hugging Face"
+            }
+        )
+
+    except HTTPException:
+        raise
+
+    except ImportError:
+
+        raise HTTPException(
+            503,
+            "huggingface_hub kutubxonasi o'rnatilmagan."
+        )
+
+    except Exception as error:
+
+        logger.warning(
+            "Video generation error: %s",
+            type(error).__name__
+        )
+
+        response = getattr(
+            error,
+            "response",
+            None
+        )
+
+        status_code = getattr(
+            response,
+            "status_code",
+            None
+        )
+
+        if status_code in (401, 403):
+
+            raise HTTPException(
+                503,
+                "Hugging Face tokeni yoki ruxsatini tekshiring."
+            )
+
+        if status_code == 402:
+
+            raise HTTPException(
+                503,
+                "Hugging Face krediti yetarli emas."
+            )
+
+        if status_code == 429:
+
+            raise HTTPException(
+                429,
+                "Video yaratish limiti tugagan."
+            )
+
+        if status_code in (404, 410):
+
+            raise HTTPException(
+                503,
+                "Video modeli provayderda mavjud emas."
+            )
+
+        raise HTTPException(
+            503,
+            "Video yaratilmadi. Model, provayder va kreditni tekshiring."
+        )
+
+
+# ==========================================
+# VIDEO STATUS
+# ==========================================
+
+@app.get("/studio/video/status")
+def video_status():
+
+    return {
+        "module": "MUZAFFAR AI MOTION",
+        "version": APP_VERSION,
+        "provider": "Hugging Face",
+        "inference_provider": VIDEO_PROVIDER,
+        "model": VIDEO_MODEL,
+        "configured": VIDEO_CONFIGURED,
+        "verified": False,
+        "format": "MP4",
+        "text_to_video": VIDEO_CONFIGURED,
+        "image_to_video": False,
+        "status": (
+            "configured_not_verified"
+            if VIDEO_CONFIGURED
+            else "waiting_for_token"
+        )
+    }
 
 
 # ==========================================
@@ -1180,24 +1349,31 @@ def generate_video(data: VideoRequest):
 def studio_status():
 
     return {
-        "studio": "MUZAFFAR AI FUTURE CINEMA",
+        "studio": "MUZAFFAR AI FUTURE MOTION",
         "version": APP_VERSION,
         "provider": AI_PROVIDER,
         "image_generation": AI_CONFIGURED,
         "image_editing":
             AI_CONFIGURED and "flux-2" in IMAGE_MODEL,
         "image_model": IMAGE_MODEL,
-        "image_fallback_model":
-            IMAGE_FALLBACK_MODEL,
+        "image_fallback_model": IMAGE_FALLBACK_MODEL,
         "video_generation": VIDEO_CONFIGURED,
-        "video_note":
-            "Video provayderi hali ulanmagan.",
+        "video_provider": "Hugging Face",
+        "video_model": VIDEO_MODEL,
+        "video_verified": False,
+        "video_note": (
+            "Video tokeni sozlangan. API sinovi kerak."
+            if VIDEO_CONFIGURED
+            else "HF_TOKEN sozlanmagan."
+        ),
         "cinema_script": True,
         "voice_support":
             "Browser speech support required",
-        "status":
-            "ready" if AI_CONFIGURED
+        "status": (
+            "ready"
+            if AI_CONFIGURED
             else "waiting_for_provider"
+        )
     }
 
 
