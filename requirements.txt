@@ -7,3 +7,8 @@ openpyxl
 python-multipart
 huggingface_hub>=1.0.0
 edge-tts
+requests
+httpx
+Pillow
+imageio
+imageio-ffmpeg
