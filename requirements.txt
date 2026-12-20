@@ -1,9 +1,8 @@
-
 fastapi
 uvicorn
-gunicorn
-python-multipart
+pydantic
 reportlab
 python-docx
 openpyxl
-google-genai
+python-multipart
+huggingface_hub>=1.0.0
