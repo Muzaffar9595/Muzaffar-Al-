@@ -6,3 +6,4 @@ python-docx
 openpyxl
 python-multipart
 huggingface_hub>=1.0.0
+edge-tts
