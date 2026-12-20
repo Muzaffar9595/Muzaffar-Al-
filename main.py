@@ -1,37 +1,19 @@
+
 """
-MUZAFFAR AI 11.0 — ULTIMATE FUTURE EDITION
-FastAPI backend.
-
-Providers:
-- Groq: chat and speech transcription
-- Cloudflare Workers AI FLUX.1 Schnell: image generation
-- edge-tts: text-to-speech
-- ReportLab / python-docx / openpyxl: document generation
-
-Render environment variables:
-GROQ_API_KEY
-CLOUDFLARE_ACCOUNT_ID
-CLOUDFLARE_API_TOKEN
-
-Optional:
-GROQ_CHAT_MODEL=llama-3.3-70b-versatile
-GROQ_STT_MODEL=whisper-large-v3-turbo
-CLOUDFLARE_IMAGE_MODEL=@cf/black-forest-labs/flux-1-schnell
-CLOUDFLARE_IMAGE_STEPS=8
-ALLOWED_ORIGINS=https://muzaffar9595.github.io
+MUZAFFAR AI 11.0.2
+ULTIMATE FUTURE EDITION
+Uzbek-first AI platform
 """
 
 from __future__ import annotations
 
-import base64
-import binascii
-import html
-import io
-import logging
 import os
+import io
 import re
+import html
+import base64
+import logging
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any, Optional
 
 import requests
@@ -39,24 +21,24 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
-# Optional integrations: the API can still start if a document/TTS package is absent.
 try:
     import edge_tts
-except Exception:
+except ImportError:
     edge_tts = None
 
 try:
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.shared import Inches, Pt, RGBColor
-except Exception:
+except ImportError:
     Document = None
 
 try:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-except Exception:
+except ImportError:
     Workbook = None
 
 try:
@@ -65,44 +47,85 @@ try:
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
-except Exception:
+except ImportError:
     SimpleDocTemplate = None
 
 
-# ---------------------------------------------------------------------------
-# Application configuration
-# ---------------------------------------------------------------------------
+# =====================================================
+# PLATFORM CONFIGURATION
+# =====================================================
 
 APP_NAME = "MUZAFFAR AI"
-VERSION = "11.0.1"
+VERSION = "11.0.2"
 EDITION = "ULTIMATE FUTURE EDITION"
+
 OWNER = "Muhammadiev Muzaffar Yuldoshivech"
 
-logging.basicConfig(
-    level=os.getenv("LOG_LEVEL", "INFO").upper(),
-    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+OWNER_BIRTH_DATE = "1995-yil 5-may"
+
+OWNER_BIRTH_PLACE = (
+    "Surxondaryo viloyati Uzun tumani"
 )
+
+SLOGAN = (
+    "MUZAFFAR AI — Bugunning aqli, "
+    "kelajakning imkoniyati!"
+)
+
+OWNER_ANSWER = (
+    f"Salom! Meni {OWNER} yaratgan. "
+    f"U mening asoschim va loyiha rahbarim. "
+    f"U {OWNER_BIRTH_DATE} kuni "
+    f"{OWNER_BIRTH_PLACE}da tug‘ilgan."
+)
+
+OWNER_DESCRIPTION = (
+    f"Mening rahbarim {OWNER} — "
+    "kelajakka intiluvchi, innovatsion fikrlaydigan, "
+    "zamonaviy texnologiyalar va sun’iy intellekt "
+    "rivojiga qiziqadigan inson. "
+    "Uning maqsadi insonlarga foydali "
+    "texnologiyalar yaratishdir."
+)
+
+PRIVACY_ANSWER = (
+    "Kechirasiz, rahbarimning shaxsiy va "
+    "maxfiy ma’lumotlarini oshkor qila olmayman. "
+    "Men shaxsiy ma’lumotlar daxlsizligini "
+    "hurmat qilaman."
+)
+
+FEMALE_VOICE = "uz-UZ-MadinaNeural"
+MALE_VOICE = "uz-UZ-SardorNeural"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
 log = logging.getLogger("muzaffar-ai")
 
 app = FastAPI(
     title=f"{APP_NAME} {VERSION}",
-    description="Uzbek-first modular AI assistant backend",
+    description="Ultimate Future AI Platform",
     version=VERSION,
-    docs_url="/docs" if os.getenv("ENABLE_API_DOCS", "true").lower() == "true" else None,
+    docs_url="/docs" if os.getenv(
+        "ENABLE_API_DOCS", "true"
+    ).lower() == "true" else None,
     redoc_url=None,
 )
 
-default_origins = (
-    "https://muzaffar9595.github.io,"
-    "https://muzaffar9595.github.io/Muzaffar-Al-,"
-    "http://localhost:3000,"
-    "http://127.0.0.1:5500"
-)
 allowed_origins = [
     origin.strip()
-    for origin in os.getenv("ALLOWED_ORIGINS", default_origins).split(",")
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://muzaffar9595.github.io,"
+        "http://localhost:3000,"
+        "http://127.0.0.1:5500"
+    ).split(",")
     if origin.strip()
 ]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
@@ -111,123 +134,395 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-GROQ_CHAT_MODEL = os.getenv(
-    "GROQ_CHAT_MODEL", "llama-3.3-70b-versatile"
-).strip()
-GROQ_STT_MODEL = os.getenv(
-    "GROQ_STT_MODEL", "whisper-large-v3-turbo"
+
+# =====================================================
+# API ENVIRONMENT
+# =====================================================
+
+GROQ_API_KEY = os.getenv(
+    "GROQ_API_KEY", ""
 ).strip()
 
-CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
-CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+GROQ_CHAT_MODEL = os.getenv(
+    "GROQ_CHAT_MODEL",
+    "llama-3.3-70b-versatile"
+).strip()
+
+GROQ_STT_MODEL = os.getenv(
+    "GROQ_STT_MODEL",
+    "whisper-large-v3-turbo"
+).strip()
+
+CLOUDFLARE_ACCOUNT_ID = os.getenv(
+    "CLOUDFLARE_ACCOUNT_ID", ""
+).strip()
+
+CLOUDFLARE_API_TOKEN = os.getenv(
+    "CLOUDFLARE_API_TOKEN", ""
+).strip()
+
 CLOUDFLARE_IMAGE_MODEL = os.getenv(
     "CLOUDFLARE_IMAGE_MODEL",
-    "@cf/black-forest-labs/flux-1-schnell",
+    "@cf/black-forest-labs/flux-1-schnell"
 ).strip()
+
 CLOUDFLARE_IMAGE_STEPS = min(
-    8, max(1, int(os.getenv("CLOUDFLARE_IMAGE_STEPS", "8")))
+    8, max(1, int(os.getenv(
+        "CLOUDFLARE_IMAGE_STEPS", "8"
+    )))
 )
 
-MAX_TEXT_CHARS = min(30000, max(1000, int(os.getenv("MAX_TEXT_CHARS", "12000"))))
-MAX_UPLOAD_MB = min(50, max(1, int(os.getenv("MAX_UPLOAD_MB", "18"))))
-REQUEST_TIMEOUT = min(180, max(15, int(os.getenv("AI_REQUEST_TIMEOUT", "90"))))
+MAX_TEXT_CHARS = min(
+    30000, max(1000, int(os.getenv(
+        "MAX_TEXT_CHARS", "12000"
+    )))
+)
+
+MAX_UPLOAD_MB = min(
+    50, max(1, int(os.getenv(
+        "MAX_UPLOAD_MB", "18"
+    )))
+)
+
+REQUEST_TIMEOUT = min(
+    180, max(15, int(os.getenv(
+        "AI_REQUEST_TIMEOUT", "90"
+    )))
+)
+
+
+# =====================================================
+# MUZAFFAR AI INTELLIGENCE
+# =====================================================
 
 SYSTEM_PROMPT = f"""
-You are {APP_NAME} 11.0, a professional Uzbek-first multilingual AI assistant.
-Project leader: {OWNER}.
-Reply in the language used by the user. Be accurate, useful, respectful and clear.
-Do not invent current facts, sources, live data, or completed actions.
-Clearly label forecasts as forecasts and distinguish engineering facts from concepts.
-For image prompts, preserve the requested subject, location, architecture and composition.
-Never claim to have generated an image, video, document or performed an action unless
-the relevant endpoint actually returned success.
+Sen MUZAFFAR AI {VERSION}
+ULTIMATE FUTURE EDITION sun’iy intellekt
+yordamchisisan.
+
+Platforma asoschisi va rahbari:
+{OWNER}
+
+Platforma asoschisining tug‘ilgan sanasi:
+{OWNER_BIRTH_DATE}
+
+Tug‘ilgan joyi:
+{OWNER_BIRTH_PLACE}
+
+MUHIM QOIDALAR:
+
+1. Har doim tabiiy, ravon va tushunarli
+   o‘zbek tilida, lotin yozuvida javob ber.
+
+2. Turk tilida javob berma.
+   O‘zbek va turk tillarini aralashtirma.
+
+3. Ovozdan kelgan savollarga ham
+   o‘zbek tilida javob ber.
+
+4. Seni kim yaratgan deb so‘rashsa:
+   {OWNER_ANSWER}
+
+5. Rahbaring qanday inson deb so‘rashsa:
+   {OWNER_DESCRIPTION}
+
+6. Rahbar haqida faqat tasdiqlangan va
+   oshkor qilishga ruxsat berilgan
+   ma’lumotlarni ayt.
+
+7. Telefon raqami, yashash manzili,
+   oilaviy ma’lumotlar, parollar,
+   moliyaviy va boshqa maxfiy
+   ma’lumotlarni oshkor qilma.
+
+8. Maxfiy ma’lumot so‘ralganda:
+   {PRIVACY_ANSWER}
+
+9. Platforma yaratuvchisi bilan asosiy
+   AI modelini ishlab chiqqan tashkilotni
+   bir-biridan farqla.
+
+10. MUZAFFAR AI platformasi asoschisi
+    {OWNER}.
+    Chat infratuzilmasi Groq,
+    asosiy model {GROQ_CHAT_MODEL}.
+    Llama modeli Meta tomonidan ishlab chiqilgan.
+
+11. O‘zingni OpenAI yoki ChatGPT
+    platformasi deb tanishtirma.
+
+12. Hurmatli, professional, samimiy
+    va foydali javoblar ber.
+
+13. Ilm-fan, robototexnika, kosmos,
+    dasturlash, biznes, ta’lim,
+    iqtisodiyot va kelajak texnologiyalari
+    bo‘yicha yordam ber.
+
+14. Tasdiqlanmagan ma’lumotlarni to‘qima.
+    Kelajak prognozlarini fakt sifatida aytma.
+
+15. Jonli yangiliklar yoki real vaqt
+    ma’lumotlariga ulanmagan bo‘lsang,
+    buni ochiq ayt.
+
+16. Rasm, video yoki hujjat yaratilmagan
+    bo‘lsa, yaratildi deb aytma.
+
+17. API kalitlari, tokenlar, parollar va
+    ichki maxfiy sozlamalarni oshkor qilma.
+
+Shior:
+{SLOGAN}
 """
 
 
-# ---------------------------------------------------------------------------
-# Request models
-# ---------------------------------------------------------------------------
+# =====================================================
+# REQUEST MODELS
+# =====================================================
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=MAX_TEXT_CHARS)
-    history: list[dict[str, str]] = Field(default_factory=list, max_length=30)
+    message: str = Field(
+        min_length=1,
+        max_length=MAX_TEXT_CHARS
+    )
+    history: list[dict[str, str]] = Field(
+        default_factory=list,
+        max_length=30
+    )
     language: str = "uz"
     mode: str = "assistant"
 
 
 class ImageRequest(BaseModel):
-    prompt: str = Field(min_length=3, max_length=4000)
-    negative_prompt: Optional[str] = Field(default=None, max_length=1500)
-    # Kept for frontend compatibility. FLUX.1 Schnell on Workers AI does not
-    # accept width/height; these values are not sent to Cloudflare.
-    width: int = Field(default=1024, ge=256, le=2048)
-    height: int = Field(default=1024, ge=256, le=2048)
-    style: str = Field(default="photorealistic", max_length=100)
-    location_type: Optional[str] = Field(default=None, max_length=150)
+    prompt: str = Field(
+        min_length=3,
+        max_length=4000
+    )
+    negative_prompt: Optional[str] = Field(
+        default=None,
+        max_length=1500
+    )
+    width: int = Field(
+        default=1024, ge=256, le=2048
+    )
+    height: int = Field(
+        default=1024, ge=256, le=2048
+    )
+    style: str = Field(
+        default="photorealistic",
+        max_length=100
+    )
+    location_type: Optional[str] = Field(
+        default=None,
+        max_length=150
+    )
 
 
 class SpeechRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=5000)
-    voice: str = "uz-UZ-MadinaNeural"
+    text: str = Field(
+        min_length=1,
+        max_length=5000
+    )
+    voice: str = FEMALE_VOICE
     rate: str = "+0%"
 
 
 class DocumentRequest(BaseModel):
-    title: str = Field(min_length=1, max_length=180)
-    content: str = Field(min_length=1, max_length=50000)
+    title: str = Field(
+        min_length=1,
+        max_length=180
+    )
+    content: str = Field(
+        min_length=1,
+        max_length=50000
+    )
     filename: Optional[str] = None
-    author: str = "MUZAFFAR AI"
+    author: str = APP_NAME
     include_logo_text: bool = True
 
 
 class SpreadsheetRequest(BaseModel):
-    title: str = Field(min_length=1, max_length=180)
-    headers: list[str] = Field(min_length=1, max_length=30)
-    rows: list[list[Any]] = Field(default_factory=list, max_length=2000)
+    title: str = Field(
+        min_length=1,
+        max_length=180
+    )
+    headers: list[str] = Field(
+        min_length=1,
+        max_length=30
+    )
+    rows: list[list[Any]] = Field(
+        default_factory=list,
+        max_length=2000
+    )
     sheet_name: str = "Hisobot"
 
 
 class LabRequest(BaseModel):
-    prompt: str = Field(min_length=1, max_length=5000)
+    prompt: str = Field(
+        min_length=1,
+        max_length=5000
+    )
     language: str = "uz"
 
 
-# ---------------------------------------------------------------------------
-# Shared helpers
-# ---------------------------------------------------------------------------
+# =====================================================
+# SMART IDENTITY SYSTEM
+# =====================================================
 
-def safe_filename(name: Optional[str], fallback: str) -> str:
+def normalize_text(text: str) -> str:
+    text = text.lower()
+
+    for char in ["‘", "’", "ʻ", "ʼ", "`"]:
+        text = text.replace(char, "'")
+
+    text = re.sub(r"[^\w\s']", " ", text)
+
+    return " ".join(text.split())
+
+
+def identity_answer(message: str) -> Optional[str]:
+
+    text = normalize_text(message)
+
+    identity_questions = [
+        "seni kim yaratgan",
+        "seni kim yaratdi",
+        "seni kim yasagan",
+        "seni kim ishlab chiqqan",
+        "yaratuvching kim",
+        "asosching kim",
+        "rahbaring kim",
+        "raxbaring kim",
+        "egang kim",
+        "muzaffar ai ni kim yaratgan",
+        "muzaffar ai asoschisi kim",
+    ]
+
+    owner_questions = [
+        "rahbaring qanday inson",
+        "raxbaring qanday inson",
+        "u kishi qanday inson",
+        "u qanday inson",
+        "asosching qanday inson",
+        "yaratuvching qanday inson",
+        "muzaffar qanday inson",
+    ]
+
+    owner_context = any(
+        word in text for word in [
+            "rahbar",
+            "raxbar",
+            "asoschi",
+            "yaratuvchi",
+            "muzaffar",
+            "muhammadiev",
+            "u kishi",
+        ]
+    )
+
+    private_words = [
+        "telefon",
+        "pasport",
+        "parol",
+        "uy manzil",
+        "yashash manzil",
+        "bank",
+        "karta raqam",
+        "oilasi",
+        "farzand",
+        "maxfiy",
+        "shaxsiy",
+        "daromad",
+        "sog'ligi",
+        "kasalligi",
+    ]
+
+    if owner_context and any(
+        word in text for word in private_words
+    ):
+        return PRIVACY_ANSWER
+
+    if any(
+        question in text
+        for question in identity_questions
+    ):
+        return OWNER_ANSWER
+
+    if any(
+        question in text
+        for question in owner_questions
+    ):
+        return OWNER_DESCRIPTION
+
+    if owner_context and any(
+        phrase in text for phrase in [
+            "qachon tug'ilgan",
+            "qayerda tug'ilgan",
+            "tug'ilgan sanasi",
+            "tug'ilgan joyi",
+        ]
+    ):
+        return (
+            f"{OWNER} "
+            f"{OWNER_BIRTH_DATE} kuni "
+            f"{OWNER_BIRTH_PLACE}da tug‘ilgan."
+        )
+
+    return None
+
+
+# =====================================================
+# SHARED HELPERS
+# =====================================================
+
+def safe_filename(
+    name: Optional[str],
+    fallback: str
+) -> str:
+
     raw = name or fallback
-    raw = re.sub(r"[^A-Za-z0-9._-]+", "_", raw).strip("._")
-    return (raw[:90] or fallback)
+
+    raw = re.sub(
+        r"[^A-Za-z0-9._-]+",
+        "_",
+        raw
+    ).strip("._")
+
+    return raw[:90] or fallback
 
 
-def check_upload_size(data: bytes) -> None:
+def paragraphs_from_text(value: str):
+    return [
+        line.strip()
+        for line in value.splitlines()
+        if line.strip()
+    ]
+
+
+def check_upload_size(data: bytes):
+
     if len(data) > MAX_UPLOAD_MB * 1024 * 1024:
         raise HTTPException(
-            status_code=413,
-            detail=f"Fayl hajmi {MAX_UPLOAD_MB} MB dan oshmasligi kerak.",
+            413,
+            f"Fayl {MAX_UPLOAD_MB} MB dan oshmasligi kerak."
         )
 
 
-def paragraphs_from_text(value: str) -> list[str]:
-    return [line.strip() for line in value.splitlines() if line.strip()]
+# =====================================================
+# GROQ CHAT ENGINE
+# =====================================================
 
+def groq_chat(
+    messages: list[dict[str, str]],
+    temperature: float = 0.4
+) -> str:
 
-def groq_chat(messages: list[dict[str, str]], temperature: float = 0.65) -> str:
     if not GROQ_API_KEY:
         raise HTTPException(
-            status_code=503,
-            detail="GROQ_API_KEY sozlanmagan. Render Environment bo'limini tekshiring.",
+            503,
+            "GROQ_API_KEY sozlanmagan."
         )
-
-    payload = {
-        "model": GROQ_CHAT_MODEL,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": 1800,
-    }
 
     try:
         response = requests.post(
@@ -236,155 +531,70 @@ def groq_chat(messages: list[dict[str, str]], temperature: float = 0.65) -> str:
                 "Authorization": f"Bearer {GROQ_API_KEY}",
                 "Content-Type": "application/json",
             },
-            json=payload,
+            json={
+                "model": GROQ_CHAT_MODEL,
+                "messages": messages,
+                "temperature": temperature,
+                "max_tokens": 1800,
+            },
             timeout=REQUEST_TIMEOUT,
         )
-    except requests.RequestException as exc:
-        log.exception("Groq connection failed")
+
+    except requests.RequestException:
+        log.error("Groq connection failed")
+
         raise HTTPException(
-            status_code=502,
-            detail="Groq AI serveriga ulanib bo'lmadi.",
-        ) from exc
+            502,
+            "Groq AI serveriga ulanib bo‘lmadi."
+        )
 
     if response.status_code >= 400:
-        log.error("Groq error %s: %s", response.status_code, response.text[:1200])
-        raise HTTPException(
-            status_code=502,
-            detail=f"Groq AI provayderida xatolik ({response.status_code}).",
-        )
 
-    try:
-        data = response.json()
-        answer = data["choices"][0]["message"]["content"]
-        if not isinstance(answer, str) or not answer.strip():
-            raise ValueError("Empty AI response")
-        return answer.strip()
-    except (ValueError, KeyError, IndexError, TypeError) as exc:
-        log.exception("Unexpected Groq response")
-        raise HTTPException(
-            status_code=502,
-            detail="Groq xizmatidan noto'g'ri javob keldi.",
-        ) from exc
-
-
-def build_image_prompt(req: ImageRequest) -> str:
-    parts = [
-        req.prompt.strip(),
-        f"Visual style: {req.style}.",
-        "Follow the requested subject, setting and composition exactly.",
-        "Preserve recognizable city architecture, landmarks, roads, skyline and urban density when specified.",
-        "Do not substitute a requested city with a village, farm or countryside.",
-        "Professional visual quality, coherent perspective, realistic materials, precise details and cinematic lighting.",
-    ]
-    if req.location_type:
-        parts.append(f"Required environment: {req.location_type}.")
-    if req.negative_prompt:
-        parts.append(f"Avoid these elements: {req.negative_prompt}.")
-    # Cloudflare FLUX.1 Schnell prompt limit is 2048 characters.
-    return " ".join(parts)[:2048]
-
-
-def cloudflare_image(prompt: str) -> bytes:
-    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
-        raise HTTPException(
-            status_code=503,
-            detail="Cloudflare Account ID yoki API Token sozlanmagan.",
-        )
-
-    url = (
-        "https://api.cloudflare.com/client/v4/accounts/"
-        f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/{CLOUDFLARE_IMAGE_MODEL}"
-    )
-
-    # FLUX.1 Schnell accepts prompt and steps. Do NOT send width, height,
-    # seed, guidance or negative_prompt to this model.
-    payload = {
-        "prompt": prompt[:2048],
-        "steps": CLOUDFLARE_IMAGE_STEPS,
-    }
-
-    try:
-        response = requests.post(
-            url,
-            headers={
-                "Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}",
-                "Content-Type": "application/json",
-            },
-            json=payload,
-            timeout=180,
-        )
-    except requests.RequestException as exc:
-        log.exception("Cloudflare image connection failed")
-        raise HTTPException(
-            status_code=502,
-            detail="Cloudflare rasm serveriga ulanib bo'lmadi.",
-        ) from exc
-
-    if response.status_code >= 400:
         log.error(
-            "Cloudflare image error %s: %s",
-            response.status_code,
-            response.text[:1500],
+            "Groq error: %s",
+            response.status_code
         )
+
         raise HTTPException(
-            status_code=502,
-            detail=f"Cloudflare rasm xatosi ({response.status_code}). API token ruxsatlari va modelni tekshiring.",
+            502,
+            f"Groq AI xatosi ({response.status_code})."
         )
 
-    content_type = response.headers.get("content-type", "").lower()
-
-    # Some API configurations may return image bytes directly.
-    if content_type.startswith("image/"):
-        if not response.content:
-            raise HTTPException(502, "Cloudflare bo'sh rasm qaytardi.")
-        return response.content
-
-    # Workers AI REST API normally returns JSON with result.image in base64.
     try:
-        body = response.json()
-        if body.get("success") is False:
-            log.error("Cloudflare reported failure: %s", str(body)[:1200])
-            raise HTTPException(502, "Cloudflare rasm yaratishni rad etdi.")
+        answer = response.json()[
+            "choices"
+        ][0]["message"]["content"]
 
-        result = body.get("result") or {}
-        encoded_image = result.get("image") if isinstance(result, dict) else None
-        if not encoded_image or not isinstance(encoded_image, str):
-            raise ValueError("Missing result.image")
+        if not isinstance(answer, str):
+            raise ValueError("Invalid answer")
 
-        image_bytes = base64.b64decode(encoded_image, validate=True)
-        if not image_bytes:
-            raise ValueError("Decoded image is empty")
-        return image_bytes
+        if not answer.strip():
+            raise ValueError("Empty answer")
 
-    except HTTPException:
-        raise
-    except (ValueError, TypeError, binascii.Error) as exc:
-        log.exception("Could not decode Cloudflare image response")
+        return answer.strip()
+
+    except (ValueError, KeyError, IndexError, TypeError):
         raise HTTPException(
-            status_code=502,
-            detail="Cloudflare javobidan rasmni o'qib bo'lmadi.",
-        ) from exc
+            502,
+            "AI xizmatidan noto‘g‘ri javob keldi."
+        )
 
 
-def lab_answer(role_instruction: str, prompt: str) -> str:
-    return groq_chat([
-        {"role": "system", "content": SYSTEM_PROMPT + "\n\n" + role_instruction},
-        {"role": "user", "content": prompt},
-    ])
-
-
-# ---------------------------------------------------------------------------
-# Core routes
-# ---------------------------------------------------------------------------
+# =====================================================
+# CORE API
+# =====================================================
 
 @app.get("/")
 def root():
+
     return {
         "name": APP_NAME,
         "version": VERSION,
         "edition": EDITION,
         "owner": OWNER,
+        "language": "uz",
         "status": "online",
+        "slogan": SLOGAN,
         "message": "MUZAFFAR AI backend ishlayapti.",
         "health": "/health",
         "docs": "/docs" if app.docs_url else None,
@@ -393,14 +603,19 @@ def root():
 
 @app.get("/health")
 def health():
+
     return {
         "status": "online",
         "name": APP_NAME,
         "version": VERSION,
         "edition": EDITION,
+        "language": "uz",
         "providers": {
             "groq_chat": bool(GROQ_API_KEY),
-            "cloudflare_image": bool(CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN),
+            "cloudflare_image": bool(
+                CLOUDFLARE_ACCOUNT_ID
+                and CLOUDFLARE_API_TOKEN
+            ),
             "speech_to_text": bool(GROQ_API_KEY),
             "text_to_speech": edge_tts is not None,
             "pdf": SimpleDocTemplate is not None,
@@ -413,83 +628,239 @@ def health():
             "cloudflare_image": CLOUDFLARE_IMAGE_MODEL,
             "cloudflare_steps": CLOUDFLARE_IMAGE_STEPS,
         },
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "voices": {
+            "female": FEMALE_VOICE,
+            "male": MALE_VOICE,
+        },
+        "timestamp": datetime.now(
+            timezone.utc
+        ).isoformat(),
     }
 
 
 @app.post("/chat")
 def chat(req: ChatRequest):
-    history: list[dict[str, str]] = []
-    for item in req.history[-20:]:
-        role = item.get("role", "")
-        content = item.get("content", "")
-        if role in ("user", "assistant") and isinstance(content, str):
-            history.append({
-                "role": role,
-                "content": content[:MAX_TEXT_CHARS],
-            })
 
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-    messages.extend(history)
-    messages.append({"role": "user", "content": req.message})
+    answer = identity_answer(req.message)
 
-    answer = groq_chat(messages)
+    provider = "MUZAFFAR AI"
+
+    if answer is None:
+
+        messages = [
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT
+            }
+        ]
+
+        for item in req.history[-20:]:
+
+            role = item.get("role", "")
+            content = item.get("content", "")
+
+            if role in ("user", "assistant"):
+                messages.append({
+                    "role": role,
+                    "content": content[:MAX_TEXT_CHARS],
+                })
+
+        messages.append({
+            "role": "user",
+            "content": req.message,
+        })
+
+        answer = groq_chat(messages)
+
+        provider = "Groq"
+
     return {
         "success": True,
         "answer": answer,
-        "provider": "Groq",
+        "provider": provider,
         "model": GROQ_CHAT_MODEL,
+        "language": "uz",
         "version": VERSION,
     }
 
 
-# ---------------------------------------------------------------------------
-# Image generation
-# ---------------------------------------------------------------------------
+# =====================================================
+# CLOUDFLARE IMAGE STUDIO
+# =====================================================
+
+def build_image_prompt(req: ImageRequest):
+
+    parts = [
+        req.prompt.strip(),
+        f"Visual style: {req.style}.",
+        "Follow the requested subject and composition.",
+        "Preserve city architecture and landmarks.",
+        "Do not replace cities with villages.",
+        "Professional visual quality.",
+        "Realistic materials, precise details, "
+        "cinematic lighting and coherent perspective.",
+    ]
+
+    if req.location_type:
+        parts.append(
+            f"Required environment: {req.location_type}."
+        )
+
+    if req.negative_prompt:
+        parts.append(
+            f"Avoid: {req.negative_prompt}."
+        )
+
+    return " ".join(parts)[:2048]
+
+
+def cloudflare_image(prompt: str):
+
+    if not (
+        CLOUDFLARE_ACCOUNT_ID
+        and CLOUDFLARE_API_TOKEN
+    ):
+        raise HTTPException(
+            503,
+            "Cloudflare API sozlanmagan."
+        )
+
+    url = (
+        "https://api.cloudflare.com/client/v4/accounts/"
+        f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/"
+        f"{CLOUDFLARE_IMAGE_MODEL}"
+    )
+
+    try:
+        response = requests.post(
+            url,
+            headers={
+                "Authorization":
+                    f"Bearer {CLOUDFLARE_API_TOKEN}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "prompt": prompt[:2048],
+                "steps": CLOUDFLARE_IMAGE_STEPS,
+            },
+            timeout=180,
+        )
+
+    except requests.RequestException:
+        raise HTTPException(
+            502,
+            "Rasm serveriga ulanib bo‘lmadi."
+        )
+
+    if response.status_code >= 400:
+        raise HTTPException(
+            502,
+            f"Cloudflare xatosi ({response.status_code})."
+        )
+
+    content_type = response.headers.get(
+        "content-type", ""
+    ).lower()
+
+    if content_type.startswith("image/"):
+        if not response.content:
+            raise HTTPException(502, "Rasm bo‘sh.")
+        return response.content
+
+    try:
+        body = response.json()
+
+        if body.get("success") is False:
+            raise ValueError("Image generation failed")
+
+        encoded = body["result"]["image"]
+
+        data = base64.b64decode(
+            encoded,
+            validate=True
+        )
+
+        if not data:
+            raise ValueError("Empty image")
+
+        return data
+
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(
+            502,
+            "Rasmni o‘qishda xatolik yuz berdi."
+        )
+
 
 @app.post("/studio/image")
+@app.post("/image/generate")
 def create_image(req: ImageRequest):
-    prompt = build_image_prompt(req)
-    image_bytes = cloudflare_image(prompt)
+
+    image_bytes = cloudflare_image(
+        build_image_prompt(req)
+    )
+
+    media_type = "image/jpeg"
+    extension = "jpg"
+
+    if image_bytes.startswith(b"\x89PNG"):
+        media_type = "image/png"
+        extension = "png"
+
+    elif (
+        image_bytes.startswith(b"RIFF")
+        and image_bytes[8:12] == b"WEBP"
+    ):
+        media_type = "image/webp"
+        extension = "webp"
+
     return StreamingResponse(
         io.BytesIO(image_bytes),
-        media_type="image/jpeg",
+        media_type=media_type,
         headers={
-            "Content-Disposition": 'inline; filename="muzaffar-ai-image.jpg"',
+            "Content-Disposition":
+                f'inline; filename="muzaffar-ai.{extension}"',
             "Cache-Control": "no-store",
         },
     )
 
 
-@app.post("/image/generate")
-def image_generate_alias(req: ImageRequest):
-    return create_image(req)
-
-
-# ---------------------------------------------------------------------------
-# Voice: transcription and text-to-speech
-# ---------------------------------------------------------------------------
+# =====================================================
+# UZBEK SPEECH RECOGNITION
+# =====================================================
 
 @app.post("/voice/transcribe")
 async def transcribe_audio(
     file: UploadFile = File(...),
     language: str = Form("uz"),
 ):
+
     if not GROQ_API_KEY:
         raise HTTPException(
-            status_code=503,
-            detail="Nutqni matnga aylantirish uchun GROQ_API_KEY kerak.",
+            503,
+            "Groq API kaliti sozlanmagan."
         )
 
-    audio = await file.read()
+    audio = await file.read(
+        MAX_UPLOAD_MB * 1024 * 1024 + 1
+    )
+
     check_upload_size(audio)
+
     if not audio:
-        raise HTTPException(status_code=400, detail="Audio fayl bo'sh.")
+        raise HTTPException(
+            400,
+            "Audio fayl bo‘sh."
+        )
 
     try:
-        response = requests.post(
+        response = await run_in_threadpool(
+            requests.post,
             "https://api.groq.com/openai/v1/audio/transcriptions",
-            headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+            headers={
+                "Authorization":
+                    f"Bearer {GROQ_API_KEY}"
+            },
             files={
                 "file": (
                     file.filename or "speech.webm",
@@ -499,89 +870,142 @@ async def transcribe_audio(
             },
             data={
                 "model": GROQ_STT_MODEL,
-                "language": language,
+                "language": "uz",
+                "temperature": "0",
+                "response_format": "json",
+                "prompt": (
+                    "O‘zbek tilidagi nutq. "
+                    "O‘zbek lotin yozuvi."
+                ),
             },
             timeout=120,
         )
-    except requests.RequestException as exc:
-        log.exception("Groq transcription connection failed")
-        raise HTTPException(502, "Ovoz serveriga ulanib bo'lmadi.") from exc
+
+    except requests.RequestException:
+        raise HTTPException(
+            502,
+            "Ovoz serveriga ulanib bo‘lmadi."
+        )
 
     if response.status_code >= 400:
-        log.error("Groq STT error %s: %s", response.status_code, response.text[:1000])
         raise HTTPException(
-            status_code=502,
-            detail=f"Ovoz tanish xizmatida xatolik ({response.status_code}).",
+            502,
+            f"Ovoz tanish xatosi ({response.status_code})."
         )
 
     try:
-        result = response.json()
-    except ValueError as exc:
-        raise HTTPException(502, "Ovoz xizmati noto'g'ri javob qaytardi.") from exc
+        text = response.json().get("text", "")
+
+        if not isinstance(text, str):
+            raise ValueError("Invalid transcription")
+
+    except (ValueError, TypeError):
+        raise HTTPException(
+            502,
+            "Ovoz xizmatidan noto‘g‘ri javob keldi."
+        )
 
     return {
         "success": True,
-        "text": result.get("text", ""),
+        "text": text.strip(),
+        "language": "uz",
         "provider": "Groq Whisper",
         "model": GROQ_STT_MODEL,
     }
 
 
+# =====================================================
+# UZBEK MALE AND FEMALE VOICE
+# =====================================================
+
 @app.post("/voice/speak")
 async def speak(req: SpeechRequest):
+
     if edge_tts is None:
         raise HTTPException(
-            status_code=503,
-            detail="edge-tts kutubxonasi o'rnatilmagan.",
+            503,
+            "edge-tts o‘rnatilmagan."
         )
 
-    # Restrict voice/rate values to reasonable lengths; voice names are selected
-    # by the frontend from supported Edge TTS voices.
-    if len(req.voice) > 80 or len(req.rate) > 12:
-        raise HTTPException(400, "Ovoz sozlamalari noto'g'ri.")
+    selected_voice = req.voice.lower().strip()
+
+    male_aliases = {
+        "male",
+        "man",
+        "erkak",
+        "uz-uz-sardorneural",
+        "tr-tr-ahmetneural",
+    }
+
+    if selected_voice in male_aliases:
+        voice = MALE_VOICE
+    else:
+        voice = FEMALE_VOICE
+
+    rate = req.rate
+
+    if not re.fullmatch(
+        r"[+-]\d{1,2}%",
+        rate
+    ):
+        rate = "+0%"
 
     try:
         communicate = edge_tts.Communicate(
             req.text,
-            req.voice,
-            rate=req.rate,
+            voice,
+            rate=rate,
         )
+
         audio_buffer = io.BytesIO()
+
         async for chunk in communicate.stream():
+
             if chunk.get("type") == "audio":
                 audio_buffer.write(chunk["data"])
 
         if audio_buffer.tell() == 0:
-            raise RuntimeError("No audio returned")
+            raise RuntimeError("Empty audio")
 
         audio_buffer.seek(0)
+
         return StreamingResponse(
             audio_buffer,
             media_type="audio/mpeg",
             headers={
-                "Content-Disposition": 'inline; filename="muzaffar-ai-voice.mp3"',
+                "Content-Disposition":
+                    'inline; filename="muzaffar-voice.mp3"',
                 "Cache-Control": "no-store",
             },
         )
-    except Exception as exc:
-        log.exception("TTS failed")
+
+    except Exception:
+
+        log.exception("Uzbek TTS failed")
+
         raise HTTPException(
-            status_code=502,
-            detail="Ovoz yaratishda xatolik yuz berdi.",
-        ) from exc
+            502,
+            "O‘zbekcha ovoz yaratishda xatolik."
+        )
 
 
-# ---------------------------------------------------------------------------
-# Professional document generation
-# ---------------------------------------------------------------------------
+# =====================================================
+# PROFESSIONAL PDF DOCUMENTS
+# =====================================================
 
 @app.post("/documents/pdf")
 def create_pdf(req: DocumentRequest):
+
     if SimpleDocTemplate is None:
-        raise HTTPException(503, "PDF uchun reportlab o'rnatilmagan.")
+        raise HTTPException(
+            503,
+            "ReportLab o‘rnatilmagan."
+        )
 
     buffer = io.BytesIO()
+
     styles = getSampleStyleSheet()
+
     title_style = ParagraphStyle(
         "MuzaffarTitle",
         parent=styles["Title"],
@@ -591,6 +1015,7 @@ def create_pdf(req: DocumentRequest):
         leading=25,
         spaceAfter=18,
     )
+
     body_style = ParagraphStyle(
         "MuzaffarBody",
         parent=styles["BodyText"],
@@ -601,26 +1026,60 @@ def create_pdf(req: DocumentRequest):
     )
 
     story = []
+
     if req.include_logo_text:
-        story.append(Paragraph("MUZAFFAR AI", title_style))
-        story.append(Paragraph("FUTURE PROFESSIONAL DOCUMENT", styles["Italic"]))
+
+        story.append(
+            Paragraph(APP_NAME, title_style)
+        )
+
+        story.append(
+            Paragraph(
+                "FUTURE PROFESSIONAL DOCUMENT",
+                styles["Italic"]
+            )
+        )
+
         story.append(Spacer(1, 14))
 
-    story.append(Paragraph(html.escape(req.title), title_style))
-    story.append(Paragraph(
-        f"Tayyorlandi: {datetime.now().strftime('%d.%m.%Y')}",
-        styles["Normal"],
-    ))
+    story.append(
+        Paragraph(
+            html.escape(req.title),
+            title_style
+        )
+    )
+
+    story.append(
+        Paragraph(
+            datetime.now().strftime(
+                "Sana: %d.%m.%Y"
+            ),
+            styles["Normal"]
+        )
+    )
+
     story.append(Spacer(1, 18))
 
-    for paragraph in paragraphs_from_text(req.content):
-        story.append(Paragraph(html.escape(paragraph), body_style))
+    for paragraph in paragraphs_from_text(
+        req.content
+    ):
+        story.append(
+            Paragraph(
+                html.escape(paragraph),
+                body_style
+            )
+        )
 
     story.append(Spacer(1, 18))
-    story.append(Paragraph(
-        html.escape(f"{req.author} | {APP_NAME} {VERSION}"),
-        styles["Italic"],
-    ))
+
+    story.append(
+        Paragraph(
+            html.escape(
+                f"{req.author} | {APP_NAME} {VERSION}"
+            ),
+            styles["Italic"]
+        )
+    )
 
     document = SimpleDocTemplate(
         buffer,
@@ -630,69 +1089,152 @@ def create_pdf(req: DocumentRequest):
         topMargin=48,
         bottomMargin=48,
     )
+
     document.build(story)
+
     buffer.seek(0)
 
-    filename = safe_filename(req.filename, "muzaffar-ai-document") + ".pdf"
+    filename = safe_filename(
+        req.filename,
+        "muzaffar-ai-document"
+    )
+
+    if not filename.lower().endswith(".pdf"):
+        filename += ".pdf"
+
     return StreamingResponse(
         buffer,
         media_type="application/pdf",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={
+            "Content-Disposition":
+                f'attachment; filename="{filename}"'
+        },
     )
 
 
+# =====================================================
+# PROFESSIONAL WORD DOCUMENTS
+# =====================================================
+
 @app.post("/documents/docx")
 def create_docx(req: DocumentRequest):
+
     if Document is None:
-        raise HTTPException(503, "DOCX uchun python-docx o'rnatilmagan.")
+        raise HTTPException(
+            503,
+            "python-docx o‘rnatilmagan."
+        )
 
     doc = Document()
+
     section = doc.sections[0]
+
     section.top_margin = Inches(0.7)
     section.bottom_margin = Inches(0.7)
 
     if req.include_logo_text:
+
         paragraph = doc.add_paragraph()
-        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = paragraph.add_run("MUZAFFAR AI")
+
+        paragraph.alignment = (
+            WD_ALIGN_PARAGRAPH.CENTER
+        )
+
+        run = paragraph.add_run(APP_NAME)
+
         run.bold = True
         run.font.size = Pt(20)
-        run.font.color.rgb = RGBColor(182, 138, 53)
 
-        subtitle = doc.add_paragraph("FUTURE PROFESSIONAL DOCUMENT")
-        subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run.font.color.rgb = RGBColor(
+            182, 138, 53
+        )
 
-    heading = doc.add_heading(req.title, level=0)
-    heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    doc.add_paragraph(f"Sana: {datetime.now().strftime('%d.%m.%Y')}")
+        subtitle = doc.add_paragraph(
+            "FUTURE PROFESSIONAL DOCUMENT"
+        )
 
-    for paragraph in paragraphs_from_text(req.content):
+        subtitle.alignment = (
+            WD_ALIGN_PARAGRAPH.CENTER
+        )
+
+    heading = doc.add_heading(
+        req.title,
+        level=0
+    )
+
+    heading.alignment = (
+        WD_ALIGN_PARAGRAPH.CENTER
+    )
+
+    doc.add_paragraph(
+        datetime.now().strftime(
+            "Sana: %d.%m.%Y"
+        )
+    )
+
+    for paragraph in paragraphs_from_text(
+        req.content
+    ):
         doc.add_paragraph(paragraph)
 
     footer = section.footer.paragraphs[0]
-    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    footer.add_run(f"{req.author} | {APP_NAME} {VERSION}")
+
+    footer.alignment = (
+        WD_ALIGN_PARAGRAPH.CENTER
+    )
+
+    footer.add_run(
+        f"{req.author} | {APP_NAME} {VERSION}"
+    )
 
     buffer = io.BytesIO()
+
     doc.save(buffer)
+
     buffer.seek(0)
 
-    filename = safe_filename(req.filename, "muzaffar-ai-document") + ".docx"
+    filename = safe_filename(
+        req.filename,
+        "muzaffar-ai-document"
+    )
+
+    if not filename.lower().endswith(".docx"):
+        filename += ".docx"
+
     return StreamingResponse(
         buffer,
-        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        media_type=(
+            "application/vnd.openxmlformats-"
+            "officedocument.wordprocessingml.document"
+        ),
+        headers={
+            "Content-Disposition":
+                f'attachment; filename="{filename}"'
+        },
     )
 
 
+# =====================================================
+# PROFESSIONAL EXCEL DOCUMENTS
+# =====================================================
+
 @app.post("/documents/xlsx")
 def create_xlsx(req: SpreadsheetRequest):
+
     if Workbook is None:
-        raise HTTPException(503, "XLSX uchun openpyxl o'rnatilmagan.")
+        raise HTTPException(
+            503,
+            "openpyxl o‘rnatilmagan."
+        )
 
     wb = Workbook()
+
     ws = wb.active
-    ws.title = safe_filename(req.sheet_name, "Hisobot")[:31]
+
+    ws.title = safe_filename(
+        req.sheet_name,
+        "Hisobot"
+    )[:31]
 
     ws.merge_cells(
         start_row=1,
@@ -700,149 +1242,291 @@ def create_xlsx(req: SpreadsheetRequest):
         end_row=1,
         end_column=len(req.headers),
     )
+
     title_cell = ws.cell(
         row=1,
         column=1,
-        value=f"MUZAFFAR AI | {req.title}",
+        value=f"{APP_NAME} | {req.title}"
     )
+
     title_cell.font = Font(
         name="Aptos Display",
         size=16,
         bold=True,
         color="FFFFFF",
     )
-    title_cell.fill = PatternFill("solid", fgColor="17243A")
-    title_cell.alignment = Alignment(horizontal="center")
+
+    title_cell.fill = PatternFill(
+        "solid",
+        fgColor="17243A"
+    )
+
+    title_cell.alignment = Alignment(
+        horizontal="center"
+    )
+
     ws.row_dimensions[1].height = 30
 
-    for column, header in enumerate(req.headers, start=1):
-        cell = ws.cell(row=3, column=column, value=str(header))
-        cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill("solid", fgColor="B68A35")
+    for column, header in enumerate(
+        req.headers,
+        start=1
+    ):
+
+        cell = ws.cell(
+            row=3,
+            column=column,
+            value=str(header)
+        )
+
+        cell.data_type = "s"
+
+        cell.font = Font(
+            bold=True,
+            color="FFFFFF"
+        )
+
+        cell.fill = PatternFill(
+            "solid",
+            fgColor="B68A35"
+        )
+
         cell.alignment = Alignment(
             horizontal="center",
             vertical="center",
             wrap_text=True,
         )
 
-    for row_index, row in enumerate(req.rows, start=4):
+    for row_index, row in enumerate(
+        req.rows,
+        start=4
+    ):
+
         for column_index, value in enumerate(
             row[:len(req.headers)],
-            start=1,
+            start=1
         ):
-            safe_value = (
-                value
-                if isinstance(value, (str, int, float, bool)) or value is None
-                else str(value)
-            )
+
+            if not isinstance(
+                value,
+                (str, int, float, bool, type(None))
+            ):
+                value = str(value)
+
             cell = ws.cell(
                 row=row_index,
                 column=column_index,
-                value=safe_value,
+                value=value,
             )
-            cell.alignment = Alignment(vertical="center", wrap_text=True)
 
-    thin = Side(style="thin", color="D9E0EA")
-    last_row = max(3, 3 + len(req.rows))
+            if isinstance(value, str):
+                cell.data_type = "s"
+
+            cell.alignment = Alignment(
+                vertical="center",
+                wrap_text=True,
+            )
+
+    thin = Side(
+        style="thin",
+        color="D9E0EA"
+    )
+
+    last_row = max(
+        3,
+        3 + len(req.rows)
+    )
+
     for row in ws.iter_rows(
         min_row=3,
         max_row=last_row,
         min_col=1,
         max_col=len(req.headers),
     ):
+
         for cell in row:
             cell.border = Border(bottom=thin)
 
-    for column in range(1, len(req.headers) + 1):
-        ws.column_dimensions[
-            ws.cell(row=3, column=column).column_letter
-        ].width = 22
+    for column in range(
+        1,
+        len(req.headers) + 1
+    ):
+
+        letter = ws.cell(
+            row=3,
+            column=column
+        ).column_letter
+
+        ws.column_dimensions[letter].width = 22
 
     ws.freeze_panes = "A4"
+
     if req.rows:
-        last_column_letter = ws.cell(
+
+        last_column = ws.cell(
             row=3,
-            column=len(req.headers),
+            column=len(req.headers)
         ).column_letter
-        ws.auto_filter.ref = f"A3:{last_column_letter}{last_row}"
+
+        ws.auto_filter.ref = (
+            f"A3:{last_column}{last_row}"
+        )
 
     buffer = io.BytesIO()
+
     wb.save(buffer)
+
     buffer.seek(0)
 
     return StreamingResponse(
         buffer,
-        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        media_type=(
+            "application/vnd.openxmlformats-"
+            "officedocument.spreadsheetml.sheet"
+        ),
         headers={
-            "Content-Disposition": 'attachment; filename="muzaffar-ai-report.xlsx"'
+            "Content-Disposition":
+                'attachment; filename="muzaffar-ai-report.xlsx"'
         },
     )
 
 
-# ---------------------------------------------------------------------------
-# Future Labs
-# ---------------------------------------------------------------------------
+# =====================================================
+# FUTURE INTELLIGENCE LABS
+# =====================================================
+
+def lab_answer(
+    role_instruction: str,
+    prompt: str
+):
+
+    fixed_answer = identity_answer(prompt)
+
+    if fixed_answer is not None:
+        return fixed_answer
+
+    return groq_chat([
+        {
+            "role": "system",
+            "content": (
+                SYSTEM_PROMPT
+                + "\n\n"
+                + role_instruction
+            ),
+        },
+        {
+            "role": "user",
+            "content": prompt
+        }
+    ])
+
 
 @app.post("/labs/robotics")
 def robotics_lab(req: LabRequest):
+
     answer = lab_answer(
-        "You are the MUZAFFAR AI Robotics Lab specialist. Explain robot design, "
-        "mechanics, sensors, control systems, simulation and safe prototyping. "
-        "Clearly distinguish real engineering from fictional concepts.",
+        "Sen robototexnika mutaxassisisan. "
+        "Robotlar, sensorlar, mexanika, "
+        "boshqaruv tizimlari va xavfsiz "
+        "prototiplarni tushuntir. "
+        "Haqiqiy texnologiyalarni fantastik "
+        "konsepsiyalardan farqla.",
         req.prompt,
     )
-    return {"success": True, "lab": "ROBOTICS LAB", "answer": answer}
+
+    return {
+        "success": True,
+        "lab": "ROBOTICS LAB",
+        "answer": answer,
+    }
 
 
 @app.post("/labs/cosmic")
 def cosmic_lab(req: LabRequest):
+
     answer = lab_answer(
-        "You are the MUZAFFAR AI Cosmic Orbit Lab specialist. Explain astronomy, "
-        "orbital mechanics, satellites and space missions accurately. Do not invent "
-        "live telemetry or current mission status.",
+        "Sen kosmos va astronomiya "
+        "mutaxassisisan. Sayyoralar, galaktikalar, "
+        "sun’iy yo‘ldoshlar va kosmik "
+        "texnologiyalarni tushuntir. "
+        "Tasdiqlanmagan jonli ma’lumotlarni to‘qima.",
         req.prompt,
     )
-    return {"success": True, "lab": "COSMIC ORBIT LAB", "answer": answer}
+
+    return {
+        "success": True,
+        "lab": "COSMIC ORBIT LAB",
+        "answer": answer,
+    }
 
 
 @app.post("/labs/science")
 def science_lab(req: LabRequest):
+
     answer = lab_answer(
-        "You are the MUZAFFAR AI Future Science Lab specialist. Explain science, "
-        "AI, materials, energy and future technology. Clearly label forecasts as forecasts.",
+        "Sen kelajak ilm-fani mutaxassisisan. "
+        "Sun’iy intellekt, energetika, "
+        "materiallar va 2076-yil kelajak "
+        "texnologiyalari haqida tushuntir. "
+        "Prognozlarni aniq faktlardan farqla.",
         req.prompt,
     )
-    return {"success": True, "lab": "FUTURE SCIENCE LAB", "answer": answer}
+
+    return {
+        "success": True,
+        "lab": "FUTURE SCIENCE LAB",
+        "answer": answer,
+    }
 
 
 @app.post("/labs/earth")
 def earth_lab(req: LabRequest):
+
     answer = lab_answer(
-        "You are the MUZAFFAR AI Earth Digital Lab specialist. Help with geography, "
-        "cities, climate concepts and Earth science. Do not claim to have live satellite "
-        "imagery or real-time weather unless a live data provider is connected.",
+        "Sen Yer sayyorasi, geografiya, "
+        "shaharlar va iqlim mutaxassisisan. "
+        "Jonli sun’iy yo‘ldosh tasvirlari yoki "
+        "ob-havo ma’lumotlari mavjud bo‘lmasa, "
+        "ularni ko‘rayotganingni da’vo qilma.",
         req.prompt,
     )
-    return {"success": True, "lab": "EARTH DIGITAL LAB", "answer": answer}
 
+    return {
+        "success": True,
+        "lab": "EARTH DIGITAL LAB",
+        "answer": answer,
+    }
+
+
+# =====================================================
+# AI FILM AND SCRIPT STUDIO
+# =====================================================
 
 @app.post("/studio/script")
 def create_script(req: LabRequest):
+
     answer = lab_answer(
-        "Create a structured, production-ready video or film script in the requested "
-        "language. Include scene headings, visual direction, dialogue and sound notes "
-        "when useful. Do not claim to render or export a video.",
+        "Professional o‘zbekcha film, video, "
+        "reklama yoki multfilm ssenariysi yarat. "
+        "Sahnalar, dialoglar, kamera yo‘nalishi, "
+        "ovoz va vizual effektlarni tasvirla. "
+        "Video render qilinmagan bo‘lsa, "
+        "tayyor video yaratildi deb aytma.",
         req.prompt,
     )
-    return {"success": True, "script": answer}
+
+    return {
+        "success": True,
+        "script": answer,
+    }
 
 
-# ---------------------------------------------------------------------------
-# Error handling
-# ---------------------------------------------------------------------------
+# =====================================================
+# ERROR PROTECTION
+# =====================================================
 
 @app.exception_handler(HTTPException)
-async def http_error_handler(request, exc: HTTPException):
+async def http_error_handler(request, exc):
+
     return JSONResponse(
         status_code=exc.status_code,
         content={
@@ -855,22 +1539,40 @@ async def http_error_handler(request, exc: HTTPException):
 
 
 @app.exception_handler(Exception)
-async def unexpected_error_handler(request, exc):
-    log.exception("Unhandled error on %s", request.url.path)
+async def unexpected_error_handler(
+    request,
+    exc
+):
+
+    log.exception(
+        "Unhandled error on %s",
+        request.url.path
+    )
+
     return JSONResponse(
         status_code=500,
         content={
             "success": False,
-            "error": "Ichki server xatosi. Loglarni tekshiring va keyinroq urinib ko'ring.",
+            "error": (
+                "Ichki server xatosi. "
+                "Keyinroq qayta urinib ko‘ring."
+            ),
         },
     )
 
 
+# =====================================================
+# SERVER START
+# =====================================================
+
 if __name__ == "__main__":
+
     import uvicorn
 
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
-        port=int(os.getenv("PORT", "10000")),
+        port=int(
+            os.getenv("PORT", "10000")
+        ),
     )
