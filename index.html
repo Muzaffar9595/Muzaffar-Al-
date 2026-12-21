@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI 15.0 — Live Human Future Edition</title>
+<title>MUZAFFAR AI 15.1 — Live Human Future Edition</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -13,45 +13,28 @@
  --bg:#030611;--cyan:#65eaff;--gold:#ffda91;
  --line:#294362;--muted:#9fb3cf;--white:#f3f8ff;
 }
-body{
- margin:0;color:var(--white);font-family:Arial,sans-serif;
- background:#030611;min-height:100vh;
-}
+body{margin:0;color:var(--white);font-family:Arial,sans-serif;background:#030611;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;color:white}
 button:disabled{opacity:.5;cursor:wait}
 button:focus-visible{outline:2px solid var(--cyan)}
-#universe{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:-2;pointer-events:none
-}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 .nebula{
  position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:
- radial-gradient(ellipse at 10% 20%,#153a6644,transparent 45%),
- radial-gradient(ellipse at 90% 60%,#451b6744,transparent 45%);
+ background:radial-gradient(ellipse at 10% 20%,#153a6644,transparent 45%),radial-gradient(ellipse at 90% 60%,#451b6744,transparent 45%);
 }
 header{
- position:sticky;top:0;z-index:20;
- display:flex;align-items:center;justify-content:space-between;
- padding:13px 16px;background:#030611e8;
- backdrop-filter:blur(20px);border-bottom:1px solid var(--line)
+ position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+ padding:13px 16px;background:#030611e8;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)
 }
 .brand{display:flex;align-items:center;gap:12px;font-weight:900}
-.brand small{
- display:block;font-size:9px;color:var(--cyan);
- letter-spacing:2px;margin-top:5px
-}
+.brand small{display:block;font-size:9px;color:var(--cyan);letter-spacing:2px;margin-top:5px}
 .logo{
- width:48px;height:48px;border-radius:15px;
- display:grid;place-items:center;font-size:30px;font-weight:900;
+ width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:30px;font-weight:900;
  color:#091224;background:linear-gradient(135deg,#9e7432,#fff3c4,#64eaff);
  box-shadow:0 0 30px #64eaff55;animation:rotateLogo 5s ease-in-out infinite
 }
-@keyframes rotateLogo{
- 0%,100%{transform:perspective(300px) rotateY(-25deg)}
- 50%{transform:perspective(300px) rotateY(25deg)}
-}
+@keyframes rotateLogo{0%,100%{transform:perspective(300px) rotateY(-25deg)}50%{transform:perspective(300px) rotateY(25deg)}}
 #status{font-size:10px;color:var(--muted)}
 main{max-width:1350px;margin:auto;padding:18px 14px}
 .hero{text-align:center;padding:25px 0}
@@ -62,56 +45,29 @@ h1{
  background-clip:text;-webkit-background-clip:text;color:transparent
 }
 .slogan{color:var(--gold);font-size:12px;line-height:1.8}
-.stage{
- display:grid;grid-template-columns:1fr 1.5fr 1fr;
- gap:12px;align-items:stretch
-}
+.stage{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;align-items:stretch}
 .avatar{
- position:relative;min-height:440px;overflow:hidden;
- border-radius:24px;border:1px solid var(--line);
- background:radial-gradient(circle,#284e77,#081124 70%);
- transition:.4s
+ position:relative;min-height:440px;overflow:hidden;border-radius:24px;border:1px solid var(--line);
+ background:radial-gradient(circle,#284e77,#081124 70%);transition:.4s
 }
-.avatar.selected{
- border-color:var(--cyan);box-shadow:0 0 30px #65eaff44
-}
-.avatar img,.avatar video{
- position:absolute;inset:0;width:100%;height:100%;
- object-fit:contain;object-position:center center;
-}
-.avatar img{
- animation:breathe 7s ease-in-out infinite;
- padding:8px;
-}
+.avatar.selected{border-color:var(--cyan);box-shadow:0 0 30px #65eaff44}
+.avatar img,.avatar video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center}
+.avatar img{animation:breathe 7s ease-in-out infinite;padding:8px}
 .avatar img.image-error{display:none}
 .avatar video[hidden]{display:none}
-@keyframes breathe{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.035) translateY(-3px)}
-}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035) translateY(-3px)}}
 .avatar.speaking img{animation:talkMotion 1.8s ease-in-out infinite}
-@keyframes talkMotion{
- 0%,100%{transform:scale(1.025)}
- 50%{transform:scale(1.055) translateY(-3px)}
-}
+@keyframes talkMotion{0%,100%{transform:scale(1.025)}50%{transform:scale(1.055) translateY(-3px)}}
 .avatar.speaking{animation:voiceGlow .8s alternate infinite}
 @keyframes voiceGlow{to{box-shadow:0 0 40px #65eaff88}}
 .avatar-label{
- position:absolute;bottom:0;left:0;right:0;
- padding:45px 10px 16px;
- background:linear-gradient(transparent,#020611f5);
- text-align:center;z-index:3
+ position:absolute;bottom:0;left:0;right:0;padding:45px 10px 16px;
+ background:linear-gradient(transparent,#020611f5);text-align:center;z-index:3
 }
 .avatar-label strong{display:block;font-size:23px;letter-spacing:3px}
 .avatar-label small{display:block;color:var(--cyan);margin:7px 0 12px}
-.wave{
- display:flex;justify-content:center;align-items:center;
- height:25px;gap:4px;opacity:.25
-}
-.wave i{
- display:block;width:4px;height:8px;
- border-radius:5px;background:var(--cyan)
-}
+.wave{display:flex;justify-content:center;align-items:center;height:25px;gap:4px;opacity:.25}
+.wave i{display:block;width:4px;height:8px;border-radius:5px;background:var(--cyan)}
 .speaking .wave{opacity:1}
 .speaking .wave i{animation:wave .6s ease-in-out infinite alternate}
 .wave i:nth-child(2){animation-delay:.15s}
@@ -120,14 +76,12 @@ h1{
 .wave i:nth-child(5){animation-delay:.25s}
 @keyframes wave{to{height:25px}}
 .core{
- border:1px solid var(--line);border-radius:24px;
- background:#0b1529e8;padding:16px;
+ border:1px solid var(--line);border-radius:24px;background:#0b1529e8;padding:16px;
  display:flex;flex-direction:column;min-width:0
 }
 .core-title{text-align:center}
 .orb{
- width:75px;height:75px;border-radius:50%;
- margin:0 auto 12px;display:grid;place-items:center;
+ width:75px;height:75px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
  color:var(--gold);font-size:36px;font-weight:900;
  background:radial-gradient(circle at 30% 25%,#6aeaff,#174985 35%,#030611 75%);
  box-shadow:0 0 35px #65eaff55;animation:float 4s ease-in-out infinite
@@ -136,54 +90,36 @@ h1{
 .core h2{font-size:17px;margin:8px 0}
 .note{font-size:12px;color:var(--muted);line-height:1.7}
 .chat-log{
- height:220px;overflow:auto;background:#040b18;
- border:1px solid var(--line);border-radius:15px;
- padding:10px;margin:12px 0
+ height:220px;overflow:auto;background:#040b18;border:1px solid var(--line);
+ border-radius:15px;padding:10px;margin:12px 0
 }
-.msg{
- white-space:pre-wrap;overflow-wrap:anywhere;
- padding:10px;margin:8px 0;border-radius:12px;
- font-size:13px;line-height:1.6
-}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;margin:8px 0;border-radius:12px;font-size:13px;line-height:1.6}
 .msg.user{background:#17456b;margin-left:15px}
 .msg.ai{background:#18273f;margin-right:15px}
 .chat-input{display:flex;gap:7px;align-items:center}
 .chat-input input{min-width:0;flex:1}
 .field{
- width:100%;padding:13px;margin:8px 0;
- border:1px solid var(--line);border-radius:12px;
+ width:100%;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:12px;
  background:#060d1d;color:white;outline:none
 }
 .field:focus{border-color:var(--cyan)}
 textarea.field{min-height:130px;resize:vertical}
-.primary,.secondary,.back{
- border:1px solid var(--line);border-radius:12px;
- padding:12px;background:#15243c
-}
-.primary{
- background:linear-gradient(120deg,#087ca1,#4442b5);
- border-color:#5297c2;font-weight:700
-}
+.primary,.secondary,.back{border:1px solid var(--line);border-radius:12px;padding:12px;background:#15243c}
+.primary{background:linear-gradient(120deg,#087ca1,#4442b5);border-color:#5297c2;font-weight:700}
 .primary:hover,.secondary:hover{filter:brightness(1.2)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .actions button{flex:1;font-size:12px}
 .recording{background:#a52d48!important}
 .mic{
- display:block;width:100%;padding:14px;
- border:1px solid #65eaff88;border-radius:14px;
- background:linear-gradient(120deg,#07556d,#213e79);
- font-weight:700
+ display:block;width:100%;padding:14px;border:1px solid #65eaff88;border-radius:14px;
+ background:linear-gradient(120deg,#07556d,#213e79);font-weight:700
 }
 .section-heading{font-size:22px;margin:35px 0 18px}
-.service-grid{
- display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px
-}
+.service-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
 .service{
- position:relative;overflow:hidden;min-height:180px;
- padding:15px 8px;border-radius:23px;border:1px solid var(--line);
- background:
- radial-gradient(circle at 50% 30%,var(--accent)22,transparent 65%),
- linear-gradient(145deg,#14243e,#060b17);
+ position:relative;overflow:hidden;min-height:180px;padding:15px 8px;border-radius:23px;
+ border:1px solid var(--line);
+ background:radial-gradient(circle at 50% 30%,var(--accent)22,transparent 65%),linear-gradient(145deg,#14243e,#060b17);
  transition:.3s
 }
 .service:hover{
@@ -191,29 +127,20 @@ textarea.field{min-height:130px;resize:vertical}
  box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)
 }
 .service-art{
- position:relative;width:100px;height:100px;margin:0 auto 14px;
- border-radius:50%;display:grid;place-items:center;
- background:radial-gradient(circle at 30% 20%,#ffffff66,transparent 30%),
- radial-gradient(circle at 50% 40%,var(--accent),#081224 75%);
+ position:relative;width:100px;height:100px;margin:0 auto 14px;border-radius:50%;
+ display:grid;place-items:center;
+ background:radial-gradient(circle at 30% 20%,#ffffff66,transparent 30%),radial-gradient(circle at 50% 40%,var(--accent),#081224 75%);
  box-shadow:inset -12px -12px 25px #000b,0 0 25px #ffffff12;
- animation:float 4s ease-in-out infinite;
- animation-delay:var(--delay)
+ animation:float 4s ease-in-out infinite;animation-delay:var(--delay)
 }
 .service-art:after{
- content:"";position:absolute;inset:-5px;
- border:1px solid var(--accent);border-radius:50%;
- transform:rotateX(55deg) rotateZ(-30deg);
- box-shadow:0 0 8px var(--accent)
+ content:"";position:absolute;inset:-5px;border:1px solid var(--accent);border-radius:50%;
+ transform:rotateX(55deg) rotateZ(-30deg);box-shadow:0 0 8px var(--accent)
 }
-.service-art svg{
- width:55px;height:55px;filter:drop-shadow(0 5px 5px #0009);z-index:1
-}
+.service-art svg{width:55px;height:55px;filter:drop-shadow(0 5px 5px #0009);z-index:1}
 .service strong{display:block;font-size:13px;line-height:1.5}
 .service small{font-size:9px;color:var(--muted)}
-footer{
- text-align:center;padding:35px 0;
- font-size:11px;color:var(--muted);line-height:2
-}
+footer{text-align:center;padding:35px 0;font-size:11px;color:var(--muted);line-height:2}
 .owner{color:var(--gold)}
 #screen{
  position:fixed;inset:0;z-index:50;overflow:auto;
@@ -221,24 +148,20 @@ footer{
 }
 #screen[hidden]{display:none}
 .screen-head{
- position:sticky;top:0;z-index:5;
- display:flex;align-items:center;gap:15px;
+ position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:15px;
  padding:12px;background:#060e20f5;border-bottom:1px solid var(--line)
 }
 .screen-content{max-width:950px;margin:auto;padding:20px 14px 50px}
-.panel{
- border:1px solid var(--line);background:#101a30e8;
- border-radius:22px;padding:20px
-}
+.panel{border:1px solid var(--line);background:#101a30e8;border-radius:22px;padding:20px}
 .panel h2{margin:0 0 10px;font-size:23px}
 .result{
- white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;
- line-height:1.8;padding:14px;margin-top:12px;
- background:#060d1d;border:1px solid var(--line);border-radius:13px
+ white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;
+ padding:14px;margin-top:12px;background:#060d1d;border:1px solid var(--line);border-radius:13px
 }
 .result:empty{display:none}
 .preview{display:block;max-width:100%;border-radius:15px;margin:15px auto}
 .preview[hidden],audio[hidden]{display:none}
+video.preview{width:100%;max-height:520px;background:#000}
 audio{width:100%;margin-top:10px}
 a{color:var(--cyan)}
 @media(max-width:800px){
@@ -256,9 +179,7 @@ a{color:var(--cyan)}
  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .avatar{min-height:210px}
 }
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -269,9 +190,7 @@ a{color:var(--cyan)}
 <header>
  <div class="brand">
   <div class="logo">M</div>
-  <div>MUZAFFAR AI
-   <small>15.0 LIVE HUMAN FUTURE</small>
-  </div>
+  <div>MUZAFFAR AI<small>15.1 LIVE HUMAN FUTURE</small></div>
  </div>
  <div id="status">Ulanmoqda...</div>
 </header>
@@ -280,26 +199,19 @@ a{color:var(--cyan)}
  <section class="hero">
   <div class="eyebrow">ARTIFICIAL INTELLIGENCE • 2076</div>
   <h1>LIVE HUMAN FUTURE</h1>
-  <div class="slogan">
-   MUZAFFAR AI — Bugunning aqli, kelajakning imkoniyati!
-  </div>
+  <div class="slogan">MUZAFFAR AI — Bugunning aqli, kelajakning imkoniyati!</div>
  </section>
 
  <section class="stage" id="assistantStage">
-
   <div class="avatar" id="maleCard">
-   <img
-    src="./file_00000000af608210b14bac56001732b2.png"
-    alt="Sardor AI yordamchi"
-    loading="eager"
+   <img src="./file_00000000af608210b14bac56001732b2.png" alt="Sardor AI yordamchi" loading="eager"
     onerror="this.classList.add('image-error');document.getElementById('maleImageError').hidden=false">
    <div id="maleImageError" hidden style="position:absolute;inset:35% 8px auto;text-align:center;color:#ffda91;font-size:12px;z-index:2">
     Erkak rasmi topilmadi. GitHub fayl nomini tekshiring.
    </div>
    <video id="maleVideo" muted loop playsinline hidden></video>
    <div class="avatar-label">
-    <strong>SARDOR</strong>
-    <small>ERKAK AI YORDAMCHI</small>
+    <strong>SARDOR</strong><small>ERKAK AI YORDAMCHI</small>
     <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="secondary" onclick="chooseVoice('male')">Sardorni tanlash</button>
    </div>
@@ -312,13 +224,10 @@ a{color:var(--cyan)}
     <div class="note" id="selectedVoice">Madina — AI yordamchi</div>
    </div>
    <div class="chat-log" id="chatLog">
-    <div class="msg ai">
-     Assalomu alaykum! Men MUZAFFAR AI yordamchisiman. Sizga qanday yordam bera olaman?
-    </div>
+    <div class="msg ai">Assalomu alaykum! Men MUZAFFAR AI yordamchisiman. Sizga qanday yordam bera olaman?</div>
    </div>
    <div class="chat-input">
-    <input class="field" id="chatInput" placeholder="Savolingizni yozing..."
-     onkeydown="if(event.key==='Enter')sendChat()">
+    <input class="field" id="chatInput" placeholder="Savolingizni yozing..." onkeydown="if(event.key==='Enter')sendChat()">
     <button class="primary" id="chatSend" onclick="sendChat()">➤</button>
    </div>
    <button class="mic" id="chatMic" onclick="toggleMic('chat')">🎙 Ovozli suhbat</button>
@@ -328,38 +237,31 @@ a{color:var(--cyan)}
     <button class="secondary" onclick="copyAnswer()">Nusxa</button>
     <button class="secondary" onclick="clearChat()">Tozalash</button>
    </div>
-   <label class="note">
-    <input type="checkbox" id="autoSpeak" checked> Ovozli javob
-   </label>
+   <label class="note"><input type="checkbox" id="autoSpeak" checked> Ovozli javob</label>
    <div class="result" id="chatStatus"></div>
    <audio id="chatAudio" controls hidden></audio>
   </div>
 
   <div class="avatar selected" id="femaleCard">
-   <img
-    src="./file_0000000034bc81f49216456ca9d20490.png"
-    alt="Madina AI yordamchi"
-    loading="eager"
+   <img src="./file_0000000034bc81f49216456ca9d20490.png" alt="Madina AI yordamchi" loading="eager"
     onerror="this.classList.add('image-error');document.getElementById('femaleImageError').hidden=false">
    <div id="femaleImageError" hidden style="position:absolute;inset:35% 8px auto;text-align:center;color:#ffda91;font-size:12px;z-index:2">
     Ayol rasmi topilmadi. GitHub fayl nomini tekshiring.
    </div>
    <video id="femaleVideo" muted loop playsinline hidden></video>
    <div class="avatar-label">
-    <strong>MADINA</strong>
-    <small>AYOL AI YORDAMCHI</small>
+    <strong>MADINA</strong><small>AYOL AI YORDAMCHI</small>
     <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="secondary" onclick="chooseVoice('female')">Madinani tanlash</button>
    </div>
   </div>
-
  </section>
 
- <h2 class="section-heading">MUZAFFAR AI — 19 ta xizmat</h2>
+ <h2 class="section-heading">MUZAFFAR AI — 20 ta xizmat</h2>
  <div class="service-grid" id="services"></div>
 
  <footer>
-  MUZAFFAR AI 15.0 — LIVE HUMAN FUTURE EDITION
+  MUZAFFAR AI 15.1 — LIVE HUMAN FUTURE EDITION
   <div class="owner">Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</div>
   © 2026 MUZAFFAR AI
  </footer>
@@ -377,10 +279,13 @@ a{color:var(--cyan)}
 "use strict";
 
 const API="https://muzaffar-al-3.onrender.com";
+const VIDEO_WORKER="https://muzaffar-ai-video.mmuhammadiyev925.workers.dev";
+const HF_VIDEO_BASE="https://cbensimon-wan2-2-fp8da-aoti-preview2.hf.space";
+
 const $=id=>document.getElementById(id);
 
 let voice="female",history=[],lastAnswer="";
-let currentAudio=null,audioURL=null,imageURL=null;
+let currentAudio=null,audioURL=null,imageURL=null,videoImageURL=null;
 let recorder=null,micStream=null,busy=false,session=0,activeService="";
 
 const services=[
@@ -402,13 +307,12 @@ const services=[
  ["translation","Tarjimon","#70e6ff","M2 3H14V15H2ZM10 9H22V21H10M5 12 8 5 11 12M6 10H10M14 17H19M16 13V19"],
  ["code","Dasturlash","#75f0a7","M8 5 2 12 8 19M16 5 22 12 16 19M14 3 10 21"],
  ["career","Karyera","#ffc875","M3 21H21M5 18 10 12 14 15 21 4M15 4H21V10"],
- ["travel","Sayohat","#70c5ff","M2 13 22 3 16 22 12 14 2 13ZM12 14 22 3"]
+ ["travel","Sayohat","#70c5ff","M2 13 22 3 16 22 12 14 2 13ZM12 14 22 3"],
+ ["video","Rasmni videoga aylantirish","#ff4fbd","M4 5H20V19H4ZM4 5 12 12 20 5M10 10V15L15 12Z"]
 ];
 
 function icon(path){
- return `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff"
- stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
- <path d="${path}"/></svg>`;
+ return `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 }
 
 services.forEach((s,i)=>{
@@ -416,8 +320,7 @@ services.forEach((s,i)=>{
  b.className="service";
  b.style.setProperty("--accent",s[2]);
  b.style.setProperty("--delay",`${i*-.23}s`);
- b.innerHTML=`<div class="service-art">${icon(s[3])}</div>
- <strong>${s[1]}</strong><small>FUTURE TECHNOLOGY</small>`;
+ b.innerHTML=`<div class="service-art">${icon(s[3])}</div><strong>${s[1]}</strong><small>FUTURE TECHNOLOGY</small>`;
  b.onclick=()=>openService(s[0]);
  $("services").appendChild(b);
 });
@@ -426,10 +329,7 @@ async function api(path,options={}){
  const r=await fetch(API+path,options);
  if(!r.ok){
   let msg="Server xatosi: "+r.status;
-  try{
-   const d=await r.json(),detail=d.detail||d.message;
-   if(detail)msg=typeof detail==="string"?detail:JSON.stringify(detail);
-  }catch(e){}
+  try{const d=await r.json(),detail=d.detail||d.message;if(detail)msg=typeof detail==="string"?detail:JSON.stringify(detail);}catch(e){}
   throw new Error(msg);
  }
  return r;
@@ -462,10 +362,8 @@ function chooseVoice(gender){
  $("femaleCard").classList.toggle("selected",gender==="female");
  result("selectedVoice",(gender==="male"?"Sardor":"Madina")+" — o‘zbekcha AI yordamchi");
 }
-
 function addMessage(text,type){
- const d=document.createElement("div");
- d.className="msg "+type;d.textContent=text;
+ const d=document.createElement("div");d.className="msg "+type;d.textContent=text;
  $("chatLog").appendChild(d);$("chatLog").scrollTop=$("chatLog").scrollHeight;
 }
 function rememberChat(message,answer){
@@ -475,17 +373,14 @@ function rememberChat(message,answer){
 
 async function sendChat(){
  if(busy||recorder)return;
- const message=$("chatInput").value.trim();
- if(!message)return;
+ const message=$("chatInput").value.trim();if(!message)return;
  const b=$("chatSend"),selected=voice,token=session;
- busy=true;$("chatInput").value="";
- addMessage(message,"user");loading(b,true,"...");
+ busy=true;$("chatInput").value="";addMessage(message,"user");loading(b,true,"...");
  result("chatStatus","AI javob tayyorlamoqda...");
  try{
   const d=await(await post("/chat",{message,language:"uz",mode:"assistant",history,voice:selected})).json();
   if(token!==session)return;
-  const answer=d.answer||d.response||d.message;
-  if(!answer)throw new Error("Server javobi bo‘sh");
+  const answer=d.answer||d.response||d.message;if(!answer)throw new Error("Server javobi bo‘sh");
   rememberChat(message,answer);addMessage(answer,"ai");result("chatStatus","");
   if($("autoSpeak").checked)await speakLast(selected);
  }catch(e){if(token===session)result("chatStatus",errorText(e));}
@@ -493,8 +388,7 @@ async function sendChat(){
 }
 function clearChat(){
  if(busy||recorder)return;
- history=[];lastAnswer="";$("chatLog").innerHTML="";
- result("chatStatus","");stopAudio();
+ history=[];lastAnswer="";$("chatLog").innerHTML="";result("chatStatus","");stopAudio();
 }
 async function copyAnswer(){
  if(!lastAnswer)return;
@@ -502,25 +396,20 @@ async function copyAnswer(){
  catch(e){result("chatStatus","Matnni belgilab nusxa oling.");}
 }
 function stopAudio(){
- if(currentAudio){
-  currentAudio.pause();currentAudio.removeAttribute("src");
-  currentAudio.load();currentAudio=null;
- }
+ if(currentAudio){currentAudio.pause();currentAudio.removeAttribute("src");currentAudio.load();currentAudio=null;}
  if(audioURL){URL.revokeObjectURL(audioURL);audioURL=null;}
  for(const g of ["male","female"]){
-  $(g+"Card").classList.remove("speaking");
-  $(g+"Video").pause();$(g+"Video").hidden=true;
+  $(g+"Card").classList.remove("speaking");$(g+"Video").pause();$(g+"Video").hidden=true;
  }
 }
 async function playBlob(blob,gender=voice,playerId="chatAudio"){
- stopAudio();
- audioURL=URL.createObjectURL(blob);
+ stopAudio();audioURL=URL.createObjectURL(blob);
  const player=$(playerId);if(!player)return;
  currentAudio=player;player.src=audioURL;player.hidden=false;
  const card=$(gender+"Card"),video=$(gender+"Video");
  player.onplay=()=>{
   card.classList.add("speaking");
-  if(video.readyState>=2){video.hidden=false;video.play().catch(()=>{video.hidden=true});}
+  if(video.readyState>=2){video.hidden=false;video.play().catch(()=>{video.hidden=true;});}
  };
  player.onpause=()=>{card.classList.remove("speaking");video.pause();video.hidden=true;};
  player.onended=player.onpause;
@@ -531,8 +420,7 @@ async function speakLast(gender=voice){
  const token=session;
  try{
   const r=await post("/voice/speak",{text:lastAnswer,voice:gender,rate:0});
-  const blob=await r.blob();
-  if(token===session)await playBlob(blob,gender);
+  const blob=await r.blob();if(token===session)await playBlob(blob,gender);
  }catch(e){if(token===session)result("chatStatus",errorText(e));}
 }
 async function loadVideos(){
@@ -540,10 +428,7 @@ async function loadVideos(){
   const d=await(await api("/avatars")).json(),items=d.avatars||d;
   for(const g of ["male","female"]){
    const a=Array.isArray(items)?items.find(x=>x.gender===g):items[g];
-   if(a&&a.video_url){
-    const v=$(g+"Video");v.onerror=()=>{v.hidden=true;};
-    v.src=a.video_url;v.preload="metadata";
-   }
+   if(a&&a.video_url){const v=$(g+"Video");v.onerror=()=>{v.hidden=true;};v.src=a.video_url;v.preload="metadata";}
   }
  }catch(e){}
 }
@@ -559,23 +444,20 @@ async function toggleMic(target){
  const b=$(target==="chat"?"chatMic":"voiceMic");
  if(recorder&&recorder.state==="recording"){recorder.stop();return;}
  if(busy)return;
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)
-  return result(statusId,"Chrome brauzerida HTTPS orqali oching.");
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return result(statusId,"Chrome brauzerida HTTPS orqali oching.");
  const token=session,selected=voice;busy=true;
  try{
   stopAudio();
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   if(token!==session){stream.getTracks().forEach(t=>t.stop());busy=false;return;}
-  micStream=stream;const chunks=[];
-  recorder=new MediaRecorder(stream);const localRecorder=recorder;
+  micStream=stream;const chunks=[];recorder=new MediaRecorder(stream);const localRecorder=recorder;
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
   recorder.onstop=async()=>{
    stream.getTracks().forEach(t=>t.stop());micStream=null;recorder=null;
    b.classList.remove("recording");b.textContent="🎙 Mikrofon";b.disabled=true;
    try{
     if(token!==session)return;
-    const type=localRecorder.mimeType||"audio/webm";
-    const blob=new Blob(chunks,{type});
+    const type=localRecorder.mimeType||"audio/webm",blob=new Blob(chunks,{type});
     if(!blob.size)throw new Error("Ovoz yozilmadi.");
     const ext=type.includes("mp4")?"m4a":type.includes("ogg")?"ogg":type.includes("wav")?"wav":"webm";
     const fd=new FormData();fd.append("file",blob,"recording."+ext);fd.append("language","uz");
@@ -585,8 +467,7 @@ async function toggleMic(target){
      const d=await(await api("/voice/conversation",{method:"POST",body:fd})).json();
      if(token!==session)return;
      if(!d.answer)throw new Error("AI javobi olinmadi.");
-     const text=d.user_text||"Ovozli savol";
-     addMessage(text,"user");addMessage(d.answer,"ai");rememberChat(text,d.answer);
+     const text=d.user_text||"Ovozli savol";addMessage(text,"user");addMessage(d.answer,"ai");rememberChat(text,d.answer);
      result(statusId,d.audio_error||"");
      if(d.audio_base64&&$("autoSpeak").checked){
       const bytes=Uint8Array.from(atob(d.audio_base64),c=>c.charCodeAt(0));
@@ -599,8 +480,7 @@ async function toggleMic(target){
    }catch(e){if(token===session)result(statusId,errorText(e));}
    finally{busy=false;b.disabled=false;}
   };
-  recorder.start();b.classList.add("recording");
-  b.textContent="■ Yozishni tugatish";
+  recorder.start();b.classList.add("recording");b.textContent="■ Yozishni tugatish";
   result(statusId,"Tinglanmoqda. Savolingizni ayting.");
  }catch(e){cancelRecording();busy=false;result(statusId,"Mikrofon xatosi: "+e.message);}
 }
@@ -613,21 +493,24 @@ function openService(id){
  if(id==="chat"){$("assistantStage").scrollIntoView({behavior:"smooth"});$("chatInput").focus();return;}
  const s=services.find(x=>x[0]===id);if(!s)return;
  session++;stopAudio();activeService=id;
- $("screenTitle").textContent=s[1];$("screen").hidden=false;
- $("screen").scrollTop=0;document.body.style.overflow="hidden";
+ $("screenTitle").textContent=s[1];$("screen").hidden=false;$("screen").scrollTop=0;
+ document.body.style.overflow="hidden";
  if(id==="image")renderImage();
  else if(id==="pdf"||id==="docx")renderDocument(id);
  else if(id==="xlsx")renderExcel();
  else if(id==="voice")renderVoice();
  else if(id==="script")renderScript();
+ else if(id==="video")renderVideo();
  else renderSpecial(id);
 }
 function closeService(){
  session++;cancelRecording();stopAudio();
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL=null;}
- $("screen").hidden=true;$("content").innerHTML="";
- document.body.style.overflow="";activeService="";busy=false;
+ if(videoImageURL){URL.revokeObjectURL(videoImageURL);videoImageURL=null;}
+ $("screen").hidden=true;$("content").innerHTML="";document.body.style.overflow="";
+ activeService="";busy=false;
 }
+
 function renderImage(){
  panel("MUZAFFAR AI IMAGE STUDIO","Tasavvuringizdagi rasmni o‘zbek tilida tasvirlang.",
  `<textarea class="field" id="imagePrompt" placeholder="2076-yildagi futuristik shahar..."></textarea>
@@ -636,12 +519,9 @@ function renderImage(){
  <option value="fantasy">Fantastik</option><option value="3d">3D dizayn</option>
  <option value="digital art">Raqamli san’at</option><option value="anime">Anime</option>
  </select>
- <div class="actions">
- <button class="primary" id="imageBtn" onclick="generateImage()">Rasm yaratish</button>
- <button class="secondary" id="promptBtn" onclick="enhancePrompt()">Promptni yaxshilash</button>
- </div>
- <div class="result" id="imageResult"></div>
- <img class="preview" id="imagePreview" alt="AI rasmi" hidden>
+ <div class="actions"><button class="primary" id="imageBtn" onclick="generateImage()">Rasm yaratish</button>
+ <button class="secondary" id="promptBtn" onclick="enhancePrompt()">Promptni yaxshilash</button></div>
+ <div class="result" id="imageResult"></div><img class="preview" id="imagePreview" alt="AI rasmi" hidden>
  <div id="imageDownload"></div>`);
 }
 async function enhancePrompt(){
@@ -649,8 +529,7 @@ async function enhancePrompt(){
  const token=session,b=$("promptBtn");loading(b,true);
  try{
   const d=await(await post("/studio/prompt",{prompt,style:$("imageStyle").value})).json();
-  if(token!==session)return;
-  result("imageResult",d.enhanced_prompt||d.original_prompt||JSON.stringify(d));
+  if(token!==session)return;result("imageResult",d.enhanced_prompt||d.original_prompt||JSON.stringify(d));
  }catch(e){if(token===session)result("imageResult",errorText(e));}
  finally{loading(b,false);}
 }
@@ -659,14 +538,13 @@ async function generateImage(){
  const token=session,b=$("imageBtn");loading(b,true,"Rasm yaratilmoqda...");
  result("imageResult","Iltimos, kuting...");$("imagePreview").hidden=true;$("imageDownload").innerHTML="";
  try{
-  const r=await post("/studio/image",{prompt,style:$("imageStyle").value});
-  const blob=await r.blob();if(token!==session)return;
-  if(!blob.type.startsWith("image/"))throw new Error("Server rasm faylini qaytarmadi.");
+  const r=await post("/studio/image",{prompt,style:$("imageStyle").value}),blob=await r.blob();
+  if(token!==session)return;if(!blob.type.startsWith("image/"))throw new Error("Server rasm faylini qaytarmadi.");
   if(imageURL)URL.revokeObjectURL(imageURL);
-  imageURL=URL.createObjectURL(blob);$("imagePreview").src=imageURL;
-  $("imagePreview").hidden=false;result("imageResult","Rasm muvaffaqiyatli yaratildi.");
-  const a=document.createElement("a");a.href=imageURL;a.download="muzaffar-ai-image.png";
-  a.textContent="↓ Rasmni saqlash";$("imageDownload").appendChild(a);
+  imageURL=URL.createObjectURL(blob);$("imagePreview").src=imageURL;$("imagePreview").hidden=false;
+  result("imageResult","Rasm muvaffaqiyatli yaratildi.");
+  const a=document.createElement("a");a.href=imageURL;a.download="muzaffar-ai-image.png";a.textContent="↓ Rasmni saqlash";
+  $("imageDownload").appendChild(a);
  }catch(e){if(token===session)result("imageResult",errorText(e));}
  finally{loading(b,false);}
 }
@@ -688,8 +566,7 @@ async function createDocument(type){
  const token=session,b=$("docBtn");loading(b,true);
  try{
   const r=await post("/documents/"+type,{title:$("docTitle").value||"MUZAFFAR AI",content,author:$("docAuthor").value,include_logo_text:true});
-  const blob=await r.blob();if(token!==session)return;
-  downloadBlob(blob,"muzaffar-ai."+type);result("docResult","Hujjat tayyor.");
+  const blob=await r.blob();if(token!==session)return;downloadBlob(blob,"muzaffar-ai."+type);result("docResult","Hujjat tayyor.");
  }catch(e){if(token===session)result("docResult",errorText(e));}
  finally{loading(b,false);}
 }
@@ -698,30 +575,24 @@ function renderExcel(){
  `<input class="field" id="excelTitle" placeholder="Jadval nomi">
  <input class="field" id="excelHeaders" placeholder="Ism, Yosh, Shahar">
  <textarea class="field" id="excelRows" placeholder="Ali, 25, Termiz&#10;Vali, 30, Toshkent"></textarea>
- <button class="primary" id="excelBtn" onclick="createExcel()">Excel yaratish</button>
- <div class="result" id="excelResult"></div>`);
+ <button class="primary" id="excelBtn" onclick="createExcel()">Excel yaratish</button><div class="result" id="excelResult"></div>`);
 }
 async function createExcel(){
- const headers=$("excelHeaders").value.split(",").map(x=>x.trim()).filter(Boolean);
- const raw=$("excelRows").value.trim();if(!headers.length||!raw)return result("excelResult","Ma’lumotlarni kiriting.");
- const rows=raw.split("\n").map(x=>x.split(",").map(v=>v.trim()));
- const token=session,b=$("excelBtn");loading(b,true);
+ const headers=$("excelHeaders").value.split(",").map(x=>x.trim()).filter(Boolean),raw=$("excelRows").value.trim();
+ if(!headers.length||!raw)return result("excelResult","Ma’lumotlarni kiriting.");
+ const rows=raw.split("\n").map(x=>x.split(",").map(v=>v.trim())),token=session,b=$("excelBtn");loading(b,true);
  try{
   const r=await post("/documents/xlsx",{title:$("excelTitle").value||"MUZAFFAR AI",headers,rows,sheet_name:"Jadval"});
-  const blob=await r.blob();if(token!==session)return;
-  downloadBlob(blob,"muzaffar-ai.xlsx");result("excelResult","Excel fayli tayyor.");
+  const blob=await r.blob();if(token!==session)return;downloadBlob(blob,"muzaffar-ai.xlsx");result("excelResult","Excel fayli tayyor.");
  }catch(e){if(token===session)result("excelResult",errorText(e));}
  finally{loading(b,false);}
 }
 function renderVoice(){
  panel("OVOZ LABORATORIYASI","Matnni ovozga va ovozni matnga aylantiring.",
- `<select class="field" id="voiceType">
- <option value="male">Sardor — erkak</option><option value="female">Madina — ayol</option>
- </select>
+ `<select class="field" id="voiceType"><option value="male">Sardor — erkak</option><option value="female">Madina — ayol</option></select>
  <textarea class="field" id="voiceText" placeholder="Matn kiriting..."></textarea>
  <button class="primary" id="speakBtn" onclick="speakText()">Ovoz yaratish</button>
- <audio id="voiceAudio" controls hidden></audio>
- <h3>Nutqni matnga aylantirish</h3>
+ <audio id="voiceAudio" controls hidden></audio><h3>Nutqni matnga aylantirish</h3>
  <button class="secondary" id="voiceMic" onclick="toggleMic('voice')">🎙 Mikrofon</button>
  <input class="field" type="file" id="audioFile" accept="audio/*">
  <button class="secondary" id="transcribeBtn" onclick="transcribeFile()">Audio tahlili</button>
@@ -732,9 +603,8 @@ async function speakText(){
  const text=$("voiceText").value.trim();if(!text)return result("voiceResult","Matn kiriting.");
  const gender=$("voiceType").value,token=session,b=$("speakBtn");loading(b,true);
  try{
-  const r=await post("/voice/speak",{text,voice:gender,rate:0});
-  const blob=await r.blob();if(token!==session)return;
-  await playBlob(blob,gender,"voiceAudio");result("voiceResult","Ovoz tayyor.");
+  const r=await post("/voice/speak",{text,voice:gender,rate:0}),blob=await r.blob();
+  if(token!==session)return;await playBlob(blob,gender,"voiceAudio");result("voiceResult","Ovoz tayyor.");
  }catch(e){if(token===session)result("voiceResult",errorText(e));}
  finally{loading(b,false);}
 }
@@ -762,8 +632,7 @@ async function runSpecial(id){
  try{
   const r=labs.includes(id)?await post("/labs/"+id,{prompt,language:"uz"}):
    await post("/chat",{message:prompt,mode:id,language:"uz",history:[],voice});
-  const d=await r.json();
-  if(token===session)result("specialResult",d.answer||d.result||d.response||JSON.stringify(d));
+  const d=await r.json();if(token===session)result("specialResult",d.answer||d.result||d.response||JSON.stringify(d));
  }catch(e){if(token===session)result("specialResult",errorText(e));}
  finally{loading(b,false);}
 }
@@ -772,7 +641,7 @@ function renderScript(){
  `<textarea class="field" id="scriptPrompt" placeholder="Video mavzusi va qahramonlar..."></textarea>
  <button class="primary" id="scriptBtn" onclick="createScript()">Ssenariy yaratish</button>
  <div class="result" id="scriptResult"></div>
- <div class="note">Hozircha matnli ssenariy yaratiladi. MP4 generatsiyasi ulanmagan.</div>`);
+ <div class="note">Bu bo‘lim ssenariy matnini yaratadi. Rasmni MP4 ga aylantirish uchun 20-xizmatdan foydalaning.</div>`);
 }
 async function createScript(){
  const prompt=$("scriptPrompt").value.trim();if(!prompt)return result("scriptResult","Video mavzusini kiriting.");
@@ -784,6 +653,144 @@ async function createScript(){
  finally{loading(b,false);}
 }
 
+/* WAN 2.2 — RASMNI MP4 VIDEOGA AYLANTIRISH */
+function renderVideo(){
+ panel("MUZAFFAR AI — WAN 2.2 VIDEO STUDIO",
+ "Rasmingizni jonlantiring va MP4 video yarating. PNG, JPG yoki WEBP, maksimal 8 MB.",
+ `<label class="note">1. Rasmni tanlang</label>
+ <input class="field" id="videoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewVideoImage(this.files[0])">
+ <img id="videoImagePreview" class="preview" hidden alt="Tanlangan rasm">
+ <label class="note">2. Rasm qanday harakatlansin?</label>
+ <textarea class="field" id="videoPrompt" placeholder="Masalan: Inson tabassum qiladi, boshini sekin buradi, kamera yuziga yaqinlashadi, tabiiy kinematografik harakat..."></textarea>
+ <label class="note">3. Video davomiyligi</label>
+ <select class="field" id="videoDuration">
+  <option value="3.5">3,5 soniya</option>
+  <option value="4">4 soniya</option>
+  <option value="4.5">4,5 soniya</option>
+ </select>
+ <label class="note">4. Model qadamlari</label>
+ <select class="field" id="videoSteps">
+  <option value="6">6 — tezkor</option>
+  <option value="8">8 — sifatliroq sinov</option>
+  <option value="10">10 — ko‘proq hisoblash</option>
+ </select>
+ <button class="primary" id="videoBtn" onclick="generateVideo()" disabled>🎬 VIDEO YARATISH</button>
+ <div class="result" id="videoResult">Rasm tanlang va harakat tavsifini yozing.</div>
+ <video id="videoOutput" class="preview" controls playsinline hidden></video>
+ <div id="videoDownload"></div>
+ <div class="note">Eslatma: Wan 2.2 rasmni videoga aylantiradi. Bu xizmatning o‘zi ovoz yoki lab harakatini sinxronlashtirmaydi. Bepul GPU navbatida kutish bo‘lishi mumkin.</div>`);
+}
+function previewVideoImage(file){
+ if(!file)return;
+ if(!file.type.match(/^image\/(png|jpeg|webp)$/)){
+  result("videoResult","Faqat PNG, JPG yoki WEBP rasm tanlang.");$("videoFile").value="";return;
+ }
+ if(file.size>8*1024*1024){
+  result("videoResult","Rasm 8 MB dan kichik bo‘lishi kerak.");$("videoFile").value="";return;
+ }
+ if(videoImageURL)URL.revokeObjectURL(videoImageURL);
+ videoImageURL=URL.createObjectURL(file);
+ $("videoImagePreview").src=videoImageURL;$("videoImagePreview").hidden=false;
+ $("videoBtn").disabled=false;
+ result("videoResult","Rasm tayyor. Endi harakat tavsifini yozing.");
+}
+async function generateVideo(){
+ const file=$("videoFile").files[0],prompt=$("videoPrompt").value.trim();
+ if(!file)return result("videoResult","Avval rasm tanlang.");
+ if(!prompt)return result("videoResult","Harakat tavsifini yozing.");
+ if(file.size>8*1024*1024)return result("videoResult","Rasm hajmi 8 MB dan oshmasin.");
+
+ const token=session,b=$("videoBtn");loading(b,true,"Video yaratilmoqda...");
+ $("videoOutput").hidden=true;$("videoDownload").innerHTML="";
+ result("videoResult","Rasm yuborildi. Wan 2.2 GPU navbatini kuting. Birinchi urinishda 1–2 daqiqa yoki undan ko‘proq vaqt ketishi mumkin.");
+
+ try{
+  const form=new FormData();
+  form.append("image",file,file.name);
+  form.append("params",JSON.stringify({
+   prompt:prompt,
+   duration_seconds:Number($("videoDuration").value),
+   steps:Number($("videoSteps").value)
+  }));
+
+  const response=await fetch(VIDEO_WORKER+"/generate",{method:"POST",body:form});
+  if(!response.ok||!response.body){
+   let message="Video server xatosi: "+response.status;
+   try{const data=await response.json();if(data.error)message=data.error;}catch(e){}
+   throw new Error(message);
+  }
+
+  const videoURL=await consumeVideoSSE(response.body);
+  if(token!==session)return;
+
+  $("videoOutput").src=videoURL;$("videoOutput").hidden=false;
+
+  const link=document.createElement("a");
+  link.href=videoURL;link.target="_blank";link.rel="noopener";
+  link.download="muzaffar-ai-video.mp4";
+  link.textContent="⬇ MP4 VIDEONI YUKLAB OLISH";
+  link.style.display="block";link.style.padding="15px";link.style.textAlign="center";link.style.marginTop="12px";
+  $("videoDownload").appendChild(link);
+
+  result("videoResult","Video tayyor! MP4 formatida ko‘rishingiz va saqlashingiz mumkin.");
+ }catch(e){
+  if(token===session)result("videoResult","Video yaratishda xatolik: "+e.message);
+ }finally{
+  if(token===session)loading(b,false);
+ }
+}
+async function consumeVideoSSE(stream){
+ const reader=stream.getReader(),decoder=new TextDecoder();
+ let buffer="";
+ while(true){
+  const {value,done}=await reader.read();
+  if(done)break;
+  buffer+=decoder.decode(value,{stream:true});
+  const events=buffer.split(/\r?\n\r?\n/);
+  buffer=events.pop()||"";
+  for(const raw of events){
+   const event=parseVideoSSEEvent(raw);if(!event)continue;
+   if(event.name==="complete"){
+    let data;
+    try{data=JSON.parse(event.data);}catch(e){throw new Error("Video natijasini o‘qib bo‘lmadi.");}
+    const first=Array.isArray(data)?data[0]:null,url=extractVideoURL(first);
+    if(!url)throw new Error("MP4 manzili topilmadi.");
+    return url;
+   }
+   if(event.name==="error"){
+    let message=event.data;
+    try{const parsed=JSON.parse(event.data);if(typeof parsed==="string")message=parsed;else if(parsed.message)message=parsed.message;}catch(e){}
+    throw new Error(message||"Wan 2.2 serverida xatolik.");
+   }
+  }
+ }
+ throw new Error("Video tugamasdan server aloqasi uzildi. Qayta urinib ko‘ring.");
+}
+function parseVideoSSEEvent(raw){
+ let name="message";const dataLines=[];
+ for(const line of raw.split(/\r?\n/)){
+  if(line.startsWith("event:"))name=line.slice(6).trim();
+  else if(line.startsWith("data:"))dataLines.push(line.slice(5).trim());
+ }
+ if(!dataLines.length)return null;
+ return {name,data:dataLines.join("\n")};
+}
+function extractVideoURL(file){
+ if(!file)return null;
+ if(typeof file==="string"){
+  if(file.startsWith("http"))return file;
+  return HF_VIDEO_BASE+"/gradio_api/file="+file;
+ }
+ if(typeof file==="object"){
+  if(file.url)return file.url;
+  if(file.path){
+   if(file.path.startsWith("http"))return file.path;
+   return HF_VIDEO_BASE+"/gradio_api/file="+file.path;
+  }
+ }
+ return null;
+}
+
 /* Harakatlanuvchi koinot */
 const canvas=$("universe"),ctx=canvas.getContext("2d");
 let stars=[];
@@ -791,8 +798,7 @@ function resizeUniverse(){
  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
  stars=Array.from({length:130},()=>({
   x:Math.random()*canvas.width,y:Math.random()*canvas.height,
-  r:Math.random()*1.7+.2,speed:Math.random()*.35+.05,
-  alpha:Math.random()*.8+.2
+  r:Math.random()*1.7+.2,speed:Math.random()*.35+.05,alpha:Math.random()*.8+.2
  }));
 }
 function animateUniverse(){
@@ -806,12 +812,9 @@ function animateUniverse(){
 }
 resizeUniverse();window.addEventListener("resize",resizeUniverse);
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)animateUniverse();
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&!$("screen").hidden)closeService();
-});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("screen").hidden)closeService();});
 window.addEventListener("pagehide",()=>{cancelRecording();stopAudio();});
-checkHealth();
-chooseVoice("female");
+checkHealth();chooseVoice("female");loadVideos();
 </script>
 </body>
 </html>
