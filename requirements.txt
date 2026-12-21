@@ -2,6 +2,7 @@
 fastapi
 uvicorn[standard]
 pydantic
+starlette
 reportlab
 python-docx
 openpyxl
