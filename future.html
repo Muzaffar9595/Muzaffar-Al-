@@ -3,220 +3,275 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050816">
-<title>MUZAFFAR AI — 2076 Future Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030611">
+<title>MUZAFFAR AI 2076 — SMART CITY</title>
 <style>
 *{box-sizing:border-box}
+:root{
+--bg:#030611;--panel:#0b1630;--cyan:#00eaff;
+--gold:#ffc857;--green:#43ffad;--text:#eaf7ff;
+--muted:#8ba6c2;--border:#19385c
+}
 body{
- margin:0;background:#050816;color:#eef4ff;
- font-family:Arial,sans-serif;
+margin:0;background:radial-gradient(ellipse at top,#102c50,#030611 65%);
+color:var(--text);font-family:Arial,sans-serif
 }
 header{
- padding:18px 20px;border-bottom:1px solid #263451;
- display:flex;justify-content:space-between;align-items:center;
- background:#080e20;position:sticky;top:0;z-index:5;
+padding:22px 16px;text-align:center;
+border-bottom:1px solid var(--border);
+background:#030611dd;position:sticky;top:0;z-index:5
 }
-.logo{font-size:19px;font-weight:bold;color:#e8c66a}
-header a{color:#9ebcff;text-decoration:none}
+.logo{font-size:25px;font-weight:900;color:var(--cyan);letter-spacing:2px}
+header p{color:var(--gold);margin:8px 0 0;font-size:13px}
+main{max-width:1100px;margin:auto;padding:18px}
+h1{font-size:27px;margin:12px 0;color:var(--cyan)}
+h2{font-size:19px;color:var(--gold)}
+p{line-height:1.6}
 .hero{
- min-height:390px;padding:65px 22px;text-align:center;
- display:flex;flex-direction:column;justify-content:center;
- background:linear-gradient(120deg,#101c40,#10102b,#082c3c);
+padding:24px;border:1px solid var(--border);border-radius:18px;
+background:linear-gradient(135deg,#10284b,#071020);
+margin-bottom:18px
 }
-.tag{color:#71e7ff;letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(36px,8vw,68px);margin:18px 0;color:#f2d78a}
-.hero p{max-width:720px;margin:0 auto;color:#c4d4f3;line-height:1.7}
-.btn{
- display:inline-block;border:1px solid #d9bd70;
- padding:12px 20px;border-radius:10px;
- background:#d9bd70;color:#101322;font-weight:bold;
- cursor:pointer;margin:8px;text-decoration:none;
-}
-section{padding:35px 18px;max-width:1100px;margin:auto}
-h2{color:#e9d18a}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{padding:8px 12px;border-radius:20px;background:#102d3d;
+color:var(--green);font-size:12px;border:1px solid #1b5660}
 .grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px;margin:18px 0
 }
 .card{
- background:linear-gradient(145deg,#111d38,#0b1225);
- border:1px solid #273b5d;border-radius:16px;padding:20px;
+background:linear-gradient(145deg,#101f3c,#071020);
+border:1px solid var(--border);border-radius:16px;
+padding:17px;min-width:0
 }
-.card .emoji{font-size:35px}
-.card h3{color:#9cecff}
-.card p{color:#b7c6df;line-height:1.6;font-size:14px}
-.panel{
- background:#0c1730;border:1px solid #30496b;
- border-radius:16px;padding:20px;margin-top:18px;
+.symbol{font-size:32px}
+.card h3{color:var(--cyan);margin:10px 0}
+.value{font-size:25px;color:var(--green);font-weight:bold}
+small{color:var(--muted)}
+button{
+border:1px solid #1686a8;background:#092b43;color:white;
+padding:11px 15px;border-radius:10px;font-weight:bold;
+cursor:pointer;margin:5px 3px
 }
-select,input,textarea{
- width:100%;padding:13px;margin:8px 0;
- background:#080f20;color:white;border:1px solid #405579;
- border-radius:9px;font-size:15px;
+button:hover{background:#07506b}
+button.active{background:#08734f;border-color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+input[type=text]{
+width:100%;padding:12px;border-radius:9px;
+border:1px solid var(--border);background:#061020;color:white
 }
-textarea{min-height:110px;resize:vertical}
-.output{
- white-space:pre-wrap;background:#071020;padding:15px;
- border-radius:10px;line-height:1.7;color:#cde7ff;
- min-height:65px;margin-top:12px;
+.city{
+height:230px;position:relative;overflow:hidden;
+border-radius:15px;border:1px solid var(--border);
+background:linear-gradient(#071b38,#0b2940 65%,#071020)
 }
-.stat{font-size:25px;color:#70e5ff;font-weight:bold}
-footer{
- text-align:center;padding:30px;color:#8494b3;
- border-top:1px solid #263451;margin-top:40px;
+.building{
+position:absolute;bottom:0;width:12%;background:linear-gradient(90deg,#102b4b,#1b4565);
+border:1px solid #28708e;box-shadow:0 0 15px #00dfff33
 }
+.building:after{
+content:"";position:absolute;inset:12px 5px;
+background:repeating-linear-gradient(0deg,transparent 0 15px,#00eaff 16px 19px);
+opacity:.65
+}
+#drone{
+position:absolute;top:45px;left:10%;font-size:28px;
+animation:fly 9s linear infinite
+}
+@keyframes fly{
+0%{left:-5%}100%{left:105%}
+}
+#cityLight{position:absolute;inset:0;background:#00d9ff;opacity:.025;pointer-events:none}
+.bar{height:10px;background:#142b43;border-radius:10px;overflow:hidden;margin:10px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:70%}
+.result{
+padding:14px;border:1px solid var(--border);
+background:#061326;border-radius:12px;margin-top:12px;min-height:48px
+}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">✦ MUZAFFAR AI 2076</div>
- <a href="./index.html">← Bosh sahifa</a>
+ <div class="logo">MUZAFFAR AI 2076</div>
+ <p>BUGUNNING AQLI — KELAJAKNING IMKONIYATI!</p>
 </header>
 
-<div class="hero">
- <div class="tag">FUTURE TECHNOLOGY EXPERIENCE</div>
- <h1>KELAJAK — 2076</h1>
+<main>
+<section class="hero">
+ <h1>🏙️ 2076 — Aqlli shahar markazi</h1>
  <p>
- MUZAFFAR AI bilan kelajak texnologiyalari olamiga sayohat qiling.
- Robotlar, aqlli shaharlar, kosmos, yangi energiya va ilm-fan
- imkoniyatlarini o‘rganing.
+ Kelajak shahrining virtual boshqaruv markaziga xush kelibsiz.
+ Sun’iy intellekt, robototexnika, transport, energiya va kosmik
+ kuzatuv tizimlarini shu yerdan sinab ko‘ring.
  </p>
- <div>
-  <a class="btn" href="#world">Kelajakni o‘rganish</a>
-  <a class="btn" href="#predict">Kelajak ssenariysi</a>
+ <div class="status">
+  <span class="pill">● SIMULYATOR ISHLAYAPTI</span>
+  <span class="pill">AI BOSHQARUV</span>
+  <span class="pill">2076 FUTURE MODE</span>
+ </div>
+</section>
+
+<h2>🌆 Aqlli shahar panoramasi</h2>
+<div class="city">
+ <div id="cityLight"></div>
+ <div class="building" style="left:5%;height:42%"></div>
+ <div class="building" style="left:20%;height:72%;width:15%"></div>
+ <div class="building" style="left:40%;height:55%"></div>
+ <div class="building" style="left:56%;height:90%;width:14%"></div>
+ <div class="building" style="left:76%;height:60%"></div>
+ <div class="building" style="left:90%;height:40%"></div>
+ <div id="drone">🚁</div>
+</div>
+
+<h2>📊 Shahar tizimlari</h2>
+<div class="grid">
+ <div class="card">
+  <div class="symbol">🤖</div>
+  <h3>AI robotlar</h3>
+  <div class="value" id="robots">128</div>
+  <small>Virtual faol robotlar</small>
+  <div><button onclick="robotAction()">Robotlarni boshqarish</button></div>
+ </div>
+ <div class="card">
+  <div class="symbol">🚘</div>
+  <h3>Avtonom transport</h3>
+  <div class="value" id="cars">846</div>
+  <small>Virtual harakatdagi transport</small>
+  <div><button onclick="transportAction()">Transportni boshqarish</button></div>
+ </div>
+ <div class="card">
+  <div class="symbol">⚡</div>
+  <h3>Energiya markazi</h3>
+  <div class="value" id="energy">87%</div>
+  <small>Virtual energiya zaxirasi</small>
+  <div class="bar"><span id="energyBar" style="width:87%"></span></div>
+  <button onclick="energyAction()">Energiya tejash</button>
+ </div>
+ <div class="card">
+  <div class="symbol">🛰️</div>
+  <h3>Sun’iy yo‘ldosh</h3>
+  <div class="value">ONLINE</div>
+  <small>Virtual monitoring markazi</small>
+  <button onclick="satelliteAction()">Monitoringni ochish</button>
  </div>
 </div>
 
-<section id="world">
- <h2>🌐 2076-yil texnologiyalari</h2>
- <div class="grid">
-  <div class="card">
-   <div class="emoji">🤖</div>
-   <h3>Sun’iy intellekt</h3>
-   <p>Insonlar bilan hamkorlik qiluvchi aqlli yordamchilar va robot tizimlari.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🏙️</div>
-   <h3>Aqlli shaharlar</h3>
-   <p>Avtomatlashtirilgan transport, aqlli binolar va energiya boshqaruvi.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🚀</div>
-   <h3>Kosmos</h3>
-   <p>Oy va Mars tadqiqotlari, orbital laboratoriyalar va kosmik sayohatlar.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🚗</div>
-   <h3>Kelajak transporti</h3>
-   <p>Elektr transport, avtonom avtomobillar va yangi harakatlanish tizimlari.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🧬</div>
-   <h3>Tibbiyot</h3>
-   <p>Biotexnologiya, masofaviy diagnostika va shaxsiylashtirilgan davolash.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">⚡</div>
-   <h3>Yangi energiya</h3>
-   <p>Quyosh, shamol, energiya saqlash va istiqbolli toza energiya yechimlari.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🌱</div>
-   <h3>Kelajak ekologiyasi</h3>
-   <p>Suvni tejash, aqlli qishloq xo‘jaligi va tabiatni muhofaza qilish.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🧠</div>
-   <h3>Inson imkoniyatlari</h3>
-   <p>Ta’lim, yangi kasblar, inson va texnologiya hamkorligi.</p>
-  </div>
- </div>
-</section>
+<h2>🧠 MUZAFFAR AI — Shahar boshqaruvi</h2>
+<div class="card">
+ <p>Shahar energiyasini boshqarish darajasi</p>
+ <input id="power" type="range" min="10" max="100" value="70"
+ oninput="powerChange(this.value)">
+ <p>Quvvat: <strong id="powerValue">70%</strong></p>
+ <p>Robotlar faoliyati</p>
+ <input id="robotPower" type="range" min="0" max="100" value="80"
+ oninput="robotChange(this.value)">
+ <p>Robot faolligi: <strong id="robotValue">80%</strong></p>
+ <button onclick="runAI()">🚀 AI boshqaruvni ishga tushirish</button>
+ <div class="result" id="aiResult">AI tizimi buyruq kutmoqda.</div>
+</div>
 
-<section id="predict">
- <h2>🔮 2076 Future Scenario Generator</h2>
- <p>Kelajak haqida mavzu tanlang va ssenariy yarating.</p>
- <div class="panel">
-  <label for="topic">Kelajak mavzusi</label>
-  <select id="topic">
-   <option value="Sun’iy intellekt va robotlar">Sun’iy intellekt va robotlar</option>
-   <option value="Aqlli shaharlar">Aqlli shaharlar</option>
-   <option value="Mars va kosmik tadqiqotlar">Mars va kosmik tadqiqotlar</option>
-   <option value="Kelajak tibbiyoti">Kelajak tibbiyoti</option>
-   <option value="Transport va uchuvchi avtomobillar">Transport va uchuvchi avtomobillar</option>
-   <option value="Energiya va ekologiya">Energiya va ekologiya</option>
-  </select>
-  <label for="idea">Qo‘shimcha fikringiz</label>
-  <textarea id="idea" placeholder="Masalan: 2076-yilda O‘zbekiston qanday rivojlanadi?"></textarea>
-  <button class="btn" onclick="generate()">✨ Ssenariy yaratish</button>
-  <div class="output" id="result">Siz tanlagan mavzu bo‘yicha kelajak ssenariysi shu yerda paydo bo‘ladi.</div>
+<h2>🛸 Kelajak transporti</h2>
+<div class="grid">
+ <div class="card">
+  <div class="symbol">🚁</div>
+  <h3>Uchuvchi taksi</h3>
+  <p>Shahar ichida havo transporti konsepsiyasi.</p>
+  <button onclick="transportTest('Uchuvchi taksi')">Sinovdan o‘tkazish</button>
  </div>
-</section>
+ <div class="card">
+  <div class="symbol">🚄</div>
+  <h3>Magnit poyezd</h3>
+  <p>Yuqori tezlikdagi kelajak transporti konsepsiyasi.</p>
+  <button onclick="transportTest('Magnit poyezd')">Sinovdan o‘tkazish</button>
+ </div>
+ <div class="card">
+  <div class="symbol">🚀</div>
+  <h3>Kosmik transport</h3>
+  <p>Kelajak kosmik sayohat konsepsiyasi.</p>
+  <button onclick="transportTest('Kosmik transport')">Sinovdan o‘tkazish</button>
+ </div>
+</div>
 
-<section>
- <h2>📊 2076 kelajak ko‘rsatkichlari</h2>
- <div class="grid">
-  <div class="card"><div class="stat">2076</div><p>Kelajak ssenariysi yili</p></div>
-  <div class="card"><div class="stat">AI</div><p>Sun’iy intellekt texnologiyalari</p></div>
-  <div class="card"><div class="stat">SPACE</div><p>Kosmos tadqiqotlari</p></div>
-  <div class="card"><div class="stat">GREEN</div><p>Toza energiya kelajagi</p></div>
- </div>
- <p style="color:#9aabc9;font-size:13px">
- Eslatma: bu ko‘rsatkichlar dizayn belgilaridir, ilmiy prognoz yoki
- 2076-yil uchun tasdiqlangan statistik ma’lumotlar emas.
- </p>
-</section>
+<h2>🛰️ Kosmik monitoring</h2>
+<div class="card">
+ <p>Sun’iy yo‘ldosh va kosmik kuzatuv texnologiyalari uchun boshqaruv oynasi.</p>
+ <button onclick="window.open('./satellite.html','_self')">Sun’iy yo‘ldosh sahifasini ochish</button>
+ <div class="result" id="satResult">Monitoring: kutish holatida.</div>
+</div>
 
-<section>
- <h2>🌟 MUZAFFAR AI kelajak laboratoriyasi</h2>
- <div class="panel">
-  <p>Kelajak haqidagi o‘z g‘oyangizni yozing:</p>
-  <textarea id="myidea" placeholder="Men 2076-yilda ... bo‘lishini xohlayman"></textarea>
-  <button class="btn" onclick="saveIdea()">G‘oyani saqlash</button>
-  <div class="output" id="ideaResult">Sizning g‘oyangiz shu yerda ko‘rinadi.</div>
- </div>
-</section>
+<h2>💬 AI ga topshiriq bering</h2>
+<div class="card">
+ <input type="text" id="command" placeholder="Masalan: Shahar energiyasini tejash">
+ <button onclick="sendCommand()">Buyruq yuborish</button>
+ <div class="result" id="commandResult">Buyruq kiritilmagan.</div>
+</div>
+
+<div class="result" style="text-align:center;margin-top:22px">
+ <strong style="color:var(--gold)">MUZAFFAR AI 2076</strong>
+ <p>Kelajakni tasavvur qilamiz. Texnologiyani bugun yaratamiz.</p>
+ <button onclick="location.href='./index.html'">← Asosiy sahifaga qaytish</button>
+ <button onclick="location.href='./robotics.html'">🤖 Robototexnika</button>
+</div>
+</main>
 
 <footer>
- <div>MUZAFFAR AI — Bugunning aqli, kelajakning imkoniyati!</div>
- <p>Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</p>
- <p>© 2026 MUZAFFAR AI — 2076 FUTURE STUDIO</p>
+ Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech<br>
+ © 2026 MUZAFFAR AI — 2076 SMART CITY FUTURE EDITION
 </footer>
 
 <script>
-function generate(){
- const topic=document.getElementById("topic").value;
- const idea=document.getElementById("idea").value.trim();
- const text=
- "🌐 MUZAFFAR AI — 2076 KELAJAK SSENARIYSI\n\n"+
- "Mavzu: "+topic+"\n\n"+
- "2076-yil uchun ehtimoliy ssenariy:\n"+
- topic+" yo‘nalishida yangi texnologiyalar rivojlanishi mumkin. "+
- "Sun’iy intellekt, ilmiy izlanishlar va xalqaro hamkorlik "+
- "insonlar hayotiga katta ta’sir ko‘rsatishi ehtimol.\n\n"+
- (idea?"Sizning qo‘shimcha fikringiz: "+idea+"\n\n":"")+
- "Bu ilmiy fakt emas, balki kelajak haqidagi taxminiy ssenariydir. "+
- "Haqiqiy natijalar ilm-fan, iqtisodiyot va jamiyat rivojiga bog‘liq.";
- document.getElementById("result").textContent=text;
+let energy=87;
+let robotCount=128;
+let carCount=846;
+
+function show(id,message){
+ document.getElementById(id).textContent=message;
 }
-function saveIdea(){
- const idea=document.getElementById("myidea").value.trim();
- if(!idea){
-  document.getElementById("ideaResult").textContent="Avval g‘oyangizni yozing.";
+function robotAction(){
+ robotCount+=5;
+ show("robots",robotCount);
+ show("aiResult","🤖 Robotlar virtual boshqaruvga qabul qilindi.");
+}
+function transportAction(){
+ carCount+=10;
+ show("cars",carCount);
+ show("aiResult","🚘 Transport tizimi virtual sinovga tayyor.");
+}
+function energyAction(){
+ energy=Math.min(100,energy+5);
+ show("energy",energy+"%");
+ document.getElementById("energyBar").style.width=energy+"%";
+ show("aiResult","⚡ Energiya tejash rejimi yoqildi.");
+}
+function satelliteAction(){
+ show("satResult","🛰️ Sun’iy yo‘ldosh monitoring sahifasiga o‘tishingiz mumkin.");
+}
+function powerChange(value){
+ show("powerValue",value+"%");
+}
+function robotChange(value){
+ show("robotValue",value+"%");
+}
+function runAI(){
+ const power=document.getElementById("power").value;
+ const robots=document.getElementById("robotPower").value;
+ show("aiResult",
+ "✅ Virtual AI boshqaruvi bajarildi. Energiya: "+power+
+ "%. Robotlar faolligi: "+robots+"%. Bu haqiqiy qurilmalarga yuborilgan buyruq emas.");
+}
+function transportTest(name){
+ show("aiResult","🛸 "+name+" virtual sinov rejimiga o‘tkazildi.");
+}
+function sendCommand(){
+ const value=document.getElementById("command").value.trim();
+ if(!value){
+  show("commandResult","Iltimos, avval buyruq yozing.");
   return;
  }
- try{
-  const old=JSON.parse(localStorage.getItem("muzaffar2076ideas")||"[]");
-  old.push({idea:idea,date:new Date().toLocaleString("uz-UZ")});
-  localStorage.setItem("muzaffar2076ideas",JSON.stringify(old));
-  document.getElementById("ideaResult").textContent=
-   "✅ G‘oyangiz ushbu qurilmada saqlandi:\n"+idea;
- }catch(e){
-  document.getElementById("ideaResult").textContent=
-   "G‘oyani saqlashda xatolik yuz berdi.";
- }
+ show("commandResult","🧠 MUZAFFAR AI 2076 qabul qildi: "+value+
+ ". Bu namoyish simulyatori; haqiqiy boshqaruv hali ulanmagan.");
 }
 </script>
 </body>
