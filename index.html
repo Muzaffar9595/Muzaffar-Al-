@@ -5,14 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI 16.0 — Satellite Future Edition</title>
+<title>MUZAFFAR AI 16.1 — Robotics & Satellite Future Edition</title>
 
 <style>
 *{box-sizing:border-box}
-:root{
- color-scheme:dark;--bg:#030611;--cyan:#65eaff;
- --gold:#ffda91;--line:#294362;--muted:#9fb3cf;--white:#f3f8ff
-}
+:root{color-scheme:dark;--bg:#030611;--cyan:#65eaff;--gold:#ffda91;--line:#294362;--muted:#9fb3cf;--white:#f3f8ff}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;color:white}
@@ -112,7 +109,7 @@ a{color:var(--cyan)}
 <header>
  <div class="brand">
   <div class="logo">M</div>
-  <div>MUZAFFAR AI<small>16.0 SATELLITE FUTURE EDITION</small></div>
+  <div>MUZAFFAR AI<small>16.1 ROBOTICS & SATELLITE FUTURE EDITION</small></div>
  </div>
  <div id="status">Ulanmoqda...</div>
 </header>
@@ -180,7 +177,7 @@ a{color:var(--cyan)}
 <div class="service-grid" id="services"></div>
 
 <footer>
- MUZAFFAR AI 16.0 — LIVE HUMAN FUTURE & SATELLITE EDITION
+ MUZAFFAR AI 16.1 — LIVE HUMAN FUTURE, ROBOTICS & SATELLITE EDITION
  <div class="owner">Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</div>
  © 2026 MUZAFFAR AI
 </footer>
@@ -237,7 +234,7 @@ function icon(path){
  return `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 }
 
-services.forEach((s,i)=>{
+services.forEach(s=>{
  const b=document.createElement("button");
  b.className="service";
  b.style.setProperty("--accent",s[2]);
@@ -413,10 +410,25 @@ async function toggleMic(target){
 function panel(title,desc,html){
  $("content").innerHTML=`<div class="panel"><h2>${title}</h2><div class="note">${desc}</div>${html}</div>`;
 }
+
+/* MUHIM: ROBOTOTEXNIKA ALOHIDA SAHIFAGA ULANADI */
 function openService(id){
  if(busy||recorder){result("chatStatus","Avval joriy suhbatni tugating.");return;}
- if(id==="chat"){$("assistantStage").scrollIntoView({behavior:"smooth"});$("chatInput").focus();return;}
- const s=services.find(x=>x[0]===id);if(!s)return;
+
+ if(id==="chat"){
+  $("assistantStage").scrollIntoView({behavior:"smooth"});
+  $("chatInput").focus();
+  return;
+ }
+
+ if(id==="robotics"){
+  window.location.href="./robotics.html";
+  return;
+ }
+
+ const s=services.find(x=>x[0]===id);
+ if(!s)return;
+
  session++;stopAudio();activeService=id;
  $("screenTitle").textContent=s[1];$("screen").hidden=false;$("screen").scrollTop=0;
  document.body.style.overflow="hidden";
@@ -714,7 +726,7 @@ function extractVideoURL(file){
  return null;
 }
 
-/* YANGI: SUN’IY YO‘LDOSH MARKAZI */
+/* SUN’IY YO‘LDOSH MARKAZI */
 function renderSatellite(){
  panel(
   "MUZAFFAR AI — SUN’IY YO‘LDOSH MARKAZI",
