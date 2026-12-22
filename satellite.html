@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUZAFFAR AI — SATELLITE STUDIO</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#030611;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#07152d,#102b45);
+ border-bottom:2px solid #d4af37;
+}
+h1{
+ color:#d4af37;
+ font-size:28px;
+ text-shadow:0 0 20px #d4af37;
+}
+h2{font-size:19px}
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:12px;
+}
+.panel{
+ background:#0b1426;
+ border:1px solid #244365;
+ border-radius:18px;
+ padding:15px;
+ margin-bottom:15px;
+}
+button,input,select,a.btn{
+ display:inline-block;
+ padding:12px;
+ margin:4px;
+ border:1px solid #36bfff;
+ border-radius:10px;
+ background:#10243b;
+ color:white;
+ font-size:14px;
+ text-decoration:none;
+ cursor:pointer;
+}
+button:hover,a.btn:hover{
+ background:#17628b;
+ box-shadow:0 0 15px #36bfff;
+}
+#map{
+ height:65vh;
+ min-height:350px;
+ border:1px solid #36bfff;
+ border-radius:16px;
+ background:#101c30;
+}
+#status{
+ color:#7ee8ff;
+ padding:12px;
+ font-size:14px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#d4af37;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛰️ MUZAFFAR AI</h1>
+<h2>SATELLITE STUDIO 1.0</h2>
+<p>GLOBAL EARTH OBSERVATION SYSTEM</p>
+<p>Sun’iy yo‘ldosh kuzatuv markazi</p>
+<a class="btn" href="index.html">
+← Bosh sahifa
+</a>
+</header>
+
+<main>
+
+<div class="panel">
+<h2>🌍 Yer sayyorasini kuzatish</h2>
+
+<label for="date">Tasvir sanasi:</label>
+<input type="date" id="date">
+
+<select id="satellite">
+<option value="MODIS_Terra_CorrectedReflectance_TrueColor">
+NASA Terra
+</option>
+<option value="MODIS_Aqua_CorrectedReflectance_TrueColor">
+NASA Aqua
+</option>
+</select>
+
+<button onclick="loadSatellite()">
+🛰️ Tasvirni yuklash
+</button>
+
+<button onclick="showStreet()">
+🗺️ Oddiy xarita
+</button>
+</div>
+
+<div class="panel">
+<h2>📍 Hududlarni tanlash</h2>
+
+<button onclick="go(20,0,2)">
+🌍 Dunyo
+</button>
+
+<button onclick="go(41.3,64.6,6)">
+🇺🇿 O‘zbekiston
+</button>
+
+<button onclick="go(38.0,67.6,8)">
+Surxondaryo
+</button>
+
+<button onclick="go(38.0,68.0,9)">
+Uzun tumani
+</button>
+
+<button onclick="go(41.31,69.28,9)">
+Toshkent
+</button>
+
+<button onclick="go(48.85,2.35,8)">
+Parij
+</button>
+
+<button onclick="go(52.52,13.40,8)">
+Berlin
+</button>
+
+<button onclick="go(40.71,-74.00,8)">
+Nyu-York
+</button>
+
+<button onclick="go(25.20,55.27,8)">
+Dubay
+</button>
+</div>
+
+<div id="map"></div>
+
+<div id="status">
+Xarita yuklanmoqda...
+</div>
+
+<div class="panel">
+
+<h2>🚀 Global kosmik xizmatlar</h2>
+
+<a class="btn"
+href="https://worldview.earthdata.nasa.gov/"
+target="_blank" rel="noopener">
+🌍 NASA Worldview
+</a>
+
+<a class="btn"
+href="https://browser.dataspace.copernicus.eu/"
+target="_blank" rel="noopener">
+🛰️ Copernicus Sentinel
+</a>
+
+<a class="btn"
+href="https://firms.modaps.eosdis.nasa.gov/map/"
+target="_blank" rel="noopener">
+🔥 Yong‘inlarni kuzatish
+</a>
+
+<a class="btn"
+href="https://spotthestation.nasa.gov/"
+target="_blank" rel="noopener">
+🚀 Xalqaro kosmik stansiya
+</a>
+
+<a class="btn"
+href="https://science.nasa.gov/"
+target="_blank" rel="noopener">
+🔭 NASA ilm-fan
+</a>
+
+<a class="btn"
+href="https://eyes.nasa.gov/"
+target="_blank" rel="noopener">
+🪐 Quyosh tizimi
+</a>
+
+</div>
+
+<div class="panel">
+<h2>ℹ️ Tizim haqida</h2>
+
+<p>
+MUZAFFAR AI SATELLITE STUDIO
+NASA GIBS sun’iy yo‘ldosh
+tasvirlaridan foydalanadi.
+</p>
+
+<p>
+Yer sayyorasi, bulutlar,
+tabiat va geografik hududlarni
+tanlangan sana bo‘yicha kuzating.
+</p>
+
+<p>
+Tasvirlar jonli video emas.
+Tasvirlarning aniqligi va yangilanishi
+sun’iy yo‘ldosh ma’lumotlariga bog‘liq.
+</p>
+
+</div>
+
+</main>
+
+<footer>
+
+MUZAFFAR AI — FUTURE EDITION
+
+<br><br>
+
+Loyiha rahbari:
+Muhammadiev Muzaffar Yuldoshivech
+
+<br><br>
+
+Bugunning aqli,
+kelajakning imkoniyati!
+
+<br><br>
+
+© 2026 MUZAFFAR AI
+
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const dateInput =
+document.getElementById("date");
+
+const statusBox =
+document.getElementById("status");
+
+const yesterday =
+new Date(Date.now()-86400000);
+
+dateInput.value =
+yesterday.toISOString().slice(0,10);
+
+dateInput.max =
+new Date().toISOString().slice(0,10);
+
+dateInput.min = "2002-07-04";
+
+const map = L.map("map",{
+ minZoom:2,
+ maxZoom:19
+}).setView([41.3,64.6],6);
+
+const street = L.tileLayer(
+ "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+ {
+ maxZoom:19,
+ attribution:
+ '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+ }
+).addTo(map);
+
+let satelliteLayer = null;
+
+function go(lat,lon,zoom){
+ map.setView([lat,lon],zoom);
+}
+
+function showStreet(){
+
+ if(satelliteLayer){
+ map.removeLayer(satelliteLayer);
+ }
+
+ if(!map.hasLayer(street)){
+ street.addTo(map);
+ }
+
+ statusBox.textContent =
+ "🗺️ Oddiy xarita ko‘rsatilmoqda.";
+
+}
+
+function loadSatellite(){
+
+ const date = dateInput.value;
+
+ const model =
+ document.getElementById("satellite").value;
+
+ if(!date || !dateInput.checkValidity()){
+
+ statusBox.textContent =
+ "To‘g‘ri sanani tanlang.";
+
+ return;
+
+ }
+
+ if(satelliteLayer){
+ map.removeLayer(satelliteLayer);
+ }
+
+ const url =
+ "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"
+ + model
+ + "/default/"
+ + date
+ + "/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg";
+
+ statusBox.textContent =
+ "🛰️ NASA tasvirlari yuklanmoqda...";
+
+ let errors = 0;
+
+ satelliteLayer = L.tileLayer(url,{
+ minZoom:2,
+ maxNativeZoom:9,
+ maxZoom:19,
+ attribution:"NASA GIBS / Earthdata"
+ });
+
+ satelliteLayer.on("tileerror",function(){
+
+ errors++;
+
+ statusBox.textContent =
+ "Tasvir mavjud emas yoki yuklanmadi. Boshqa sanani tanlang.";
+
+ });
+
+ satelliteLayer.on("load",function(){
+
+ if(errors === 0){
+
+ statusBox.textContent =
+ "🟢 NASA tasviri yuklandi. Sana: " + date;
+
+ }
+
+ });
+
+ map.removeLayer(street);
+
+ satelliteLayer.addTo(map);
+
+}
+
+loadSatellite();
+
+</script>
+
+</body>
+</html>
