@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<title>MUZAFFAR AI — ROBOTICS STUDIO 1.0</title>
+<style>
+:root{
+ --bg:#050b18;--panel:#0c1729;--panel2:#101f35;
+ --gold:#e8bd68;--blue:#31b9ff;--green:#35e6a0;
+ --text:#edf5ff;--muted:#91a5bd;--border:#233751;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle at 50% 0%,#142c49,#050b18 55%);
+ color:var(--text);font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 16px;text-align:center;
+ border-bottom:1px solid var(--border);
+ background:#071020;
+}
+.logo{font-size:28px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.subtitle{font-size:11px;color:var(--blue);letter-spacing:3px;margin-top:7px}
+.owner{font-size:11px;color:var(--muted);margin-top:12px}
+nav{
+ display:flex;gap:8px;padding:12px;overflow-x:auto;
+ background:#081426;position:sticky;top:0;z-index:10;
+ border-bottom:1px solid var(--border)
+}
+nav button,.btn{
+ border:1px solid #29415e;background:#11233a;
+ color:var(--text);padding:11px 14px;border-radius:10px;
+ font-weight:bold;cursor:pointer;white-space:nowrap
+}
+nav button.active,.btn.primary{
+ background:linear-gradient(120deg,#dcae54,#f2d28d);
+ color:#111827;border:0
+}
+button:active{transform:scale(.97)}
+main{max-width:1100px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+.hero{
+ padding:24px 18px;border:1px solid var(--border);
+ border-radius:18px;background:linear-gradient(135deg,#112641,#0a1425);
+ margin-bottom:16px
+}
+.hero h1{font-size:25px;margin:0 0 10px;color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.6;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ border:1px solid var(--border);border-radius:16px;padding:17px;
+ margin-bottom:14px
+}
+.card h2,.card h3{margin:0 0 12px;color:var(--gold)}
+.card p{color:var(--muted);font-size:13px;line-height:1.6}
+.stat{font-size:25px;color:var(--green);font-weight:bold}
+.small{font-size:12px;color:var(--muted)}
+label{display:block;color:#b8c9dc;font-size:13px;margin:14px 0 7px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+select{
+ width:100%;padding:12px;background:#081426;color:white;
+ border:1px solid var(--border);border-radius:9px
+}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.robot-stage{
+ min-height:290px;border-radius:14px;
+ background:radial-gradient(ellipse at center,#173a5b,#07101f 70%);
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;position:relative
+}
+.robot{
+ width:150px;height:220px;position:relative;
+ animation:float 3s ease-in-out infinite
+}
+@keyframes float{50%{transform:translateY(-8px)}}
+.head{
+ position:absolute;top:5px;left:35px;width:80px;height:65px;
+ border:3px solid #6dd8ff;border-radius:20px;
+ background:linear-gradient(145deg,#274968,#071426);
+ box-shadow:0 0 25px #1a9edb
+}
+.eyes{display:flex;justify-content:space-around;padding-top:24px}
+.eye{width:12px;height:12px;background:#49eaff;border-radius:50%;box-shadow:0 0 14px #49eaff}
+.bodybot{
+ position:absolute;top:82px;left:25px;width:100px;height:90px;
+ background:linear-gradient(135deg,#d6e5f0,#405e78);
+ border:3px solid #68cfff;border-radius:17px;
+}
+.core{
+ width:35px;height:35px;border-radius:50%;background:#36d9ff;
+ margin:24px auto;box-shadow:0 0 25px #36d9ff
+}
+.leg{position:absolute;top:169px;width:25px;height:48px;background:#607f9c;border-radius:9px}
+.leg.left{left:42px}.leg.right{right:42px}
+.arm{position:absolute;top:92px;width:17px;height:65px;background:#7897b2;border-radius:12px}
+.arm.left{left:5px;transform:rotate(18deg)}
+.arm.right{right:5px;transform:rotate(-18deg)}
+.arm.moving{animation:wave 1.5s ease-in-out infinite alternate;transform-origin:top}
+@keyframes wave{to{transform:rotate(-65deg)}}
+.arm.moving.left{animation-name:waveleft}
+@keyframes waveleft{to{transform:rotate(65deg)}}
+canvas{width:100%;height:260px;display:block;background:#081426;border-radius:12px}
+.code{
+ background:#050b14;border:1px solid #263d58;border-radius:10px;
+ padding:14px;overflow:auto;color:#8ee5c2;
+ font:12px/1.7 monospace;white-space:pre-wrap
+}
+.rover-track{
+ height:210px;background:repeating-linear-gradient(0deg,#142238 0 35px,#1c3048 36px 38px);
+ border:1px solid var(--border);border-radius:14px;position:relative;overflow:hidden
+}
+.rover{
+ position:absolute;left:40%;top:75px;width:100px;height:55px;
+ background:linear-gradient(140deg,#e2b85e,#8b6733);
+ border:3px solid #f4d38b;border-radius:14px;
+ transition:transform .15s linear,left .15s linear,top .15s linear
+}
+.rover:before{
+ content:"";position:absolute;left:25px;top:-25px;width:42px;height:25px;
+ background:#65b9db;border:2px solid #bcecff;border-radius:7px 7px 0 0
+}
+.wheel{position:absolute;bottom:-10px;width:22px;height:22px;border-radius:50%;background:#10151c;border:4px solid #8292a4}
+.w1{left:10px}.w2{right:10px}
+.status{padding:10px;border-radius:9px;background:#0b2030;color:var(--green);font-size:13px;margin-top:12px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+hr{border:0;border-top:1px solid var(--border);margin:16px 0}
+@media(max-width:500px){
+ .logo{font-size:22px}.hero h1{font-size:21px}
+ main{padding:11px}.card{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MUZAFFAR AI</div>
+ <div class="subtitle">ROBOTICS STUDIO 1.0</div>
+ <div class="owner">Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</div>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠 Bosh sahifa</button>
+ <button onclick="showPage('robot',this)">🤖 Robot</button>
+ <button onclick="showPage('arm',this)">🦾 Robot qo‘li</button>
+ <button onclick="showPage('car',this)">🚗 Aqlli avtomobil</button>
+ <button onclick="showPage('code',this)">💻 Dasturlash</button>
+ <button onclick="showPage('learn',this)">📚 Ta'lim</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <h1>Kelajak robototexnikasi laboratoriyasi</h1>
+  <p>Virtual robotlarni boshqaring, mexanizmlarni sinab ko‘ring va Arduino hamda ESP32 dasturlashni o‘rganing.</p>
+  <div class="controls">
+   <button class="btn primary" onclick="showPage('robot')">Robotni ko‘rish</button>
+   <button class="btn" onclick="showPage('arm')">Robot qo‘lini sinash</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card">
+   <h3>🤖 Virtual robot</h3>
+   <div class="stat">ONLINE</div>
+   <p>Robot modelini ko‘rish va uning harakatini boshqarish.</p>
+  </div>
+  <div class="card">
+   <h3>🦾 Robot mexanizmi</h3>
+   <div class="stat">3 DOF</div>
+   <p>Uchta bo‘g‘imli virtual robot qo‘lini boshqarish.</p>
+  </div>
+  <div class="card">
+   <h3>🚗 Aqlli avtomobil</h3>
+   <div class="stat">READY</div>
+   <p>Virtual avtomobilni oldinga, orqaga va burilishga boshqarish.</p>
+  </div>
+  <div class="card">
+   <h3>💻 Dasturlash</h3>
+   <div class="stat">ARDUINO</div>
+   <p>Arduino va ESP32 uchun boshlang‘ich kodlar.</p>
+  </div>
+ </div>
+ <div class="card">
+  <h2>🌍 Robototexnika nima?</h2>
+  <p>Robototexnika — mexanika, elektronika, sensorlar va dasturlashni birlashtirib, aqlli qurilmalar va robotlar yaratish sohasi.</p>
+ </div>
+</section>
+
+<section id="robot" class="page">
+ <div class="hero">
+  <h1>🤖 Virtual humanoid robot</h1>
+  <p>Robotning virtual modelini sinab ko‘ring. Harakat tugmasini bosing.</p>
+ </div>
+ <div class="card">
+  <div class="robot-stage">
+   <div class="robot">
+    <div class="head"><div class="eyes"><div class="eye"></div><div class="eye"></div></div></div>
+    <div class="arm left" id="leftArm"></div>
+    <div class="arm right" id="rightArm"></div>
+    <div class="bodybot"><div class="core"></div></div>
+    <div class="leg left"></div><div class="leg right"></div>
+   </div>
+  </div>
+  <div class="status" id="robotStatus">🟢 Robot tizimi tayyor.</div>
+  <div class="controls">
+   <button class="btn primary" onclick="robotWave()">👋 Salom berish</button>
+   <button class="btn" onclick="robotStop()">⏹ To‘xtatish</button>
+   <button class="btn" onclick="robotReset()">🔄 Qayta tiklash</button>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Robot holati</h3>
+  <p>Model: MUZAFFAR BOT 01</p>
+  <p>Ulanish: Virtual simulyator</p>
+  <p>Sensorlar: Demo rejim</p>
+ </div>
+</section>
+
+<section id="arm" class="page">
+ <div class="hero">
+  <h1>🦾 Robot qo‘li laboratoriyasi</h1>
+  <p>Bo‘g‘im burchaklarini o‘zgartiring. Robot qo‘li real vaqtda chizmada harakatlanadi.</p>
+ </div>
+ <div class="card">
+  <canvas id="armCanvas" width="700" height="300"></canvas>
+  <label>Birinchi bo‘g‘im: <span id="v1">45</span>°</label>
+  <input id="a1" type="range" min="-90" max="90" value="45" oninput="drawArm()">
+  <label>Ikkinchi bo‘g‘im: <span id="v2">45</span>°</label>
+  <input id="a2" type="range" min="-120" max="120" value="45" oninput="drawArm()">
+  <label>Uchinchi bo‘g‘im: <span id="v3">0</span>°</label>
+  <input id="a3" type="range" min="-120" max="120" value="0" oninput="drawArm()">
+  <div class="controls">
+   <button class="btn primary" onclick="armReset()">🔄 Boshlang‘ich holat</button>
+  </div>
+  <div class="status" id="armStatus">Robot qo‘li virtual rejimda ishlamoqda.</div>
+ </div>
+</section>
+
+<section id="car" class="page">
+ <div class="hero">
+  <h1>🚗 Smart Robot Car</h1>
+  <p>Virtual aqlli avtomobilni boshqaring. Bu haqiqiy avtomobil emas, brauzerdagi simulyatsiya.</p>
+ </div>
+ <div class="card">
+  <div class="rover-track" id="track">
+   <div class="rover" id="rover">
+    <div class="wheel w1"></div><div class="wheel w2"></div>
+   </div>
+  </div>
+  <div class="status" id="carStatus">🟢 Avtomobil kutish rejimida.</div>
+  <div class="controls">
+   <button class="btn primary" onclick="moveCar('forward')">⬆ Oldinga</button>
+   <button class="btn" onclick="moveCar('left')">⬅ Chapga</button>
+   <button class="btn" onclick="moveCar('right')">➡ O‘ngga</button>
+   <button class="btn" onclick="moveCar('back')">⬇ Orqaga</button>
+   <button class="btn" onclick="stopCar()">⏹ STOP</button>
+   <button class="btn" onclick="resetCar()">🔄 Reset</button>
+  </div>
+  <hr>
+  <h3>Avtomobil parametrlari</h3>
+  <p>Tezlik: <b id="speedValue">50</b>%</p>
+  <input type="range" min="10" max="100" value="50" oninput="speedValue.textContent=this.value">
+ </div>
+</section>
+
+<section id="code" class="page">
+ <div class="hero">
+  <h1>💻 Robot dasturlash markazi</h1>
+  <p>Arduino va ESP32 uchun boshlang‘ich kodlarni o‘rganing.</p>
+ </div>
+ <div class="card">
+  <h3>Arduino — LED chiroqni yoqish</h3>
+  <div class="code" id="arduinoCode">void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+
+  digitalWrite(13, LOW);
+  delay(1000);
+}</div>
+  <button class="btn primary" onclick="copyCode('arduinoCode')">📋 Kodni nusxalash</button>
+ </div>
+ <div class="card">
+  <h3>ESP32 — LED boshqarish</h3>
+  <div class="code" id="espCode">const int ledPin = 2;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);
+  delay(1000);
+
+  digitalWrite(ledPin, LOW);
+  delay(1000);
+}</div>
+  <button class="btn primary" onclick="copyCode('espCode')">📋 Kodni nusxalash</button>
+ </div>
+ <div class="card">
+  <h3>Robototexnika uchun kerakli qismlar</h3>
+  <p>Arduino UNO, ESP32, servo motor, DC motor, ultratovush sensori, motor driver, batareya va ulash simlari.</p>
+  <p class="small">Bu qurilmalar hozircha ulanmagan. Kodlarni haqiqiy plataga yuklash uchun tegishli uskuna kerak bo‘ladi.</p>
+ </div>
+</section>
+
+<section id="learn" class="page">
+ <div class="hero">
+  <h1>📚 Robototexnika akademiyasi</h1>
+  <p>Oddiy tushunchalardan boshlab o‘z robotingizni yaratishgacha.</p>
+ </div>
+ <div class="card">
+  <h3>1. Robot nima?</h3>
+  <p>Robot — ma'lum vazifalarni bajarish uchun dasturlashtirilgan mexanik yoki elektron tizim.</p>
+ </div>
+ <div class="card">
+  <h3>2. Sensorlar</h3>
+  <p>Sensorlar masofa, yorug‘lik, harorat va harakat kabi ma'lumotlarni aniqlaydi.</p>
+ </div>
+ <div class="card">
+  <h3>3. Motorlar</h3>
+  <p>DC motor, servo motor va step motorlar robot qismlarini harakatga keltiradi.</p>
+ </div>
+ <div class="card">
+  <h3>4. Dasturlash</h3>
+  <p>Arduino C/C++, MicroPython va boshqa dasturlash vositalari robotlarni boshqaradi.</p>
+ </div>
+ <div class="card">
+  <h3>5. Sun’iy intellekt</h3>
+  <p>AI yordamida robotlar tasvirni taniy oladi, ma'lumotni tahlil qiladi va qaror qabul qilish tizimlariga ega bo‘ladi.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ MUZAFFAR AI — Bugunning aqli, kelajakning imkoniyati!
+ <br><br>© 2026 MUZAFFAR AI | ROBOTICS STUDIO 1.0
+</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='arm')drawArm();
+}
+
+function robotWave(){
+ document.getElementById('rightArm').classList.add('moving');
+ document.getElementById('leftArm').classList.add('moving');
+ document.getElementById('robotStatus').textContent='👋 Robot salom bermoqda!';
+}
+function robotStop(){
+ document.getElementById('rightArm').classList.remove('moving');
+ document.getElementById('leftArm').classList.remove('moving');
+ document.getElementById('robotStatus').textContent='⏹ Robot harakati to‘xtatildi.';
+}
+function robotReset(){
+ robotStop();
+ document.getElementById('robotStatus').textContent='🔄 Robot boshlang‘ich holatga qaytdi.';
+}
+
+function drawArm(){
+ const c=document.getElementById('armCanvas');
+ if(!c)return;
+ const ctx=c.getContext('2d');
+ const scale=c.width/700;
+ ctx.clearRect(0,0,c.width,c.height);
+ ctx.fillStyle='#081426';ctx.fillRect(0,0,c.width,c.height);
+ const a=[1,2,3].map(n=>Number(document.getElementById('a'+n).value));
+ a.forEach((v,i)=>document.getElementById('v'+(i+1)).textContent=v);
+ const ox=350,oy=260;
+ const lengths=[85,75,55];
+ let x=ox,y=oy,angle=-Math.PI/2;
+ ctx.lineCap='round';
+ ctx.strokeStyle='#314b66';ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(30,oy);ctx.lineTo(670,oy);ctx.stroke();
+ ctx.fillStyle='#e8bd68';ctx.fillRect(ox-45,oy,90,12);
+ for(let i=0;i<3;i++){
+  angle+=a[i]*Math.PI/180;
+  const nx=x+Math.cos(angle)*lengths[i];
+  const ny=y+Math.sin(angle)*lengths[i];
+  ctx.strokeStyle=['#e8bd68','#36bfff','#39dfa0'][i];
+  ctx.lineWidth=15-i*3;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();
+  ctx.fillStyle='#eaf5ff';
+  ctx.beginPath();ctx.arc(nx,ny,9-i,0,Math.PI*2);ctx.fill();
+  x=nx;y=ny;
+ }
+ ctx.strokeStyle='#e8bd68';ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+15,y-12);ctx.moveTo(x,y);ctx.lineTo(x+15,y+12);ctx.stroke();
+ document.getElementById('armStatus').textContent=
+ 'Bo‘g‘imlar: '+a[0]+'° / '+a[1]+'° / '+a[2]+'°';
+}
+function armReset(){
+ [45,45,0].forEach((v,i)=>document.getElementById('a'+(i+1)).value=v);
+ drawArm();
+}
+
+let carX=40,carY=75,carAngle=0;
+function updateCar(){
+ const r=document.getElementById('rover');
+ r.style.left=carX+'%';
+ r.style.top=carY+'px';
+ r.style.transform='rotate('+carAngle+'deg)';
+}
+function moveCar(direction){
+ const speed=Number(document.getElementById('speedValue').textContent)/25;
+ if(direction==='forward')carY=Math.max(5,carY-10*speed);
+ if(direction==='back')carY=Math.min(125,carY+10*speed);
+ if(direction==='left'){carX=Math.max(2,carX-3*speed);carAngle=-15;}
+ if(direction==='right'){carX=Math.min(82,carX+3*speed);carAngle=15;}
+ if(direction==='forward'||direction==='back')carAngle=0;
+ updateCar();
+ document.getElementById('carStatus').textContent='🚗 Harakat: '+direction;
+}
+function stopCar(){
+ document.getElementById('carStatus').textContent='⏹ Avtomobil to‘xtadi.';
+}
+function resetCar(){
+ carX=40;carY=75;carAngle=0;updateCar();
+ document.getElementById('carStatus').textContent='🔄 Boshlang‘ich holat tiklandi.';
+}
+async function copyCode(id){
+ const value=document.getElementById(id).textContent;
+ try{
+  await navigator.clipboard.writeText(value);
+  alert('Kod nusxalandi!');
+ }catch(e){
+  const t=document.createElement('textarea');
+  t.value=value;document.body.appendChild(t);
+  t.select();document.execCommand('copy');t.remove();
+  alert('Kod nusxalandi!');
+ }
+}
+drawArm();
+updateCar();
+</script>
+</body>
+</html>
