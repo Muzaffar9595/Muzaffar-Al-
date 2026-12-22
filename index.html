@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI 16.1 — Robotics & Satellite Future Edition</title>
+<title>MUZAFFAR AI 16.2 — 2076 Future Edition</title>
 
 <style>
 *{box-sizing:border-box}
@@ -109,7 +109,7 @@ a{color:var(--cyan)}
 <header>
  <div class="brand">
   <div class="logo">M</div>
-  <div>MUZAFFAR AI<small>16.1 ROBOTICS & SATELLITE FUTURE EDITION</small></div>
+  <div>MUZAFFAR AI<small>16.2 ROBOTICS • SATELLITE • 2076 FUTURE</small></div>
  </div>
  <div id="status">Ulanmoqda...</div>
 </header>
@@ -177,7 +177,7 @@ a{color:var(--cyan)}
 <div class="service-grid" id="services"></div>
 
 <footer>
- MUZAFFAR AI 16.1 — LIVE HUMAN FUTURE, ROBOTICS & SATELLITE EDITION
+ MUZAFFAR AI 16.2 — LIVE HUMAN FUTURE, ROBOTICS, SATELLITE & 2076 EDITION
  <div class="owner">Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</div>
  © 2026 MUZAFFAR AI
 </footer>
@@ -411,9 +411,12 @@ function panel(title,desc,html){
  $("content").innerHTML=`<div class="panel"><h2>${title}</h2><div class="note">${desc}</div>${html}</div>`;
 }
 
-/* MUHIM: ROBOTOTEXNIKA ALOHIDA SAHIFAGA ULANADI */
+/* ROBOTOTEXNIKA VA KELAJAK 2076 ALOHIDA SAHIFALARI */
 function openService(id){
- if(busy||recorder){result("chatStatus","Avval joriy suhbatni tugating.");return;}
+ if(busy||recorder){
+  result("chatStatus","Avval joriy suhbatni tugating.");
+  return;
+ }
 
  if(id==="chat"){
   $("assistantStage").scrollIntoView({behavior:"smooth"});
@@ -426,11 +429,20 @@ function openService(id){
   return;
  }
 
+ if(id==="future"){
+  window.location.href="./future.html";
+  return;
+ }
+
  const s=services.find(x=>x[0]===id);
  if(!s)return;
 
- session++;stopAudio();activeService=id;
- $("screenTitle").textContent=s[1];$("screen").hidden=false;$("screen").scrollTop=0;
+ session++;
+ stopAudio();
+ activeService=id;
+ $("screenTitle").textContent=s[1];
+ $("screen").hidden=false;
+ $("screen").scrollTop=0;
  document.body.style.overflow="hidden";
 
  if(id==="image")renderImage();
@@ -442,6 +454,7 @@ function openService(id){
  else if(id==="satellite")renderSatellite();
  else renderSpecial(id);
 }
+
 function closeService(){
  session++;cancelRecording();stopAudio();
  if(satelliteTimer){clearInterval(satelliteTimer);satelliteTimer=null;}
