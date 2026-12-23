@@ -1,0 +1,139 @@
+
+name: MUZAFFAR AI Fantasy Images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate fantasy images
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import urllib.request
+          import time
+
+          account = os.environ["CF_ACCOUNT_ID"]
+          token = os.environ["CF_API_TOKEN"]
+
+          if not account or not token:
+              raise SystemExit("Cloudflare secrets missing")
+
+          categories = [
+              "Futuristic city in 2076",
+              "Futuristic flying cars",
+              "Advanced humanoid robots",
+              "Interstellar spaceship",
+              "Mysterious alien planet",
+              "Futuristic underwater city",
+              "Futuristic Uzbekistan in 2076",
+              "Human colony on Mars",
+              "Magical floating islands",
+              "Futuristic holographic technology"
+          ]
+
+          styles = [
+              "cinematic photorealistic",
+              "sunrise panoramic view",
+              "neon lights at night",
+              "ultra realistic science fiction",
+              "golden sunset",
+              "epic aerial view",
+              "blue futuristic atmosphere",
+              "advanced civilization",
+              "dramatic cinematic lighting",
+              "highly detailed concept art"
+          ]
+
+          os.makedirs("images", exist_ok=True)
+
+          url = (
+              f"https://api.cloudflare.com/client/v4/accounts/{account}"
+              "/ai/run/@cf/black-forest-labs/flux-1-schnell"
+          )
+
+          import base64
+
+          generated = 0
+
+          for c, category in enumerate(categories):
+              for i, style in enumerate(styles):
+                  number = c * 10 + i + 1
+                  path = f"images/fantasy-{number}.jpg"
+
+                  if os.path.exists(path):
+                      continue
+
+                  if generated >= 10:
+                      break
+
+                  prompt = (
+                      f"{category}, {style}, "
+                      "masterpiece, detailed, no text, no watermark"
+                  )
+
+                  data = json.dumps({
+                      "prompt": prompt,
+                      "steps": 4
+                  }).encode()
+
+                  request = urllib.request.Request(
+                      url,
+                      data=data,
+                      headers={
+                          "Authorization": f"Bearer {token}",
+                          "Content-Type": "application/json"
+                      }
+                  )
+
+                  try:
+                      with urllib.request.urlopen(
+                          request, timeout=180
+                      ) as response:
+                          result = json.loads(response.read())
+
+                      picture = base64.b64decode(
+                          result["result"]["image"]
+                      )
+
+                      with open(path, "wb") as file:
+                          file.write(picture)
+
+                      generated += 1
+                      print(f"Saved {path}")
+                      time.sleep(5)
+
+                  except Exception as error:
+                      print(f"Stopped: {error}")
+                      break
+
+              if generated >= 10:
+                  break
+              if not os.path.exists(path):
+                  break
+
+          print(f"Generated: {generated}")
+          PY
+
+      - name: Save images
+        run: |
+          git config user.name "MUZAFFAR AI"
+          git config user.email "actions@github.com"
+          git add images/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add MUZAFFAR AI fantasy images"
+            git push
+          fi
