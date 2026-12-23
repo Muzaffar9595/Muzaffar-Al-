@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI 16.3 — Live Cosmic Edition</title>
+<title>MUZAFFAR AI 16.4 — Science 2076 Edition</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#030611;--cyan:#65eaff;--gold:#ffda91;--line:#294362;--muted:#9fb3cf;--white:#f3f8ff}
@@ -106,7 +106,7 @@ a{color:var(--cyan)}
 <header>
 <div class="brand">
 <div class="logo">M</div>
-<div>MUZAFFAR AI<small>16.3 • COSMIC • ROBOTICS • 2076</small></div>
+<div>MUZAFFAR AI<small>16.4 • SCIENCE • COSMIC • 2076</small></div>
 </div>
 <div id="status">Ulanmoqda...</div>
 </header>
@@ -170,7 +170,7 @@ a{color:var(--cyan)}
 <h2 class="section-heading">MUZAFFAR AI — 21 TA XIZMAT</h2>
 <div class="service-grid" id="services"></div>
 <footer>
-MUZAFFAR AI 16.3 — LIVE HUMAN FUTURE & LIVE COSMIC EDITION
+MUZAFFAR AI 16.4 — SCIENCE 2076 & LIVE COSMIC EDITION
 <div class="owner">Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</div>
 © 2026 MUZAFFAR AI
 </footer>
@@ -223,7 +223,6 @@ const services=[
 function icon(path){
 return `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 }
-
 services.forEach(s=>{
 const b=document.createElement("button");
 b.className="service";
@@ -486,14 +485,16 @@ if(id==="future"){
 window.location.href="./future.html";
 return;
 }
-
+if(id==="science"){
+window.location.href="./science.html";
+return;
+}
 /* KOINOT 2.0 JONLI KUZATUV MARKAZI */
 if(id==="cosmic"){
 stopAudio();
 window.location.href="./cosmic.html";
 return;
 }
-
 const s=services.find(x=>x[0]===id);
 if(!s)return;
 session++;
@@ -513,7 +514,6 @@ else if(id==="video")renderVideo();
 else if(id==="satellite")renderSatellite();
 else renderSpecial(id);
 }
-
 function closeService(){
 session++;
 cancelRecording();
@@ -940,7 +940,6 @@ try{
 await loadLeaflet();
 if(token!==session||activeService!=="satellite"||!$("satelliteMap"))return;
 satelliteMap=L.map("satelliteMap").setView([41.2995,69.2401],5);
-
 const imagery=L.tileLayer(
 "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
 {maxZoom:18,attribution:"Tiles © Esri"}
@@ -1070,7 +1069,6 @@ cancelRecording();
 stopAudio();
 if(satelliteTimer)clearInterval(satelliteTimer);
 });
-
 checkHealth();
 chooseVoice("female");
 loadVideos();
