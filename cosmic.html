@@ -5,13 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI — LIVE SPACE 1.0</title>
+<title>MUZAFFAR AI — KOINOT 2.0</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  background:#030611;
- color:#fff;
+ color:white;
  font-family:Arial,sans-serif;
  min-height:100vh;
 }
@@ -20,9 +20,11 @@ body{
  inset:0;
  width:100%;
  height:100%;
- z-index:-1;
+ pointer-events:none;
+ z-index:0;
 }
 main{
+ position:relative;
  max-width:1100px;
  margin:auto;
  padding:18px;
@@ -32,13 +34,12 @@ header{
  padding:35px 10px;
 }
 h1{
- font-size:clamp(28px,6vw,48px);
+ font-size:clamp(30px,7vw,52px);
  color:#48eaff;
  text-shadow:0 0 25px #00aaff;
- margin:15px 0;
 }
 h2{font-size:21px}
-p{line-height:1.6;color:#a9bdd5}
+p{line-height:1.6;color:#b2c8df}
 a{color:#48eaff;text-decoration:none}
 .top{
  display:flex;
@@ -59,7 +60,7 @@ a{color:#48eaff;text-decoration:none}
  border-radius:22px;
  padding:18px;
  margin-bottom:20px;
- box-shadow:0 0 35px #0044aa22;
+ box-shadow:0 0 35px #0044aa33;
 }
 .screen{
  width:100%;
@@ -75,7 +76,7 @@ iframe{
 }
 .buttons{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
  gap:10px;
  margin-top:15px;
 }
@@ -91,6 +92,7 @@ button,.btn{
  font-weight:bold;
  text-align:center;
  cursor:pointer;
+ margin-bottom:8px;
 }
 button:hover,.btn:hover{
  background:#174d68;
@@ -133,27 +135,33 @@ footer{
 <main>
 <div class="top">
 <a href="./index.html">← Bosh sahifa</a>
-<span class="tag">SPACE • 1.0</span>
+<span class="tag">🇺🇿 KOINOT 2.0</span>
 </div>
 
 <header>
-<div class="signal">GLOBAL SPACE OBSERVATORY</div>
+<div class="signal">
+JAHON KOINOT KUZATUV MARKAZI
+</div>
 <h1>MUZAFFAR AI</h1>
-<h2>🌌 LIVE SPACE STUDIO</h2>
-<p>Haqiqiy koinotni kuzating.<br>
-Bugunning aqli, kelajakning imkoniyati!</p>
+<h2>🌌 JONLI KOINOT MARKAZI</h2>
+<p>
+Haqiqiy koinotni kuzating.<br>
+Bugunning aqli, kelajakning imkoniyati!
+</p>
 <div id="clock"></div>
 </header>
 
 <section class="panel">
-<div class="signal">● NASA — VIDEO KANALI</div>
-<h2 id="videoTitle">🌍 Yer kosmosdan — ISS</h2>
+<div class="signal">🛰️ KOSMIK VIDEO KANALI</div>
+
+<h2 id="videoTitle">
+🌍 Yerning kosmosdan ko‘rinishi
+</h2>
 
 <div class="screen">
 <iframe
  id="player"
- src="https://www.youtube-nocookie.com/embed/ROboUHfPUrU?autoplay=1&mute=1&playsinline=1"
- title="NASA kosmik kamera"
+ title="Kosmik kuzatuv kamerasi"
  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
  referrerpolicy="strict-origin-when-cross-origin"
  allowfullscreen>
@@ -161,12 +169,13 @@ Bugunning aqli, kelajakning imkoniyati!</p>
 </div>
 
 <div class="buttons">
-<button onclick="changeVideo('ROboUHfPUrU','🌍 Yer kosmosdan — ISS')">
+
+<button onclick="changeVideo('ROboUHfPUrU','🌍 Yerning kosmosdan ko‘rinishi')">
 🌍 Yer kamerasi
 </button>
 
-<button onclick="changeVideo('M3HKLzjvKPc','🛰️ ISS kosmik stansiyasi')">
-🛰️ ISS kamerasi
+<button onclick="changeVideo('M3HKLzjvKPc','🛰️ Xalqaro kosmik stansiya')">
+🛰️ Stansiya kamerasi
 </button>
 
 <button onclick="reloadVideo()">
@@ -177,145 +186,217 @@ Bugunning aqli, kelajakning imkoniyati!</p>
 ⛶ To‘liq ekran
 </button>
 
+<button onclick="subtitles()">
+🇺🇿 O‘zbekcha subtitr
+</button>
+
 <a id="originalVideo" class="btn"
- href="https://www.youtube.com/watch?v=ROboUHfPUrU"
  target="_blank" rel="noopener noreferrer">
-▶ YouTube orqali
+▶ Asl videoni ochish
 </a>
+
 </div>
 
-<p class="notice">
-Manba: NASA. Signal vaqtincha uzilishi yoki
-avval yozib olingan tasvirlar ko‘rsatilishi mumkin.
-Jonli efir holatini video pleyer orqali tekshiring.
+<p id="message" class="notice">
+Videolar jonli yoki avval yozib olingan
+bo‘lishi mumkin. Jonli efir holatini
+pleyer orqali tekshiring.
 </p>
+
 </section>
 
 <section class="panel">
-<div class="signal">ASTRONOMICAL OBSERVATORY</div>
+<div class="signal">
+ASTRONOMIK KUZATUV MARKAZI
+</div>
+
 <h2>🔭 Haqiqiy teleskoplar</h2>
 
 <div class="grid">
 
 <div class="card">
 <div class="symbol">🔭</div>
-<h2>Virtual Telescope</h2>
-<p>Professional robotlashtirilgan teleskoplar
-orqali haqiqiy astronomik kuzatuvlar.</p>
+<h2>Masofaviy teleskop</h2>
+<p>
+Robotlashtirilgan teleskoplar yordamida
+yulduzlar, galaktikalar va osmon jismlarini
+kuzating.
+</p>
+
 <a class="btn"
  href="https://www.virtualtelescope.eu/webtv/"
  target="_blank" rel="noopener noreferrer">
-🔴 TELESKOP EFIRINI OCHISH
+🔴 Teleskop efirini ochish
+</a>
+
+<a class="btn"
+ href="https://translate.google.com/translate?sl=en&tl=uz&u=https%3A%2F%2Fwww.virtualtelescope.eu%2Fwebtv%2F"
+ target="_blank" rel="noopener noreferrer">
+🇺🇿 Sahifani o‘zbekcha o‘qish
 </a>
 </div>
 
 <div class="card">
 <div class="symbol">🌕</div>
 <h2>Oy va sayyoralar</h2>
-<p>Oy, sayyoralar, kometalar va boshqa
-osmon jismlarining rejalashtirilgan kuzatuvlari.</p>
+<p>
+Oy, Mars, Yupiter, Saturn, kometalar
+va boshqa osmon jismlari kuzatuvlari.
+</p>
+
 <a class="btn"
- href="https://www.virtualtelescope.eu/upcoming-events/"
+ href="https://translate.google.com/translate?sl=en&tl=uz&u=https%3A%2F%2Fwww.virtualtelescope.eu%2Fupcoming-events%2F"
  target="_blank" rel="noopener noreferrer">
-📅 KUZATUV JADVALI
+📅 O‘zbekcha kuzatuv jadvali
 </a>
 </div>
 
 <div class="card">
 <div class="symbol">🚀</div>
-<h2>NASA kosmik kanali</h2>
-<p>Kosmik tadqiqotlar, parvozlar va
-rasmiy jonli translyatsiyalar.</p>
+<h2>NASA kosmik markazi</h2>
+<p>
+Kosmik parvozlar, ilmiy tadqiqotlar
+va rasmiy video translyatsiyalar.
+</p>
+
 <a class="btn"
  href="https://www.youtube.com/@NASA/streams"
  target="_blank" rel="noopener noreferrer">
-▶ NASA EFIRLARI
+▶ Kosmik efirlarni tomosha qilish
+</a>
+
+<a class="btn"
+ href="https://translate.google.com/translate?sl=en&tl=uz&u=https%3A%2F%2Fwww.nasa.gov%2F"
+ target="_blank" rel="noopener noreferrer">
+🇺🇿 NASA o‘zbekcha ma’lumotlari
 </a>
 </div>
 
 <div class="card">
 <div class="symbol">🛰️</div>
-<h2>ISS kuzatuvi</h2>
-<p>Xalqaro kosmik stansiya haqida
-rasmiy ma’lumotlar.</p>
+<h2>Xalqaro kosmik stansiya</h2>
+<p>
+Astronavtlar, kosmik tajribalar
+va orbital stansiya haqida ma’lumotlar.
+</p>
+
 <a class="btn"
- href="https://www.nasa.gov/iss/"
+ href="https://translate.google.com/translate?sl=en&tl=uz&u=https%3A%2F%2Fwww.nasa.gov%2Fiss%2F"
  target="_blank" rel="noopener noreferrer">
-🌐 ISS MARKAZI
+🌐 O‘zbekcha ma’lumot olish
+</a>
+
+<a class="btn" href="./satellite.html">
+🛰️ Sun’iy yo‘ldoshlarni kuzatish
 </a>
 </div>
 
 </div>
 
 <p class="notice">
-Teleskop efirlari kuzatuv jadvali va ob-havoga
-bog‘liq. Ular doimiy 24 soat ishlamasligi mumkin.
+Teleskop efirlari ob-havo va kuzatuv
+jadvaliga bog‘liq. Tarjima avtomatik
+amalga oshiriladi va ayrim tashqi
+sahifalarda ishlamasligi mumkin.
 </p>
+
 </section>
 
 <section class="panel">
-<h2>🌌 MUZAFFAR AI — Koinot yordamchisi</h2>
-<p>Sardor va Madina yordamchilari orqali
-koinot, sayyoralar, galaktikalar va
-kosmik texnologiyalar haqida savol bering.</p>
+<h2>🤖 Koinot bo‘yicha AI yordamchi</h2>
+<p>
+Sardor va Madina yordamchilaridan
+koinot, sayyoralar, qora tuynuklar,
+galaktikalar va kelajak texnologiyalari
+haqida o‘zbek tilida so‘rang.
+</p>
+
 <a class="btn" href="./index.html">
-🤖 AI YORDAMCHISINI OCHISH
+🤖 O‘zbekcha AI yordamchisini ochish
 </a>
 </section>
 
 <footer>
-<strong>MUZAFFAR AI — LIVE SPACE 1.0</strong><br>
+<strong>MUZAFFAR AI — KOINOT 2.0</strong><br>
+Bugunning aqli, kelajakning imkoniyati!<br>
 Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech<br>
-Video manbalari: NASA, Virtual Telescope Project<br>
+Manbalar: NASA va Virtual Telescope Project<br>
 Mustaqil ilmiy-ta’limiy platforma<br>
 © 2026 MUZAFFAR AI
 </footer>
+
 </main>
 
 <script>
 let currentVideo="ROboUHfPUrU";
+let captions=false;
 
 function changeVideo(id,title){
  currentVideo=id;
+
  document.getElementById("player").src=
  "https://www.youtube-nocookie.com/embed/"+id+
- "?autoplay=1&mute=1&playsinline=1";
+ "?autoplay=1&mute=1&playsinline=1&hl=uz"+
+ (captions?"&cc_load_policy=1&cc_lang_pref=uz":"");
+
  document.getElementById("videoTitle").textContent=title;
+
  document.getElementById("originalVideo").href=
  "https://www.youtube.com/watch?v="+id;
 }
 
 function reloadVideo(){
- changeVideo(currentVideo,
- document.getElementById("videoTitle").textContent);
+ changeVideo(
+ currentVideo,
+ document.getElementById("videoTitle").textContent
+ );
+}
+
+function subtitles(){
+ captions=true;
+ reloadVideo();
+
+ document.getElementById("message").textContent=
+ "O‘zbekcha subtitr so‘raldi. Agar mavjud bo‘lmasa, "+
+ "video sozlamalaridan Subtitles → Auto-translate → Uzbek "+
+ "bandini tanlang. Bu imkoniyat barcha videolarda mavjud emas.";
 }
 
 async function fullScreen(){
  const player=document.getElementById("player");
+
  try{
  if(player.requestFullscreen){
  await player.requestFullscreen();
  }else{
  window.open(
  "https://www.youtube.com/watch?v="+currentVideo,
- "_blank","noopener");
+ "_blank","noopener"
+ );
  }
  }catch(e){
  window.open(
  "https://www.youtube.com/watch?v="+currentVideo,
- "_blank","noopener");
+ "_blank","noopener"
+ );
  }
 }
 
 function updateClock(){
  document.getElementById("clock").textContent=
- "O‘zbekiston vaqti: "+
+ "🇺🇿 O‘zbekiston vaqti: "+
  new Date().toLocaleString("uz-UZ",{
  timeZone:"Asia/Tashkent"
  });
 }
+
 updateClock();
 setInterval(updateClock,1000);
+
+changeVideo(
+ currentVideo,
+ "🌍 Yerning kosmosdan ko‘rinishi"
+);
 
 const canvas=document.getElementById("stars");
 const ctx=canvas.getContext("2d");
@@ -324,24 +405,28 @@ let stars=[];
 function resize(){
  canvas.width=innerWidth;
  canvas.height=innerHeight;
+
  stars=Array.from({length:180},()=>({
  x:Math.random()*canvas.width,
  y:Math.random()*canvas.height,
- r:Math.random()*1.5+.3,
+ r:Math.random()*1.6+.3,
  speed:Math.random()*.35+.05
  }));
 }
 
 function animate(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
+
  for(const s of stars){
- ctx.fillStyle="rgba(180,220,255,.8)";
+ ctx.fillStyle="rgba(180,220,255,.85)";
  ctx.beginPath();
  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
  ctx.fill();
+
  s.y+=s.speed;
  if(s.y>canvas.height)s.y=0;
  }
+
  requestAnimationFrame(animate);
 }
 
