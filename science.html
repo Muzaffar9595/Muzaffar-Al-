@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030611">
+<title>MUZAFFAR AI — SCIENCE 2076</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{
+ margin:0;
+ background:#030611;
+ color:#eefaff;
+ font-family:Arial,sans-serif;
+}
+#stars{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:radial-gradient(ellipse,#12355288,transparent);
+}
+h1{
+ color:#65eaff;
+ font-size:32px;
+ text-shadow:0 0 25px #00bfff;
+}
+h2,h3{color:#65eaff}
+p{line-height:1.6}
+.gold{color:#ffd477}
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:15px;
+}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+}
+button,a.btn{
+ border:1px solid #35cfff66;
+ background:#0c2039;
+ color:#eaffff;
+ padding:14px;
+ border-radius:14px;
+ cursor:pointer;
+ font-size:15px;
+ text-decoration:none;
+ display:inline-block;
+ margin:3px;
+}
+button:hover,a.btn:hover{
+ background:#174465;
+ box-shadow:0 0 18px #00cfff44;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+.tile{
+ min-height:125px;
+ background:linear-gradient(145deg,#101e39,#080e20);
+ border:1px solid #56dfff44;
+ border-radius:18px;
+ padding:18px 10px;
+ text-align:center;
+ cursor:pointer;
+}
+.tile:hover{
+ border-color:#65eaff;
+ box-shadow:0 0 25px #00bfff33;
+}
+.emoji{
+ display:block;
+ font-size:38px;
+ margin-bottom:12px;
+}
+.panel{
+ background:#0a1428ed;
+ border:1px solid #65eaff44;
+ padding:18px;
+ border-radius:20px;
+ margin:20px 0;
+}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border:1px solid #365a79;
+ border-radius:12px;
+ background:#060e20;
+ color:white;
+ font-size:16px;
+}
+textarea{min-height:160px}
+section[hidden]{display:none}
+.result{
+ padding:15px;
+ border-bottom:1px solid #29435c;
+ overflow-wrap:anywhere;
+}
+.result a{color:#65eaff}
+small{color:#9eb5ce}
+.orbit{
+ width:150px;
+ height:150px;
+ margin:25px auto;
+ border:1px solid #65eaff;
+ border-radius:50%;
+ position:relative;
+ box-shadow:0 0 30px #00bfff44;
+ animation:spin 6s linear infinite;
+}
+.orbit:before{
+ content:"";
+ position:absolute;
+ inset:48px;
+ background:#65eaff;
+ border-radius:50%;
+ box-shadow:0 0 30px #00bfff;
+}
+.orbit:after{
+ content:"";
+ position:absolute;
+ width:18px;
+ height:18px;
+ top:0;
+ left:65px;
+ border-radius:50%;
+ background:#ffd477;
+ box-shadow:0 0 18px gold;
+}
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+.bar{
+ height:22px;
+ border-radius:10px;
+ background:#17334c;
+ overflow:hidden;
+ margin:10px 0;
+}
+.fill{
+ height:100%;
+ background:linear-gradient(90deg,#0088ff,#65eaff);
+ transition:width .2s;
+}
+.slide{
+ aspect-ratio:16/9;
+ border:1px solid #65eaff;
+ border-radius:15px;
+ padding:25px;
+ margin:15px 0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ overflow-wrap:anywhere;
+}
+footer{
+ text-align:center;
+ padding:30px 12px;
+ color:#9eb5ce;
+}
+#aiResult{
+ white-space:pre-wrap;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+@media print{
+ body{background:white;color:black}
+ body *{visibility:hidden}
+ #pptPreview,#pptPreview *{visibility:visible}
+ #pptPreview{position:absolute;left:0;top:0;width:100%}
+ .slide{
+  break-after:page;
+  page-break-after:always;
+  color:white;
+  print-color-adjust:exact;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+<div class="gold">ARTIFICIAL INTELLIGENCE • 2076</div>
+<div class="orbit"></div>
+<h1>MUZAFFAR AI</h1>
+<h2>SCIENCE 2076 & GLOBAL LIBRARY</h2>
+<p>ILM-FAN • KUTUBXONA • TAQDIMOTLAR</p>
+
+<nav>
+<a class="btn" href="./index.html">🏠 Bosh sahifa</a>
+<button onclick="show('science')">🔬 Ilm-fan</button>
+<button onclick="show('library')">📚 Kutubxona</button>
+<button onclick="show('presentation')">📊 Taqdimotlar</button>
+</nav>
+</header>
+
+<main>
+
+<section id="science">
+
+<h2>🔬 Zamonaviy ilm-fan markazi</h2>
+<div class="grid" id="scienceGrid"></div>
+
+<div class="panel" id="scienceInfo">
+Ilmiy yo‘nalishni tanlang.
+</div>
+
+<div class="panel">
+<h2>⚛️ Kvant simulyatsiyasi</h2>
+<p>Bitta kubitning o‘lchash ehtimolini kuzating.</p>
+
+<label for="angle">Holat burchagi</label>
+<input type="range" id="angle" min="0" max="180"
+value="90" oninput="quantum()">
+
+<p id="angleText"></p>
+
+<div id="zeroText"></div>
+<div class="bar">
+<div class="fill" id="zeroBar"></div>
+</div>
+
+<div id="oneText"></div>
+<div class="bar">
+<div class="fill" id="oneBar"></div>
+</div>
+
+<button onclick="measure()">Kubitni o‘lchash</button>
+<p id="measurement"></p>
+
+<small>Matematik simulyatsiya. Haqiqiy kvant kompyuteri emas.</small>
+</div>
+
+<div class="panel">
+<h2>🤖 Sun’iy intellekt olimi</h2>
+<textarea id="aiQuestion" placeholder="Ilmiy savolingizni yozing..."></textarea>
+
+<button onclick="askScience()">AI yordamida tushuntirish</button>
+<button onclick="readText('aiResult')">🔊 Tinglash</button>
+<button onclick="stopSpeech()">⏹ To‘xtatish</button>
+
+<div id="aiResult"></div>
+</div>
+
+<div class="panel">
+<h2>🌐 Xalqaro ilmiy markazlar</h2>
+<nav>
+<a class="btn" href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA</a>
+<a class="btn" href="https://home.cern/" target="_blank" rel="noopener">CERN</a>
+<a class="btn" href="https://www.iter.org/" target="_blank" rel="noopener">ITER</a>
+<a class="btn" href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a>
+<a class="btn" href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>
+<a class="btn" href="https://science.nasa.gov/" target="_blank" rel="noopener">NASA Science</a>
+</nav>
+</div>
+
+</section>
+
+<section id="library" hidden>
+
+<h2>📚 O‘zbekcha jahon kutubxonasi</h2>
+<p>Adabiyot yo‘nalishini tanlang.</p>
+
+<div class="grid" id="libraryGrid"></div>
+
+<div class="panel">
+<h2>🔍 Aqlli kitob qidiruvi</h2>
+
+<input id="bookQuery" placeholder="Kitob nomi yoki muallifi">
+
+<button onclick="searchBooks()">Kitob qidirish</button>
+
+<p id="bookStatus"></p>
+<div id="bookResults"></div>
+
+<small>Faqat o‘zbek tili sifatida belgilangan natijalar chiqariladi. Katalog ma’lumotlarida xatolar bo‘lishi mumkin.</small>
+</div>
+
+<div class="panel">
+<h2>📖 Kitob o‘qish va tinglash</h2>
+
+<textarea id="readingText" placeholder="O‘qish uchun ruxsat etilgan kitob matnini kiriting"></textarea>
+
+<button onclick="readText('readingText')">🔊 Ovozli o‘qish</button>
+<button onclick="stopSpeech()">⏹ To‘xtatish</button>
+<button onclick="downloadText()">📥 TXT yuklab olish</button>
+
+<p id="speechStatus"></p>
+</div>
+
+<div class="panel">
+<h2>🌍 Elektron kutubxona manbalari</h2>
+
+<nav>
+<a class="btn" href="https://ziyouz.com/" target="_blank" rel="noopener">Ziyouz</a>
+<a class="btn" href="https://natlib.uz/" target="_blank" rel="noopener">Milliy kutubxona</a>
+<a class="btn" href="https://kitob.uz/" target="_blank" rel="noopener">Kitob.uz</a>
+<a class="btn" href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a>
+<a class="btn" href="https://doabooks.org/" target="_blank" rel="noopener">DOAB</a>
+<a class="btn" href="https://openstax.org/" target="_blank" rel="noopener">OpenStax</a>
+</nav>
+
+<p>O‘zbekcha kitoblarni qidiring. Tashqi kutubxonalarda boshqa tillardagi va boshqa mavzudagi kitoblar ham bo‘lishi mumkin.</p>
+
+<small>Mualliflik huquqi bilan himoyalangan kitoblar ruxsatsiz tarqatilmaydi.</small>
+</div>
+
+</section>
+
+<section id="presentation" hidden>
+
+<h2>📊 MUZAFFAR AI — PRESENTATION STUDIO</h2>
+
+<div class="panel">
+
+<label>Taqdimot mavzusi</label>
+<input id="pptTitle" placeholder="Masalan: Kelajak texnologiyalari">
+
+<label>Muallif</label>
+<input id="pptAuthor" placeholder="Muallif ismi">
+
+<label>Slaydlar soni</label>
+<select id="slideCount">
+<option value="5">5 ta</option>
+<option value="8">8 ta</option>
+<option value="10">10 ta</option>
+<option value="15">15 ta</option>
+<option value="20">20 ta</option>
+</select>
+
+<button onclick="generateSlides()">🤖 AI orqali mazmun yaratish</button>
+
+<label>Slaydlar mazmuni</label>
+<textarea id="pptContent" placeholder="Har bir slayd mazmunini alohida qatordan yozing"></textarea>
+
+<label>Dizayn</label>
+<select id="pptTheme">
+<option value="030611">2076 — Kosmik</option>
+<option value="102B46">Ilmiy — Moviy</option>
+<option value="12372A">Tabiat — Yashil</option>
+<option value="301B46">Kvant — Binafsha</option>
+</select>
+
+<button onclick="previewPpt()">👁 Ko‘rib chiqish</button>
+<button onclick="makePpt()">📥 PowerPoint yuklash</button>
+<button onclick="printPpt()">📄 PDF / Chop etish</button>
+<button onclick="readText('pptContent')">🔊 Tinglash</button>
+<button onclick="stopSpeech()">⏹ To‘xtatish</button>
+
+<p id="pptStatus"></p>
+<div id="pptPreview"></div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<h3 class="gold">MUZAFFAR AI — SCIENCE 2076</h3>
+<p>Bugunning aqli, kelajakning imkoniyati!</p>
+<p>Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</p>
+</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+const API="https://muzaffar-al-3.onrender.com";
+
+function show(id){
+ ["science","library","presentation"].forEach(s=>{
+  $(s).hidden=s!==id;
+ });
+}
+
+const sciences=[
+ ["⚛️","Kvant texnologiyalari",
+ "Kubitlar, superpozitsiya va kvant hisoblash.",
+ "https://quantum.ibm.com/"],
+
+ ["☀️","Termoyadro energetikasi",
+ "Plazma va boshqariladigan termoyadro sintezi tadqiqotlari.",
+ "https://www.iter.org/"],
+
+ ["🔬","Nanotexnologiyalar",
+ "Atomlar, molekulalar va nanomateriallar.",
+ "https://www.nano.gov/"],
+
+ ["🧠","Neyrotexnologiyalar",
+ "Miya faoliyati va miya-kompyuter interfeyslari.",
+ "https://braininitiative.nih.gov/"],
+
+ ["⚡","Zarrachalar fizikasi",
+ "Elementar zarrachalar va fundamental fizika.",
+ "https://home.cern/"],
+
+ ["🌍","Yerning raqamli egizagi",
+ "Iqlim va sayyoramizning raqamli modellari.",
+ "https://destination-earth.eu/"],
+
+ ["🤖","Sun’iy intellekt olimi",
+ "Ilmiy savollar, maqolalar va gipotezalar tahlili.",
+ "https://arxiv.org/"],
+
+ ["🌌","Fazo-vaqt laboratoriyasi",
+ "Qora tuynuklar, gravitatsiya va nisbiylik nazariyasi.",
+ "https://science.nasa.gov/"]
+];
+
+const categories=[
+ ["💭","Falsafa"],
+ ["🧠","Psixologiya"],
+ ["🧚","Ertaklar"],
+ ["📖","Hikoyalar"],
+ ["📕","Romanlar"],
+ ["✍️","She’rlar va dostonlar"],
+ ["🌍","Jahon adabiyoti"],
+ ["🇺🇿","O‘zbek adabiyoti"],
+ ["🏛️","Tarix"],
+ ["🗺️","Geografiya"],
+ ["🚀","Ilmiy fantastika"],
+ ["🧭","Sarguzashtlar"],
+ ["🧸","Bolalar adabiyoti"],
+ ["🏥","Tibbiyot"],
+ ["🔬","Ilm-fan va texnologiyalar"],
+ ["💼","Biznes va iqtisodiyot"],
+ ["🏆","Shaxsiy rivojlanish"],
+ ["🏫","Maktab darsliklari"],
+ ["🎓","Universitet darsliklari"],
+ ["📚","Ensiklopediyalar va lug‘atlar"]
+];
+
+function tile(icon,name,action){
+ const b=document.createElement("button");
+ b.className="tile";
+
+ const e=document.createElement("span");
+ e.className="emoji";
+ e.textContent=icon;
+
+ const t=document.createElement("strong");
+ t.textContent=name;
+
+ b.append(e,t);
+ b.onclick=action;
+ return b;
+}
+
+sciences.forEach(s=>{
+ $("scienceGrid").appendChild(tile(s[0],s[1],()=>{
+  const box=$("scienceInfo");
+  box.replaceChildren();
+
+  const h=document.createElement("h2");
+  h.textContent=s[0]+" "+s[1];
+
+  const p=document.createElement("p");
+  p.textContent=s[2];
+
+  const a=document.createElement("a");
+  a.className="btn";
+  a.href=s[3];
+  a.target="_blank";
+  a.rel="noopener";
+  a.textContent="Rasmiy ilmiy manba";
+
+  const b=document.createElement("button");
+  b.textContent="AI yordamida o‘rganish";
+  b.onclick=()=>{
+   $("aiQuestion").value=s[1]+" haqida o‘zbek tilida tushuntiring.";
+   $("aiQuestion").scrollIntoView({behavior:"smooth"});
+  };
+
+  box.append(h,p,a,b);
+ }));
+});
+
+categories.forEach(c=>{
+ $("libraryGrid").appendChild(tile(c[0],c[1],()=>{
+  $("bookQuery").value=c[1];
+  $("bookQuery").scrollIntoView({behavior:"smooth"});
+  searchBooks();
+ }));
+});
+
+function quantum(){
+ const a=Number($("angle").value);
+ const p0=Math.cos(a*Math.PI/360)**2;
+ const p1=1-p0;
+
+ $("angleText").textContent="Burchak: "+a+"°";
+ $("zeroText").textContent="|0⟩ : "+(p0*100).toFixed(1)+"%";
+ $("oneText").textContent="|1⟩ : "+(p1*100).toFixed(1)+"%";
+
+ $("zeroBar").style.width=(p0*100)+"%";
+ $("oneBar").style.width=(p1*100)+"%";
+ return p0;
+}
+
+function measure(){
+ $("measurement").textContent=
+ "O‘lchash natijasi: "+(Math.random()<quantum()?"|0⟩":"|1⟩");
+}
+
+quantum();
+
+const excluded=
+ /din(iy)?\b|islom|islam|qur.?on|hadis|tafsir|bible|religion|religious|theology|christian|judaism|fiqh|shariat|қуръон|ислом|дин|ҳадис/i;
+
+async function searchBooks(){
+ const q=$("bookQuery").value.trim();
+ const out=$("bookResults");
+
+ out.replaceChildren();
+
+ if(!q){
+  $("bookStatus").textContent="Kitob nomini kiriting.";
+  return;
+ }
+
+ if(excluded.test(q)){
+  $("bookStatus").textContent="Bu mavzu katalogga kiritilmagan.";
+  return;
+ }
+
+ $("bookStatus").textContent="Kitoblar qidirilmoqda...";
+
+ try{
+  const params=new URLSearchParams({
+   q:q+" language:uzb",
+   fields:"key,title,author_name,language,subject,first_publish_year,public_scan_b",
+   limit:"40"
+  });
+
+  const res=await fetch(
+   "https://openlibrary.org/search.json?"+params
+  );
+
+  if(!res.ok)throw new Error("HTTP "+res.status);
+
+  const data=await res.json();
+
+  const books=(data.docs||[]).filter(b=>{
+   const langs=b.language||[];
+   const text=[
+    b.title,
+    ...(b.subject||[])
+   ].join(" ");
+
+   return langs.includes("uzb")&&!excluded.test(text);
+  });
+
+  $("bookStatus").textContent=
+   books.length+" ta mos katalog natijasi.";
+
+  if(!books.length){
+   $("bookStatus").textContent=
+    "Mos o‘zbekcha kitob topilmadi. Boshqa nom bilan qidiring yoki kutubxona manbalaridan foydalaning.";
+  }
+
+  books.forEach(book=>{
+   const card=document.createElement("div");
+   card.className="result";
+
+   const h=document.createElement("h3");
+   h.textContent=book.title||"Nomsiz kitob";
+
+   const p=document.createElement("p");
+   p.textContent=
+    "Muallif: "+(book.author_name||["Noma’lum"]).join(", ")+
+    " | Til: O‘zbekcha";
+
+   card.append(h,p);
+
+   if(/^\/works\/OL\d+W$/.test(book.key||"")){
+    const a=document.createElement("a");
+    a.className="btn";
+    a.href="https://openlibrary.org"+book.key;
+    a.target="_blank";
+    a.rel="noopener";
+    a.textContent="Kitob sahifasini ochish";
+    card.appendChild(a);
+   }
+
+   const note=document.createElement("p");
+   note.textContent=book.public_scan_b?
+    "Ochiq nusxa mavjud bo‘lishi mumkin. Manbada tekshiring.":
+    "Bepul yuklab olish mavjudligi tasdiqlanmagan.";
+
+   card.appendChild(note);
+   out.appendChild(card);
+  });
+
+ }catch(e){
+  $("bookStatus").textContent=
+   "Kutubxona serveriga ulanib bo‘lmadi: "+e.message;
+ }
+}
+
+async function aiChat(message){
+ const r=await fetch(API+"/chat",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   message:message,
+   voice:"female"
+  })
+ });
+
+ if(!r.ok)throw new Error("Server: "+r.status);
+
+ const d=await r.json();
+
+ const answer=d.reply||d.answer||d.response||d.text;
+
+ if(typeof answer!=="string"){
+  throw new Error("AI javob formati mos kelmadi.");
+ }
+
+ return answer;
+}
+
+async function askScience(){
+ const q=$("aiQuestion").value.trim();
+
+ if(!q)return;
+
+ $("aiResult").textContent="AI ilmiy javob tayyorlamoqda...";
+
+ try{
+  $("aiResult").textContent=await aiChat(
+   "O‘zbek tilida ilmiy va tushunarli javob ber. "+
+   "Tasdiqlangan ilmiy faktlar, gipotezalar va 2076-yil taxminlarini alohida belgilagin. Savol: "+q
+  );
+ }catch(e){
+  $("aiResult").textContent="Xatolik: "+e.message;
+ }
+}
+
+function readText(id){
+ const el=$(id);
+ const text=(el.value||el.textContent||"").trim();
+
+ if(!text)return;
+
+ if(!("speechSynthesis" in window)){
+  $("speechStatus").textContent=
+   "Brauzer ovozli o‘qishni qo‘llamaydi.";
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const voices=speechSynthesis.getVoices();
+ const uz=voices.find(v=>/^uz/i.test(v.lang));
+
+ if(!uz){
+  alert("Qurilmada o‘zbekcha ovoz topilmadi.");
+  return;
+ }
+
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="uz-UZ";
+ speech.voice=uz;
+ speech.rate=0.95;
+
+ speechSynthesis.speak(speech);
+}
+
+function stopSpeech(){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+}
+
+function downloadText(){
+ const text=$("readingText").value;
+
+ if(!text.trim())return;
+
+ const blob=new Blob([text],{
+  type:"text/plain;charset=utf-8"
+ });
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download="MUZAFFAR-AI-KITOB.txt";
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function generateSlides(){
+ const topic=$("pptTitle").value.trim();
+ const count=$("slideCount").value;
+
+ if(!topic){
+  $("pptStatus").textContent="Taqdimot mavzusini yozing.";
+  return;
+ }
+
+ $("pptStatus").textContent="AI taqdimot tayyorlamoqda...";
+
+ try{
+  const answer=await aiChat(
+   "O‘zbek tilida "+topic+" mavzusida "+
+   count+" ta mazmunli slayd matnini yarat. "+
+   "Har bir slaydni bitta alohida qatorda yoz. "+
+   "Har bir qator 30-45 so‘zdan oshmasin. "+
+   "Markdown ishlatma. Ilmiy faktlarni to‘qib chiqarma."
+  );
+
+  $("pptContent").value=answer;
+  $("pptStatus").textContent="Mazmun tayyor. Tekshirib chiqing.";
+  previewPpt();
+
+ }catch(e){
+  $("pptStatus").textContent="Xatolik: "+e.message;
+ }
+}
+
+function getSlides(){
+ return $("pptContent").value
+ .split(/\n+/)
+ .map(s=>s.trim())
+ .filter(Boolean);
+}
+
+function previewPpt(){
+ const title=$("pptTitle").value.trim()||"Taqdimot";
+ const author=$("pptAuthor").value.trim();
+ const color=$("pptTheme").value;
+ const out=$("pptPreview");
+
+ out.replaceChildren();
+
+ const slides=[
+  title+"\n"+author,
+  ...getSlides()
+ ];
+
+ slides.forEach((text,i)=>{
+  const div=document.createElement("div");
+  div.className="slide";
+  div.style.backgroundColor="#"+color;
+
+  const h=document.createElement("h3");
+  h.textContent=i===0?"MUZAFFAR AI":i+"-slayd";
+
+  const p=document.createElement("p");
+  p.style.whiteSpace="pre-wrap";
+  p.textContent=text;
+
+  div.append(h,p);
+  out.appendChild(div);
+ });
+}
+
+async function makePpt(){
+ const title=$("pptTitle").value.trim();
+ const author=$("pptAuthor").value.trim();
+ const color=$("pptTheme").value;
+ const content=getSlides();
+
+ if(!title||!content.length){
+  $("pptStatus").textContent="Mavzu va slayd mazmunini kiriting.";
+  return;
+ }
+
+ if(typeof PptxGenJS==="undefined"){
+  $("pptStatus").textContent="PowerPoint kutubxonasi yuklanmagan.";
+  return;
+ }
+
+ try{
+  const ppt=new PptxGenJS();
+  ppt.layout="LAYOUT_WIDE";
+  ppt.author=author||"MUZAFFAR AI";
+  ppt.subject=title;
+  ppt.title=title;
+
+  const first=ppt.addSlide();
+  first.background={color:color};
+
+  first.addText("MUZAFFAR AI — 2076",{
+   x:0.7,y:0.7,w:12,h:0.5,
+   fontSize:18,color:"65EAFF"
+  });
+
+  first.addText(title,{
+   x:0.8,y:2,w:11.7,h:2,
+   fontSize:36,bold:true,color:"FFFFFF",
+   fit:"shrink",align:"center"
+  });
+
+  first.addText(author,{
+   x:1,y:5,w:11,h:0.6,
+   fontSize:20,color:"FFD477",align:"center"
+  });
+
+  content.forEach((text,i)=>{
+   const slide=ppt.addSlide();
+   slide.background={color:color};
+
+   slide.addText(title,{
+    x:0.6,y:0.5,w:12,h:0.8,
+    fontSize:24,bold:true,color:"65EAFF",
+    fit:"shrink"
+   });
+
+   slide.addText(text,{
+    x:0.9,y:1.6,w:11.5,h:4.8,
+    fontSize:26,color:"FFFFFF",
+    fit:"shrink",valign:"mid"
+   });
+
+   slide.addText("MUZAFFAR AI  |  "+(i+1),{
+    x:0.7,y:6.8,w:12,h:0.3,
+    fontSize:12,color:"FFD477"
+   });
+  });
+
+  const safe=title.replace(/[^\p{L}\p{N} _-]/gu,"").slice(0,80);
+
+  await ppt.writeFile({
+   fileName:(safe||"MUZAFFAR-AI")+".pptx"
+  });
+
+  $("pptStatus").textContent="PowerPoint fayli tayyor.";
+
+ }catch(e){
+  $("pptStatus").textContent="PowerPoint xatosi: "+e.message;
+ }
+}
+
+function printPpt(){
+ previewPpt();
+ window.print();
+}
+
+const canvas=$("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+ stars=Array.from({length:130},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.8+0.2,
+  speed:Math.random()*0.4+0.1
+ }));
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ stars.forEach(s=>{
+  ctx.fillStyle="#a9eaff";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+
+  s.y+=s.speed;
+
+  if(s.y>canvas.height){
+   s.y=0;
+   s.x=Math.random()*canvas.width;
+  }
+ });
+
+ requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize",resize);
+resize();
+animate();
+
+</script>
+</body>
+</html>
