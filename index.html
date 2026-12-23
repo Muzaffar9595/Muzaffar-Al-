@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI 16.4 — Science 2076 Edition</title>
+<title>MUZAFFAR AI 16.5 — Ultimate Future Edition</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#030611;--cyan:#65eaff;--gold:#ffda91;--line:#294362;--muted:#9fb3cf;--white:#f3f8ff}
@@ -18,8 +18,7 @@ button:disabled{opacity:.5;cursor:wait}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#030611ed;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900}
 .brand small{display:block;font-size:9px;color:var(--cyan);letter-spacing:2px;margin-top:5px}
-.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#091224;background:linear-gradient(135deg,#9e7432,#fff3c4,#64eaff);box-shadow:0 0 30px #64eaff55;animation:rotate 5s ease-in-out infinite}
-@keyframes rotate{50%{transform:perspective(300px) rotateY(25deg)}}
+.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#091224;background:linear-gradient(135deg,#9e7432,#fff3c4,#64eaff);box-shadow:0 0 30px #64eaff55}
 #status{font-size:10px;color:var(--muted)}
 main{max-width:1350px;margin:auto;padding:18px 14px}
 .hero{text-align:center;padding:25px 0}
@@ -106,7 +105,7 @@ a{color:var(--cyan)}
 <header>
 <div class="brand">
 <div class="logo">M</div>
-<div>MUZAFFAR AI<small>16.4 • SCIENCE • COSMIC • 2076</small></div>
+<div>MUZAFFAR AI<small>16.5 • ULTIMATE FUTURE • 2076</small></div>
 </div>
 <div id="status">Ulanmoqda...</div>
 </header>
@@ -170,7 +169,7 @@ a{color:var(--cyan)}
 <h2 class="section-heading">MUZAFFAR AI — 21 TA XIZMAT</h2>
 <div class="service-grid" id="services"></div>
 <footer>
-MUZAFFAR AI 16.4 — SCIENCE 2076 & LIVE COSMIC EDITION
+MUZAFFAR AI 16.5 — ULTIMATE FUTURE EDITION
 <div class="owner">Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</div>
 © 2026 MUZAFFAR AI
 </footer>
@@ -283,6 +282,22 @@ history.push({role:"user",content:message},{role:"assistant",content:answer});
 history=history.slice(-16);
 lastAnswer=answer;
 }
+
+/* MUZAFFAR AI LOYIHA SHAXSIYATI */
+function creatorAnswer(message){
+const q=message.toLowerCase().replace(/[ʻ’‘`]/g,"'");
+const asksCreator=
+(q.includes("seni kim yarat")||
+q.includes("kim yaratgan")||
+q.includes("yaratuvching kim")||
+q.includes("asosching kim")||
+q.includes("loyiha rahbari kim")||
+q.includes("muzaffar ai kimniki")||
+q.includes("muzaffar ai asoschisi"));
+if(!asksCreator)return null;
+return "Meni Muhammadiev Muzaffar Yuldoshivech yaratgan. U mening rahbarim va MUZAFFAR AI loyihasining asoschisi. Muhammadiev Muzaffar Yuldoshivech 1995-yil 5-mayda O‘zbekiston Respublikasi Surxondaryo viloyati Uzun tumanida tug‘ilgan.\n\nMUZAFFAR AI — Bugunning aqli, kelajakning imkoniyati!";
+}
+
 async function sendChat(){
 if(busy||recorder)return;
 const message=$("chatInput").value.trim();
@@ -294,10 +309,14 @@ addMessage(message,"user");
 loading(b,true,"...");
 result("chatStatus","AI javob tayyorlamoqda...");
 try{
+let answer=creatorAnswer(message);
+if(!answer){
 const d=await(await post("/chat",{message,language:"uz",mode:"assistant",history,voice:selected})).json();
 if(token!==session)return;
-const answer=d.answer||d.response||d.message;
+answer=d.answer||d.response||d.message;
 if(!answer)throw new Error("Server javobi bo‘sh");
+}
+if(token!==session)return;
 rememberChat(message,answer);
 addMessage(answer,"ai");
 result("chatStatus","");
@@ -466,7 +485,7 @@ function panel(title,desc,html){
 $("content").innerHTML=`<div class="panel"><h2>${title}</h2><div class="note">${desc}</div>${html}</div>`;
 }
 
-/* ALOHIDA XIZMAT SAHIFALARI */
+/* XIZMATLAR */
 function openService(id){
 if(busy||recorder){
 result("chatStatus","Avval joriy suhbatni tugating.");
@@ -477,22 +496,9 @@ $("assistantStage").scrollIntoView({behavior:"smooth"});
 $("chatInput").focus();
 return;
 }
-if(id==="robotics"){
-window.location.href="./robotics.html";
-return;
-}
-if(id==="future"){
-window.location.href="./future.html";
-return;
-}
-if(id==="science"){
-window.location.href="./science.html";
-return;
-}
-/* KOINOT 2.0 JONLI KUZATUV MARKAZI */
-if(id==="cosmic"){
-stopAudio();
-window.location.href="./cosmic.html";
+if(["robotics","future","science","cosmic"].includes(id)){
+const pages={robotics:"robotics.html",future:"future.html",science:"science.html",cosmic:"cosmic.html"};
+window.location.href="./"+pages[id];
 return;
 }
 const s=services.find(x=>x[0]===id);
@@ -504,7 +510,6 @@ $("screenTitle").textContent=s[1];
 $("screen").hidden=false;
 $("screen").scrollTop=0;
 document.body.style.overflow="hidden";
-
 if(id==="image")renderImage();
 else if(id==="pdf"||id==="docx")renderDocument(id);
 else if(id==="xlsx")renderExcel();
@@ -579,20 +584,14 @@ $("imagePreview").src=imageURL;
 $("imagePreview").hidden=false;
 result("imageResult","Rasm muvaffaqiyatli yaratildi.");
 const a=document.createElement("a");
-a.href=imageURL;
-a.download="muzaffar-ai-image.png";
-a.textContent="↓ Rasmni saqlash";
+a.href=imageURL;a.download="muzaffar-ai-image.png";a.textContent="↓ Rasmni saqlash";
 $("imageDownload").appendChild(a);
 }catch(e){if(token===session)result("imageResult",errorText(e));}
 finally{loading(b,false);}
 }
 function downloadBlob(blob,name){
 const url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;
-a.download=name;
-document.body.appendChild(a);
-a.click();
-a.remove();
+a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 
@@ -608,17 +607,11 @@ panel(type==="pdf"?"PDF STUDIO":"WORD STUDIO","Professional hujjatlar yaratish."
 async function createDocument(type){
 const content=$("docText").value.trim();
 if(!content)return result("docResult","Hujjat matnini kiriting.");
-const token=session,b=$("docBtn");
-loading(b,true);
+const token=session,b=$("docBtn");loading(b,true);
 try{
-const r=await post("/documents/"+type,{
-title:$("docTitle").value||"MUZAFFAR AI",
-content,author:$("docAuthor").value,include_logo_text:true
-});
-const blob=await r.blob();
-if(token!==session)return;
-downloadBlob(blob,"muzaffar-ai."+type);
-result("docResult","Hujjat tayyor.");
+const r=await post("/documents/"+type,{title:$("docTitle").value||"MUZAFFAR AI",content,author:$("docAuthor").value,include_logo_text:true});
+const blob=await r.blob();if(token!==session)return;
+downloadBlob(blob,"muzaffar-ai."+type);result("docResult","Hujjat tayyor.");
 }catch(e){if(token===session)result("docResult",errorText(e));}
 finally{loading(b,false);}
 }
@@ -635,19 +628,16 @@ const headers=$("excelHeaders").value.split(",").map(x=>x.trim()).filter(Boolean
 const raw=$("excelRows").value.trim();
 if(!headers.length||!raw)return result("excelResult","Ma’lumotlarni kiriting.");
 const rows=raw.split("\n").map(x=>x.split(",").map(v=>v.trim()));
-const token=session,b=$("excelBtn");
-loading(b,true);
+const token=session,b=$("excelBtn");loading(b,true);
 try{
 const r=await post("/documents/xlsx",{title:$("excelTitle").value||"MUZAFFAR AI",headers,rows,sheet_name:"Jadval"});
-const blob=await r.blob();
-if(token!==session)return;
-downloadBlob(blob,"muzaffar-ai.xlsx");
-result("excelResult","Excel fayli tayyor.");
+const blob=await r.blob();if(token!==session)return;
+downloadBlob(blob,"muzaffar-ai.xlsx");result("excelResult","Excel fayli tayyor.");
 }catch(e){if(token===session)result("excelResult",errorText(e));}
 finally{loading(b,false);}
 }
 
-/* OVOZ LABORATORIYASI */
+/* OVOZ */
 function renderVoice(){
 panel("OVOZ LABORATORIYASI","Matnni ovozga va ovozni matnga aylantiring.",
 `<select class="field" id="voiceType">
@@ -667,33 +657,27 @@ $("voiceType").value=voice;
 async function speakText(){
 const text=$("voiceText").value.trim();
 if(!text)return result("voiceResult","Matn kiriting.");
-const gender=$("voiceType").value,token=session,b=$("speakBtn");
-loading(b,true);
+const gender=$("voiceType").value,token=session,b=$("speakBtn");loading(b,true);
 try{
 const r=await post("/voice/speak",{text,voice:gender,rate:0});
-const blob=await r.blob();
-if(token!==session)return;
-await playBlob(blob,gender,"voiceAudio");
-result("voiceResult","Ovoz tayyor.");
+const blob=await r.blob();if(token!==session)return;
+await playBlob(blob,gender,"voiceAudio");result("voiceResult","Ovoz tayyor.");
 }catch(e){if(token===session)result("voiceResult",errorText(e));}
 finally{loading(b,false);}
 }
 async function transcribeFile(){
 const file=$("audioFile").files[0];
 if(!file)return result("voiceResult","Audio faylni tanlang.");
-const token=session,b=$("transcribeBtn");
-loading(b,true);
+const token=session,b=$("transcribeBtn");loading(b,true);
 try{
-const fd=new FormData();
-fd.append("file",file);
-fd.append("language","uz");
+const fd=new FormData();fd.append("file",file);fd.append("language","uz");
 const d=await(await api("/voice/transcribe",{method:"POST",body:fd})).json();
 if(token===session)result("voiceResult",d.text||JSON.stringify(d));
 }catch(e){if(token===session)result("voiceResult",errorText(e));}
 finally{loading(b,false);}
 }
 
-/* MAXSUS AI XIZMATLARI */
+/* MAXSUS XIZMATLAR */
 const labs=["robotics","cosmic","science","earth","future","fantasy"];
 function renderSpecial(id){
 const s=services.find(x=>x[0]===id);
@@ -705,8 +689,7 @@ panel(s[1].toUpperCase(),"Yo‘nalish bo‘yicha savol yoki topshiriq kiriting."
 async function runSpecial(id){
 const prompt=$("specialPrompt").value.trim();
 if(!prompt)return result("specialResult","Savol yozing.");
-const token=session,b=$("specialBtn");
-loading(b,true);
+const token=session,b=$("specialBtn");loading(b,true);
 try{
 const r=labs.includes(id)?await post("/labs/"+id,{prompt,language:"uz"}):
 await post("/chat",{message:prompt,mode:id,language:"uz",history:[],voice});
@@ -727,8 +710,7 @@ panel("MUZAFFAR AI VIDEO STUDIO","Film, multfilm, reklama va videolar uchun ssen
 async function createScript(){
 const prompt=$("scriptPrompt").value.trim();
 if(!prompt)return result("scriptResult","Video mavzusini kiriting.");
-const token=session,b=$("scriptBtn");
-loading(b,true);
+const token=session,b=$("scriptBtn");loading(b,true);
 try{
 const d=await(await post("/studio/script",{prompt,language:"uz"})).json();
 if(token===session)result("scriptResult",d.script||d.answer||JSON.stringify(d));
@@ -736,7 +718,7 @@ if(token===session)result("scriptResult",d.script||d.answer||JSON.stringify(d));
 finally{loading(b,false);}
 }
 
-/* WAN 2.2 VIDEO STUDIO */
+/* WAN 2.2 VIDEO */
 function renderVideo(){
 panel("MUZAFFAR AI — WAN 2.2 VIDEO STUDIO","Rasmingizni jonlantiring va MP4 video yarating. Maksimal 8 MB.",
 `<label class="note">1. Rasmni tanlang</label>
@@ -746,15 +728,11 @@ panel("MUZAFFAR AI — WAN 2.2 VIDEO STUDIO","Rasmingizni jonlantiring va MP4 vi
 <textarea class="field" id="videoPrompt" placeholder="Inson tabassum qiladi, boshini sekin buradi..."></textarea>
 <label class="note">3. Video davomiyligi</label>
 <select class="field" id="videoDuration">
-<option value="3.5">3,5 soniya</option>
-<option value="4">4 soniya</option>
-<option value="4.5">4,5 soniya</option>
+<option value="3.5">3,5 soniya</option><option value="4">4 soniya</option><option value="4.5">4,5 soniya</option>
 </select>
 <label class="note">4. Model qadamlari</label>
 <select class="field" id="videoSteps">
-<option value="6">6 — tezkor</option>
-<option value="8">8 — sifatliroq sinov</option>
-<option value="10">10 — ko‘proq hisoblash</option>
+<option value="6">6 — tezkor</option><option value="8">8 — sifatliroq sinov</option><option value="10">10 — ko‘proq hisoblash</option>
 </select>
 <button class="primary" id="videoBtn" onclick="generateVideo()" disabled>🎬 VIDEO YARATISH</button>
 <div class="result" id="videoResult">Rasm tanlang va harakat tavsifini yozing.</div>
@@ -763,16 +741,13 @@ panel("MUZAFFAR AI — WAN 2.2 VIDEO STUDIO","Rasmingizni jonlantiring va MP4 vi
 <div class="note">WAN 2.2 ovoz va lab harakatini mustaqil sinxronlashtirmaydi. GPU navbati bo‘lishi mumkin.</div>`);
 }
 function previewVideoImage(file){
-$("videoBtn").disabled=true;
-$("videoImagePreview").hidden=true;
+$("videoBtn").disabled=true;$("videoImagePreview").hidden=true;
 if(!file)return;
 if(!file.type.match(/^image\/(png|jpeg|webp)$/)){
-result("videoResult","Faqat PNG, JPG yoki WEBP rasm tanlang.");
-$("videoFile").value="";return;
+result("videoResult","Faqat PNG, JPG yoki WEBP rasm tanlang.");$("videoFile").value="";return;
 }
 if(file.size>8*1024*1024){
-result("videoResult","Rasm 8 MB dan kichik bo‘lishi kerak.");
-$("videoFile").value="";return;
+result("videoResult","Rasm 8 MB dan kichik bo‘lishi kerak.");$("videoFile").value="";return;
 }
 if(videoImageURL)URL.revokeObjectURL(videoImageURL);
 videoImageURL=URL.createObjectURL(file);
@@ -781,6 +756,90 @@ $("videoImagePreview").hidden=false;
 $("videoBtn").disabled=false;
 result("videoResult","Rasm tayyor. Endi harakat tavsifini yozing.");
 }
+
+/* JSON, SSE yoki oddiy matnli video javobini o‘qish */
+function findVideoURL(value){
+if(!value)return null;
+if(typeof value==="string"){
+if(/^https?:\/\//i.test(value))return value;
+if(value.endsWith(".mp4")||value.includes("/file="))return value.startsWith("/")?HF_VIDEO_BASE+value:value;
+return null;
+}
+if(Array.isArray(value)){
+for(const item of value){const found=findVideoURL(item);if(found)return found;}
+return null;
+}
+if(typeof value==="object"){
+for(const key of ["url","video_url","output_url","path","name"]){
+if(value[key]){
+const found=findVideoURL(value[key]);
+if(found)return found;
+}
+}
+for(const key of ["data","output","files","video","result"]){
+if(value[key]){
+const found=findVideoURL(value[key]);
+if(found)return found;
+}
+}
+}
+return null;
+}
+async function readVideoResponse(response){
+const type=(response.headers.get("content-type")||"").toLowerCase();
+if(type.includes("text/event-stream")){
+const reader=response.body.getReader(),decoder=new TextDecoder();
+let buffer="",lastData="";
+while(true){
+const part=await reader.read();
+if(part.done)break;
+buffer+=decoder.decode(part.value,{stream:true});
+const events=buffer.split(/\r?\n\r?\n/);
+buffer=events.pop()||"";
+for(const raw of events){
+let eventName="message",data=[];
+for(const line of raw.split(/\r?\n/)){
+if(line.startsWith("event:"))eventName=line.slice(6).trim();
+if(line.startsWith("data:"))data.push(line.slice(5).trim());
+}
+const joined=data.join("\n");
+if(!joined)continue;
+lastData=joined;
+let parsed;
+try{parsed=JSON.parse(joined);}catch(e){parsed=joined;}
+if(eventName==="error")throw new Error(typeof parsed==="string"?parsed:(parsed.message||parsed.error||JSON.stringify(parsed)));
+const url=findVideoURL(parsed);
+if(url)return url;
+}
+}
+let parsed;
+try{parsed=JSON.parse(lastData);}catch(e){parsed=lastData;}
+const url=findVideoURL(parsed);
+if(url)return url;
+throw new Error("Video server yakuniy MP4 manzilini yubormadi.");
+}
+if(type.includes("application/json")||type.includes("text/json")){
+const data=await response.json();
+if(data.success===false||data.error)throw new Error(data.error||data.message||"Video yaratilmadi.");
+const url=findVideoURL(data);
+if(url)return url;
+throw new Error(data.message||"JSON javobida video manzili topilmadi.");
+}
+if(type.startsWith("video/")){
+const blob=await response.blob();
+return URL.createObjectURL(blob);
+}
+const text=await response.text();
+try{
+const data=JSON.parse(text);
+const url=findVideoURL(data);
+if(url)return url;
+throw new Error(data.error||data.message||"Server javobida video topilmadi.");
+}catch(e){
+if(e instanceof SyntaxError)throw new Error("Serverdan tushunarsiz javob keldi: "+text.slice(0,180));
+throw e;
+}
+}
 async function generateVideo(){
 const file=$("videoFile").files[0],prompt=$("videoPrompt").value.trim();
 if(!file)return result("videoResult","Avval rasm tanlang.");
@@ -788,100 +847,43 @@ if(!prompt)return result("videoResult","Harakat tavsifini yozing.");
 if(file.size>8*1024*1024)return result("videoResult","Rasm hajmi 8 MB dan oshmasin.");
 const token=session,b=$("videoBtn");
 loading(b,true,"Video yaratilmoqda...");
-$("videoOutput").hidden=true;
-$("videoDownload").innerHTML="";
-result("videoResult","Video so‘rovi yuborilmoqda. GPU navbatini kuting.");
+$("videoOutput").hidden=true;$("videoDownload").innerHTML="";
+result("videoResult","Video so‘rovi yuborilmoqda. Iltimos, kuting...");
 try{
+/* Worker endpointi multipart FormData qabul qilishi kerak. */
 const form=new FormData();
 form.append("image",file,file.name);
+form.append("prompt",prompt);
+form.append("duration_seconds",String(Number($("videoDuration").value)));
+form.append("steps",String(Number($("videoSteps").value)));
 form.append("params",JSON.stringify({
-prompt,duration_seconds:Number($("videoDuration").value),
+prompt,
+duration_seconds:Number($("videoDuration").value),
 steps:Number($("videoSteps").value)
 }));
 const response=await fetch(VIDEO_WORKER+"/generate",{method:"POST",body:form});
-if(!response.ok||!response.body){
+if(!response.ok){
 let message="Video server xatosi: "+response.status;
 try{
 const data=await response.json();
-if(data.error)message=data.error;
+message=data.error||data.message||data.detail||message;
 }catch(e){}
 throw new Error(message);
 }
-const videoURL=await consumeVideoSSE(response.body);
+const videoURL=await readVideoResponse(response);
 if(token!==session)return;
 $("videoOutput").src=videoURL;
 $("videoOutput").hidden=false;
 const link=document.createElement("a");
-link.href=videoURL;
-link.target="_blank";
-link.rel="noopener";
+link.href=videoURL;link.target="_blank";link.rel="noopener";
 link.download="muzaffar-ai-video.mp4";
 link.textContent="⬇ MP4 VIDEONI YUKLAB OLISH";
-link.style.display="block";
-link.style.padding="15px";
-link.style.textAlign="center";
+link.style.display="block";link.style.padding="15px";link.style.textAlign="center";
 $("videoDownload").appendChild(link);
-result("videoResult","Video tayyor!");
+result("videoResult","Video tayyor! Uni tomosha qilishingiz yoki yuklab olishingiz mumkin.");
 }catch(e){
 if(token===session)result("videoResult","Video yaratishda xatolik: "+e.message);
 }finally{if(token===session)loading(b,false);}
-}
-async function consumeVideoSSE(stream){
-const reader=stream.getReader(),decoder=new TextDecoder();
-let buffer="";
-while(true){
-const {value,done}=await reader.read();
-if(done)break;
-buffer+=decoder.decode(value,{stream:true});
-const events=buffer.split(/\r?\n\r?\n/);
-buffer=events.pop()||"";
-for(const raw of events){
-const event=parseVideoSSEEvent(raw);
-if(!event)continue;
-if(event.name==="complete"){
-let data;
-try{data=JSON.parse(event.data);}
-catch(e){throw new Error("Video natijasini o‘qib bo‘lmadi.");}
-const first=Array.isArray(data)?data[0]:null;
-const url=extractVideoURL(first);
-if(!url)throw new Error("MP4 manzili topilmadi.");
-return url;
-}
-if(event.name==="error"){
-let message=event.data;
-try{
-const parsed=JSON.parse(event.data);
-if(parsed.message)message=parsed.message;
-}catch(e){}
-throw new Error(message||"Wan 2.2 serverida xatolik.");
-}
-}
-}
-throw new Error("Video tugamasdan server aloqasi uzildi.");
-}
-function parseVideoSSEEvent(raw){
-let name="message";
-const dataLines=[];
-for(const line of raw.split(/\r?\n/)){
-if(line.startsWith("event:"))name=line.slice(6).trim();
-else if(line.startsWith("data:"))dataLines.push(line.slice(5).trim());
-}
-return dataLines.length?{name,data:dataLines.join("\n")}:null;
-}
-function extractVideoURL(file){
-if(!file)return null;
-if(typeof file==="string"){
-if(file.startsWith("http"))return file;
-return HF_VIDEO_BASE+"/gradio_api/file="+file;
-}
-if(typeof file==="object"){
-if(file.url)return file.url;
-if(file.path){
-if(file.path.startsWith("http"))return file.path;
-return HF_VIDEO_BASE+"/gradio_api/file="+file.path;
-}
-}
-return null;
 }
 
 /* SUN’IY YO‘LDOSH MARKAZI */
@@ -903,7 +905,7 @@ panel("MUZAFFAR AI — SUN’IY YO‘LDOSH MARKAZI",
 <a href="https://www.esa.int/Applications/Observing_the_Earth" target="_blank" rel="noopener">ESA — Yer kuzatuvi</a>
 </div>
 <div class="note" style="margin-top:12px">
-Xarita sun’iy yo‘ldoshdan olingan tasvirlarni ko‘rsatadi. Bu real vaqt videosi yoki sun’iy yo‘ldoshni boshqarish xizmati emas. ISS koordinatalari internet manbasidan olinadi.
+Xarita sun’iy yo‘ldoshdan olingan tasvirlarni ko‘rsatadi. Bu real vaqt videosi yoki sun’iy yo‘ldoshni boshqarish xizmati emas.
 </div>`);
 loadSatelliteMap();
 }
@@ -911,26 +913,20 @@ function loadLeaflet(){
 return new Promise((resolve,reject)=>{
 if(window.L){resolve();return;}
 if(!document.getElementById("leafletCSS")){
-const css=document.createElement("link");
-css.id="leafletCSS";
-css.rel="stylesheet";
-css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-document.head.appendChild(css);
+const css=document.createElement("link");css.id="leafletCSS";css.rel="stylesheet";
+css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
 }
 const existing=document.getElementById("leafletJS");
 if(existing){
+if(window.L){resolve();return;}
 existing.addEventListener("load",resolve,{once:true});
 existing.addEventListener("error",()=>reject(new Error("Xarita kutubxonasi yuklanmadi.")),{once:true});
 return;
 }
-const script=document.createElement("script");
-script.id="leafletJS";
+const script=document.createElement("script");script.id="leafletJS";
 script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 script.onload=resolve;
-script.onerror=()=>{
-script.remove();
-reject(new Error("Xarita kutubxonasi yuklanmadi."));
-};
+script.onerror=()=>{script.remove();reject(new Error("Xarita kutubxonasi yuklanmadi."));};
 document.head.appendChild(script);
 });
 }
@@ -940,119 +936,58 @@ try{
 await loadLeaflet();
 if(token!==session||activeService!=="satellite"||!$("satelliteMap"))return;
 satelliteMap=L.map("satelliteMap").setView([41.2995,69.2401],5);
-const imagery=L.tileLayer(
-"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-{maxZoom:18,attribution:"Tiles © Esri"}
-);
-const labels=L.tileLayer(
-"https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-{maxZoom:18,attribution:"Esri"}
-);
-const date=new Date(Date.now()-86400000).toISOString().slice(0,10);
-const nasa=L.tileLayer(
-"https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/"+date+"/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg",
-{maxZoom:9,opacity:.85,attribution:"NASA GIBS"}
-);
-imagery.addTo(satelliteMap);
-labels.addTo(satelliteMap);
-L.control.layers(
-{"Yer sun’iy yo‘ldosh tasviri":imagery},
-{"NASA kosmik tasviri":nasa,"Davlat va shahar nomlari":labels}
-).addTo(satelliteMap);
-issMarker=L.marker([0,0],{opacity:0}).addTo(satelliteMap)
-.bindPopup("🛰 Xalqaro kosmik stansiya (ISS)");
-satelliteMap.on("baselayerchange",()=>setTimeout(()=>{
-if(satelliteMap)satelliteMap.invalidateSize();
-},100));
-setTimeout(()=>{
-if(satelliteMap)satelliteMap.invalidateSize();
-},400);
+const imagery=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Tiles © Esri"});
+const labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri"});
+imagery.addTo(satelliteMap);labels.addTo(satelliteMap);
+L.control.layers({"Yer sun’iy yo‘ldosh tasviri":imagery},{"Davlat va shahar nomlari":labels}).addTo(satelliteMap);
+issMarker=L.marker([0,0],{opacity:0}).addTo(satelliteMap).bindPopup("🛰 Xalqaro kosmik stansiya (ISS)");
+setTimeout(()=>{if(satelliteMap)satelliteMap.invalidateSize();},400);
 await updateISS();
 if(token!==session)return;
-satelliteTimer=setInterval(()=>{
-if(activeService==="satellite"&&satelliteMap)updateISS();
-},10000);
-}catch(e){
-if(token===session)result("satelliteInfo","Xarita xatosi: "+e.message);
-}
+satelliteTimer=setInterval(()=>{if(activeService==="satellite"&&satelliteMap)updateISS();},10000);
+}catch(e){if(token===session)result("satelliteInfo","Xarita xatosi: "+e.message);}
 }
 async function updateISS(){
 if(activeService!=="satellite"||!satelliteMap||!issMarker)return;
-const token=session,b=$("issUpdateButton");
-if(b)b.disabled=true;
+const token=session,b=$("issUpdateButton");if(b)b.disabled=true;
 try{
 const response=await fetch("https://api.wheretheiss.at/v1/satellites/25544",{cache:"no-store"});
 if(!response.ok)throw new Error("ISS serveri javob bermadi: "+response.status);
-const d=await response.json();
-if(token!==session||!issMarker)return;
+const d=await response.json();if(token!==session||!issMarker)return;
 const lat=Number(d.latitude),lon=Number(d.longitude);
 if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error("Koordinatalar noto‘g‘ri.");
-issMarker.setLatLng([lat,lon]);
-issMarker.setOpacity(1);
-issMarker.setPopupContent(
-"🛰 Xalqaro kosmik stansiya (ISS)<br>"+
-"Kenglik: "+lat.toFixed(4)+"°<br>"+
-"Uzunlik: "+lon.toFixed(4)+"°"
-);
-const visibility=d.visibility==="daylight"?"Quyosh nuri ostida":d.visibility==="eclipsed"?"Yer soyasida":d.visibility||"Ma’lumot yo‘q";
-result("satelliteInfo",
-"🛰 ISS JOYLASHUVI\n"+
-"Kenglik: "+lat.toFixed(4)+"°\n"+
-"Uzunlik: "+lon.toFixed(4)+"°\n"+
-"Balandlik: "+Number(d.altitude).toFixed(2)+" km\n"+
-"Tezlik: "+Number(d.velocity).toFixed(2)+" km/soat\n"+
-"Ko‘rinishi: "+visibility+"\n"+
-"Yangilandi: "+new Date().toLocaleTimeString("uz-UZ")
-);
-}catch(e){
-if(token===session)result("satelliteInfo","ISS ma’lumotida xatolik: "+e.message);
-}finally{if(b)b.disabled=false;}
+issMarker.setLatLng([lat,lon]);issMarker.setOpacity(1);
+issMarker.setPopupContent("🛰 Xalqaro kosmik stansiya (ISS)<br>Kenglik: "+lat.toFixed(4)+"°<br>Uzunlik: "+lon.toFixed(4)+"°");
+result("satelliteInfo","🛰 ISS JOYLASHUVI\nKenglik: "+lat.toFixed(4)+"°\nUzunlik: "+lon.toFixed(4)+"°\nBalandlik: "+Number(d.altitude).toFixed(2)+" km\nTezlik: "+Number(d.velocity).toFixed(2)+" km/soat\nYangilandi: "+new Date().toLocaleTimeString("uz-UZ"));
+}catch(e){if(token===session)result("satelliteInfo","ISS ma’lumotida xatolik: "+e.message);}
+finally{if(b)b.disabled=false;}
 }
 function locateSatelliteUser(){
 if(!navigator.geolocation)return result("satelliteInfo","Geolokatsiya mavjud emas.");
 const token=session;
-navigator.geolocation.getCurrentPosition(
-position=>{
+navigator.geolocation.getCurrentPosition(position=>{
 if(token!==session||!satelliteMap)return;
 const lat=position.coords.latitude,lon=position.coords.longitude;
 satelliteMap.setView([lat,lon],10);
 if(satelliteUserMarker)satelliteMap.removeLayer(satelliteUserMarker);
-satelliteUserMarker=L.marker([lat,lon]).addTo(satelliteMap)
-.bindPopup("📍 Sizning joylashuvingiz").openPopup();
+satelliteUserMarker=L.marker([lat,lon]).addTo(satelliteMap).bindPopup("📍 Sizning joylashuvingiz").openPopup();
 result("satelliteInfo","Sizning joylashuvingiz xaritada ko‘rsatildi.\nKenglik: "+lat.toFixed(5)+"\nUzunlik: "+lon.toFixed(5));
-},
-error=>{
-if(token===session)result("satelliteInfo","Joylashuvni aniqlab bo‘lmadi: "+error.message);
-},
-{enableHighAccuracy:true,timeout:15000}
-);
+},error=>{if(token===session)result("satelliteInfo","Joylashuvni aniqlab bo‘lmadi: "+error.message);},{enableHighAccuracy:true,timeout:15000});
 }
-function showSatelliteHome(){
-if(satelliteMap)satelliteMap.setView([41.2995,69.2401],5);
-}
+function showSatelliteHome(){if(satelliteMap)satelliteMap.setView([41.2995,69.2401],5);}
 
-/* HARAKATLANUVCHI KOINOT FONI */
+/* KOINOT FONI */
 const canvas=$("universe"),ctx=canvas.getContext("2d");
 let stars=[];
 function resizeUniverse(){
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
-stars=Array.from({length:130},()=>({
-x:Math.random()*canvas.width,
-y:Math.random()*canvas.height,
-r:Math.random()*1.7+.2,
-speed:Math.random()*.35+.05,
-alpha:Math.random()*.8+.2
-}));
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+stars=Array.from({length:130},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.7+.2,speed:Math.random()*.35+.05,alpha:Math.random()*.8+.2}));
 }
 function animateUniverse(){
 ctx.clearRect(0,0,canvas.width,canvas.height);
 for(const s of stars){
-ctx.beginPath();
-ctx.fillStyle=`rgba(170,220,255,${s.alpha})`;
-ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-ctx.fill();
-s.y+=s.speed;
+ctx.beginPath();ctx.fillStyle=`rgba(170,220,255,${s.alpha})`;
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();s.y+=s.speed;
 if(s.y>canvas.height)s.y=0;
 }
 requestAnimationFrame(animateUniverse);
@@ -1065,8 +1000,7 @@ document.addEventListener("keydown",e=>{
 if(e.key==="Escape"&&!$("screen").hidden)closeService();
 });
 window.addEventListener("pagehide",()=>{
-cancelRecording();
-stopAudio();
+cancelRecording();stopAudio();
 if(satelliteTimer)clearInterval(satelliteTimer);
 });
 checkHealth();
