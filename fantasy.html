@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUZAFFAR AI — FANTASY WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#19244c,#030611 65%);
+ color:white;
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:45px 15px;
+}
+h1{
+ color:#67e8f9;
+ text-shadow:0 0 25px #00bfff;
+ font-size:32px;
+}
+header p{color:#a5b4fc}
+.back{
+ display:inline-block;
+ color:#67e8f9;
+ text-decoration:none;
+ padding:12px;
+}
+.controls{
+ padding:15px;
+ max-width:1200px;
+ margin:auto;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ margin-bottom:10px;
+ background:#111a32;
+ border:1px solid #334d78;
+ color:white;
+ border-radius:12px;
+ font-size:16px;
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:14px;
+ padding:15px;
+ max-width:1400px;
+ margin:auto;
+}
+.card{
+ background:#10182c;
+ border:1px solid #25365c;
+ border-radius:16px;
+ overflow:hidden;
+ cursor:pointer;
+}
+.card img{
+ width:100%;
+ aspect-ratio:4/3;
+ object-fit:cover;
+ display:block;
+ background:#18233e;
+}
+.card:hover{
+ border-color:#67e8f9;
+ box-shadow:0 0 18px #00bfff55;
+}
+.info{padding:12px;font-size:13px}
+.info small{color:#9baed1}
+#count{text-align:center;color:#67e8f9}
+#viewer{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000e;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ padding:15px;
+}
+#viewer img{
+ max-width:100%;
+ max-height:75vh;
+ object-fit:contain;
+ border-radius:12px;
+}
+button{
+ background:#123c68;
+ color:white;
+ border:1px solid #67e8f9;
+ border-radius:10px;
+ padding:12px 20px;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ padding:35px 15px;
+ color:#94a3b8;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← Bosh sahifa</a>
+
+<header>
+<div>ARTIFICIAL INTELLIGENCE • 2076</div>
+<h1>🌌 MUZAFFAR AI</h1>
+<h2>FANTASY WORLD</h2>
+<p>Kelajak va fantastika olamiga sayohat</p>
+<p>100 TA FANTASTIK TASVIR</p>
+</header>
+
+<div class="controls">
+<input id="search" placeholder="🔍 Fantastik rasmlarni qidirish...">
+<select id="category">
+<option value="all">Barcha kategoriyalar</option>
+</select>
+</div>
+
+<p id="count"></p>
+<div id="gallery" class="gallery"></div>
+
+<div id="viewer">
+<button onclick="closeViewer()">✕ Yopish</button>
+<p id="viewerTitle"></p>
+<img id="viewerImage" alt="Fantastik tasvir">
+</div>
+
+<footer>
+MUZAFFAR AI — FANTASY WORLD EDITION
+<br><br>
+Bugunning aqli, kelajakning imkoniyati!
+<br><br>
+Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech
+</footer>
+
+<script>
+const categories = [
+ ["Kelajak shaharlari","Futuristic city in 2076"],
+ ["Uchuvchi mashinalar","Futuristic flying cars"],
+ ["Robotlar","Advanced humanoid robots"],
+ ["Kosmik kemalar","Interstellar spaceship"],
+ ["Sirli sayyoralar","Mysterious alien planet"],
+ ["Suvosti shaharlari","Futuristic underwater city"],
+ ["Kelajak O‘zbekiston","Futuristic Uzbekistan in 2076"],
+ ["Mars koloniyalari","Human colony on Mars"],
+ ["Sehrli olamlar","Magical floating islands"],
+ ["Kelajak texnologiyalari","Futuristic holographic technology"]
+];
+
+const styles = [
+ "cinematic photorealistic",
+ "sunrise panoramic view",
+ "neon lights at night",
+ "ultra realistic science fiction",
+ "golden sunset",
+ "epic aerial view",
+ "blue futuristic atmosphere",
+ "advanced civilization",
+ "dramatic cinematic lighting",
+ "highly detailed concept art"
+];
+
+const images = [];
+const select = document.getElementById("category");
+
+categories.forEach(([name,prompt],c)=>{
+ const option=document.createElement("option");
+ option.value=name;
+ option.textContent=name;
+ select.appendChild(option);
+
+ styles.forEach((style,i)=>{
+  images.push({
+   id:c*10+i+1,
+   category:name,
+   title:name+" — "+(i+1),
+   prompt:prompt+", "+style
+  });
+ });
+});
+
+function imageUrl(item){
+ return "images/fantasy-"+item.id+".jpg";
+}
+
+function render(){
+ const gallery=document.getElementById("gallery");
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=select.value;
+
+ const filtered=images.filter(item=>
+  (category==="all"||item.category===category)
+  &&item.title.toLowerCase().includes(search)
+ );
+
+ gallery.replaceChildren();
+
+ document.getElementById("count").textContent=
+ filtered.length+" ta fantastik tasvir";
+
+ filtered.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const img=document.createElement("img");
+  img.src=imageUrl(item);
+  img.loading="lazy";
+  img.alt=item.title;
+
+  img.onerror=()=>{
+   img.onerror=null;
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+   <rect width="400" height="300" fill="#14213d"/>
+   <text x="200" y="135" fill="#67e8f9" font-size="25" text-anchor="middle">FANTASY ${item.id}</text>
+   <text x="200" y="175" fill="white" font-size="16" text-anchor="middle">Rasm kutilmoqda</text>
+   </svg>`;
+   img.src="data:image/svg+xml;charset=utf-8,"+
+   encodeURIComponent(svg);
+  };
+
+  const info=document.createElement("div");
+  info.className="info";
+  info.textContent=item.title;
+
+  card.append(img,info);
+  card.onclick=()=>{
+   document.getElementById("viewerImage").src=img.src;
+   document.getElementById("viewerTitle").textContent=item.title;
+   document.getElementById("viewer").style.display="flex";
+  };
+
+  gallery.appendChild(card);
+ });
+}
+
+function closeViewer(){
+ document.getElementById("viewer").style.display="none";
+}
+
+select.onchange=render;
+document.getElementById("search").oninput=render;
+render();
+</script>
+</body>
+</html>
