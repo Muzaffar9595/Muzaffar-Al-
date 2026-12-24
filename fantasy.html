@@ -5,19 +5,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#020817">
-<title>MUZAFFAR AI 4.0 — LIVE FUTURE UNIVERSE</title>
+<title>MUZAFFAR AI 4.1 — REAL FUTURE UNIVERSE</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#020817;color:#eafaff;font-family:Arial,sans-serif}
-header{text-align:center;padding:18px 12px;background:linear-gradient(120deg,#06152f,#123c65,#06152f);border-bottom:1px solid #168dff}
-header h1{color:#67e8f9;text-shadow:0 0 20px #00bfff}
+header{text-align:center;padding:20px 12px;background:linear-gradient(120deg,#06152f,#07527b,#06152f);border-bottom:1px solid #20caff}
+header h1{color:#67e8f9;text-shadow:0 0 22px #00bfff}
 header p{color:#a5b4fc;font-size:13px}
 .back{color:#67e8f9;text-decoration:none}
 .section{max-width:1450px;margin:auto;padding:15px}
-.heading{color:#67e8f9;font-size:20px;margin:18px 0 12px}
-#world{height:570px;position:relative;overflow:hidden;border:1px solid #168dff;border-radius:16px;background:#020817}
+.heading{color:#67e8f9;font-size:20px;margin:22px 0 12px}
+#world{height:590px;position:relative;overflow:hidden;border:1px solid #168dff;border-radius:16px;background:#020817}
 #world canvas{display:block;width:100%;height:100%}
-.overlay{position:absolute;top:12px;left:12px;background:#031329dd;padding:12px;border:1px solid #168dff;border-radius:12px;max-width:210px;font-size:12px;line-height:1.8;pointer-events:none}
+.overlay{position:absolute;top:12px;left:12px;background:#031329dd;padding:12px;border:1px solid #168dff;border-radius:12px;max-width:220px;font-size:12px;line-height:1.8;pointer-events:none}
 .overlay b{color:#67e8f9}
 .worldcontrols{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:5px}
 button{background:#0b3157;color:#eafaff;border:1px solid #27baff;border-radius:9px;padding:11px 13px;cursor:pointer}
@@ -26,10 +27,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
 .cities button{min-height:54px}
 input,select{width:100%;padding:13px;margin:5px 0 12px;background:#0a1931;color:white;border:1px solid #245487;border-radius:10px;font-size:15px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .card{background:#0b1930;border:1px solid #23456c;border-radius:12px;overflow:hidden;min-width:0}
 .card img{width:100%;aspect-ratio:4/3;display:block;object-fit:cover;background:#10294a}
-.card .info{padding:9px;font-size:12px}
+.card .info{padding:9px;font-size:12px;line-height:1.7}
 .card small{color:#80a8d1}
 .card button{width:calc(100% - 16px);margin:0 8px 9px;padding:9px}
 #count,#status{color:#67e8f9;text-align:center}
@@ -39,48 +40,47 @@ input,select{width:100%;padding:13px;margin:5px 0 12px;background:#0a1931;color:
 #viewer h3{color:#67e8f9;text-align:center}
 #status{padding:10px;min-height:25px}
 @media(max-width:600px){
- #world{height:490px}
+ #world{height:500px}
  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
  header h1{font-size:24px}
 }
 </style>
 
-<!-- Three.js uchun modul manzili tuzatildi -->
 <script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
- }
-}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
 </head>
+
 <body>
 
 <header>
 <a class="back" href="index.html">← MUZAFFAR AI bosh sahifasi</a>
 <p>ARTIFICIAL INTELLIGENCE • LIVE HUMAN FUTURE • 2076</p>
 <h1>🌌 MUZAFFAR AI</h1>
-<h2>FUTURE UNIVERSE 4.0</h2>
-<p>LIVE CITIES • WALKING ROBOTS • FLYING CARS • SPACE WORLDS</p>
+<h2>FUTURE UNIVERSE 4.1</h2>
+<p>REALISTIC CITIES • ADVANCED ROBOTS • FLYING CARS • SPACE WORLDS</p>
 </header>
 
 <div class="section">
-<h2 class="heading">🌆 JONLI 3D KELAJAK OLAMI</h2>
+
+<h2 class="heading">🌆 REALISTIK JONLI 3D KELAJAK OLAMI</h2>
+
 <div id="world">
- <div class="overlay">
-  <b id="cityTitle">NEO TOSHKENT 2076</b><br>
-  <span id="worldInfo">Jonli 3D simulyatsiya</span><br>
-  Transport: <span id="carState">FAOL</span><br>
-  Robotlar: <span id="robotState">FAOL</span><br>
-  <span id="clock">LIVE</span>
- </div>
- <div class="worldcontrols">
-  <button onclick="toggleDay()">☀️ / 🌙</button>
-  <button onclick="toggleMotion()" id="motionBtn">⏸ To‘xtatish</button>
-  <button onclick="toggleCars()">🚘 Transport</button>
-  <button onclick="toggleRobots()">🤖 Robotlar</button>
-  <button onclick="resetCamera()">🎯 Markaz</button>
- </div>
+<div class="overlay">
+<b id="cityTitle">NEO TOSHKENT 2076</b><br>
+<span id="worldInfo">Realistik 3D megapolis</span><br>
+Transport: <span id="carState">FAOL</span><br>
+Robotlar: <span id="robotState">FAOL</span><br>
+<span id="clock">LIVE</span>
+</div>
+
+<div class="worldcontrols">
+<button onclick="toggleDay()">☀️ / 🌙</button>
+<button onclick="toggleMotion()" id="motionBtn">⏸ To‘xtatish</button>
+<button onclick="toggleCars()">🚘 Transport</button>
+<button onclick="toggleRobots()">🤖 Robotlar</button>
+<button onclick="resetCamera()">🎯 Markaz</button>
+</div>
 </div>
 
 <h2 class="heading">🏙️ KELAJAK SHAHARLARI</h2>
@@ -88,18 +88,22 @@ input,select{width:100%;padding:13px;margin:5px 0 12px;background:#0a1931;color:
 
 <h2 class="heading">🚀 BOSHQA JONLI OLAMLAR</h2>
 <div class="cities" id="worldTypes"></div>
+
 <p id="status">● FUTURE UNIVERSE ONLINE</p>
 </div>
 
 <div class="section">
-<h2 class="heading">🖼️ 10 000 TA FANTASTIK TASVIR</h2>
+<h2 class="heading">🖼️ 10 000 TA FOTOREALISTIK FANTASTIK TASVIR</h2>
 <p style="color:#9db9d8;font-size:13px">
-10 000 ta katalog elementi. Tasvirlar tanlanganda internet orqali alohida yuklanadi.
+10 000 ta katalog elementi. Tasvirlar internetdagi rasm yaratish xizmati orqali yuklanadi.
 </p>
+
 <input id="search" placeholder="🔍 Shahar, robot, kosmos yoki tasvir nomini qidiring">
+
 <select id="category">
 <option value="all">Barcha kategoriyalar</option>
 </select>
+
 <p id="count">Katalog tayyorlanmoqda...</p>
 <div id="gallery" class="gallery"></div>
 <div id="pages"></div>
@@ -112,545 +116,1243 @@ input,select{width:100%;padding:13px;margin:5px 0 12px;background:#0a1931;color:
 </div>
 
 <footer style="text-align:center;padding:30px 12px;color:#91a6c5;font-size:12px">
-MUZAFFAR AI — FUTURE UNIVERSE 4.0<br><br>
+MUZAFFAR AI — FUTURE UNIVERSE 4.1<br><br>
 Bugunning aqli, kelajakning imkoniyati!<br><br>
 Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech
 </footer>
 
 <script type="module">
+
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
-/* 3D DUNYO */
+/* ==================================
+   1. THREE.JS REALISTIK 3D DUNYO
+================================== */
+
 const root=document.getElementById('world');
+
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x020817);
-scene.fog=new THREE.FogExp2(0x020817,.0028);
+scene.fog=new THREE.FogExp2(0x020817,.0015);
 
-const camera=new THREE.PerspectiveCamera(60,root.clientWidth/root.clientHeight,.1,2000);
-camera.position.set(100,85,130);
+const camera=new THREE.PerspectiveCamera(
+60,root.clientWidth/root.clientHeight,.1,3000
+);
+camera.position.set(135,105,160);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({
+antialias:true,
+powerPreference:'high-performance'
+});
+
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(root.clientWidth,root.clientHeight);
 renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+
 root.appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.maxPolarAngle=Math.PI/2.03;
-controls.minDistance=18;
-controls.maxDistance=330;
+controls.dampingFactor=.055;
+controls.maxPolarAngle=Math.PI/2.05;
+controls.minDistance=25;
+controls.maxDistance=500;
 
-scene.add(new THREE.HemisphereLight(0x9bdcff,0x172033,2.1));
+scene.add(new THREE.HemisphereLight(0xb8e7ff,0x172033,2));
+
 const sun=new THREE.DirectionalLight(0xffffff,3);
-sun.position.set(100,160,80);
+sun.position.set(150,220,100);
 sun.castShadow=true;
 scene.add(sun);
-const glow=new THREE.PointLight(0x008cff,4,450);
-glow.position.set(0,45,0);
-scene.add(glow);
 
-let cityType='neo',moving=true,carsOn=true,robotsOn=true,day=true;
-let worldObjects=[],cars=[],robots=[],animated=[],stars=null;
+const cityLight=new THREE.PointLight(0x008cff,5,600);
+cityLight.position.set(0,60,0);
+scene.add(cityLight);
 
-function material(color,emissive=0x000000){
- return new THREE.MeshStandardMaterial({
-  color,emissive,emissiveIntensity:1,metalness:.35,roughness:.45
- });
-}
+const cyanLight=new THREE.PointLight(0x00ffff,2,250);
+cyanLight.position.set(-100,25,-100);
+scene.add(cyanLight);
+
+let cityType='neo';
+let moving=true,carsOn=true,robotsOn=true,day=true;
+
+let worldObjects=[];
+let cars=[];
+let robots=[];
+let animated=[];
+let stars=null;
+let clock3D=new THREE.Clock();
+
 function add(obj){
- scene.add(obj);worldObjects.push(obj);return obj;
+scene.add(obj);
+worldObjects.push(obj);
+return obj;
 }
+
 function clearWorld(){
- worldObjects.forEach(o=>scene.remove(o));
- worldObjects=[];cars=[];robots=[];animated=[];stars=null;
+worldObjects.forEach(o=>{
+scene.remove(o);
+o.traverse?.(child=>{
+if(child.geometry)child.geometry.dispose();
+});
+});
+worldObjects=[];
+cars=[];
+robots=[];
+animated=[];
+stars=null;
 }
-function box(parent,w,h,d,color,x,y,z,emissive=0){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color,emissive));
- m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
- parent.add(m);return m;
+
+function mat(color,emissive=0,metalness=.35,roughness=.4){
+return new THREE.MeshStandardMaterial({
+color,
+emissive,
+emissiveIntensity:1,
+metalness,
+roughness
+});
 }
-function makeBuilding(x,z,h,w,d,color){
- const g=new THREE.Group();
- box(g,w,h,d,color,0,h/2,0);
- for(let y=5;y<h-3;y+=7){
-  for(const side of [-1,1]){
-   box(g,w*.7,.25,.12,0x29bfff,0,y,side*(d/2+.07),0x0077ff);
-  }
- }
- box(g,w*.35,2,d*.35,0x0a83bc,0,h+1,0,0x00cfff);
- g.position.set(x,0,z);add(g);
+
+function mesh(geometry,material,x,y,z,parent){
+const m=new THREE.Mesh(geometry,material);
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+parent.add(m);
+return m;
 }
-function makeCar(index){
- const g=new THREE.Group();
- box(g,7,1.4,3.5,0x1676a9,0,0,0,0x006eff);
- box(g,3.5,1.1,2.6,0x9cecff,0,1,0,0x0066ff);
- box(g,2,.25,.25,0x00ffff,-3.6,-.1,0,0x00ffff);
- box(g,2,.25,.25,0xffa52c,3.6,-.1,0,0xff8c00);
- const light=new THREE.PointLight(0x00cfff,2,18);
- g.add(light);
- g.userData={
-  angle:index*2.399,
-  radius:55+(index%4)*18,
-  height:17+(index%5)*8,
-  speed:.12+(index%4)*.025
- };
- add(g);cars.push(g);
+
+/* TURli SHAKLDAGI REALISTIK BINOLAR */
+
+function makeBuilding(x,z,h,index){
+
+const g=new THREE.Group();
+
+const colors=[
+0x123c60,0x164b70,0x183b58,
+0x245b78,0x172b4c,0x25617b
+];
+
+const color=colors[index%colors.length];
+const glass=mat(color,0x031326,.75,.22);
+const glowMat=mat(0x21caff,0x078bff,.6,.25);
+
+const w=12+(index%4)*2;
+const d=12+(index%3)*2;
+const type=index%6;
+
+if(type===0){
+/* Zamonaviy baland to‘rtburchak bino */
+mesh(new THREE.BoxGeometry(w,h,d),glass,0,h/2,0,g);
+
+mesh(
+new THREE.BoxGeometry(w*.72,3,d*.72),
+glowMat,0,h+1.5,0,g
+);
+
+mesh(
+new THREE.ConeGeometry(w*.42,12,4),
+glass,0,h+8,0,g
+);
+
+}else if(type===1){
+/* Silindrsimon osmono‘par bino */
+mesh(
+new THREE.CylinderGeometry(w*.32,w*.52,h,32),
+glass,0,h/2,0,g
+);
+
+mesh(
+new THREE.CylinderGeometry(w*.34,w*.34,2,32),
+glowMat,0,h,0,g
+);
+
+mesh(
+new THREE.ConeGeometry(w*.32,14,32),
+glass,0,h+7,0,g
+);
+
+}else if(type===2){
+/* Egri arxitekturali minora */
+mesh(
+new THREE.CylinderGeometry(w*.42,w*.62,h,32),
+glass,0,h/2,0,g
+);
+
+const tip=mesh(
+new THREE.ConeGeometry(w*.4,22,24),
+glass,0,h+11,0,g
+);
+tip.rotation.z=.12;
+
+}else if(type===3){
+/* Piramidasimon bino */
+mesh(
+new THREE.CylinderGeometry(1,w*.65,h,4),
+glass,0,h/2,0,g
+);
+
+mesh(
+new THREE.CylinderGeometry(0,w*.3,12,4),
+glowMat,0,h+6,0,g
+);
+
+}else if(type===4){
+/* Halqasimon futuristik minora */
+mesh(
+new THREE.CylinderGeometry(w*.42,w*.52,h,32),
+glass,0,h/2,0,g
+);
+
+for(let y=12;y<h;y+=18){
+const ring=mesh(
+new THREE.TorusGeometry(w*.49,1.1,8,40),
+glowMat,0,y,0,g
+);
+ring.rotation.x=Math.PI/2;
 }
+
+}else{
+/* Keng futuristik kompleks */
+mesh(
+new THREE.BoxGeometry(w,h,d),
+glass,0,h/2,0,g
+);
+
+mesh(
+new THREE.CylinderGeometry(w*.55,w*.7,12,32),
+glass,0,h+6,0,g
+);
+}
+
+/* Bino oynalari */
+const windowMat=mat(0x50dfff,0x168cff,.25,.25);
+
+for(let y=7;y<h-4;y+=8){
+for(let side of [-1,1]){
+const strip=mesh(
+new THREE.BoxGeometry(w*.72,.35,.13),
+windowMat,0,y,side*(d/2+.08),g
+);
+}
+}
+
+/* Tomdagi antenna */
+mesh(
+new THREE.CylinderGeometry(.18,.3,8,8),
+glowMat,0,h+12,0,g
+);
+
+g.position.set(x,0,z);
+g.rotation.y=(index%5)*.17;
+
+add(g);
+}
+
+/* UCHUVCHI AVTOMOBILLAR */
+
+function makeCar(i){
+
+const g=new THREE.Group();
+
+const bodyMat=mat(
+[0x0877b9,0x172b48,0x146f83,0x633c96][i%4],
+0x002c55,.8,.22
+);
+
+const glassMat=mat(0x9beeff,0x006baf,.65,.12);
+const lightMat=mat(0x00ffff,0x00ffff,.2,.2);
+
+mesh(
+new THREE.SphereGeometry(1,20,12),
+bodyMat,0,0,0,g
+).scale.set(4.8,.65,1.8);
+
+mesh(
+new THREE.SphereGeometry(1,20,12),
+glassMat,-.2,.75,0,g
+).scale.set(2.3,.8,1.35);
+
+for(const side of [-1,1]){
+const engine=mesh(
+new THREE.CylinderGeometry(.5,.8,2,16),
+lightMat,0,0,side*2.3,g
+);
+engine.rotation.x=Math.PI/2;
+
+const beam=mesh(
+new THREE.BoxGeometry(1.2,.2,.2),
+lightMat,4.3,.1,side*.8,g
+);
+}
+
+const front=mesh(
+new THREE.BoxGeometry(.2,.3,2.8),
+lightMat,4.5,.1,0,g
+);
+
+g.userData={
+angle:i*2.399,
+radius:65+(i%5)*18,
+height:22+(i%6)*8,
+speed:.12+(i%4)*.035
+};
+
+add(g);
+cars.push(g);
+}
+
+/* INSONSIMON ROBOTLAR */
+
 function makeRobot(x,z,index){
- const g=new THREE.Group();
- const blue=material(0x1688bb,0x003d88);
- const white=material(0xd4efff,0x153b70);
- const cyan=material(0x00ffff,0x00ffff);
- const torso=new THREE.Group();
- const body=new THREE.Mesh(new THREE.BoxGeometry(2.4,3.1,1.4),blue);
- body.position.y=5.1;torso.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(1.15,16,12),white);
- head.position.y=7.5;torso.add(head);
- for(const ex of [-.42,.42]){
-  const eye=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),cyan);
-  eye.position.set(ex,7.6,1);torso.add(eye);
- }
- g.add(torso);
- const limbs=[];
- for(const side of [-1,1]){
-  const arm=new THREE.Group();
-  box(arm,.65,2.3,.65,0xd4efff,0,-1,0);
-  arm.position.set(side*1.55,6,0);g.add(arm);
-  limbs.push({part:arm,type:'arm',side});
-  const leg=new THREE.Group();
-  box(leg,.75,2.3,.8,0x1688bb,0,-1,0);
-  leg.position.set(side*.7,3,0);g.add(leg);
-  limbs.push({part:leg,type:'leg',side});
- }
- g.position.set(x,0,z);
- g.userData={limbs,index,baseX:x,baseZ:z,phase:index*1.7};
- add(g);robots.push(g);
+
+const g=new THREE.Group();
+
+const silver=mat(0xc3dce9,0x23445a,.75,.3);
+const dark=mat(0x15344d,0x052a48,.8,.25);
+const eyeMat=mat(0x00ffff,0x00ffff,.2,.1);
+
+const torso=new THREE.Group();
+
+mesh(
+new THREE.CapsuleGeometry(.85,1.8,5,12),
+silver,0,5.3,0,torso
+);
+
+mesh(
+new THREE.BoxGeometry(1.6,.6,.4),
+dark,0,5.5,.8,torso
+);
+
+mesh(
+new THREE.SphereGeometry(.95,24,16),
+silver,0,7.2,0,torso
+);
+
+for(const side of [-1,1]){
+mesh(
+new THREE.SphereGeometry(.17,12,10),
+eyeMat,side*.4,7.25,.8,torso
+);
 }
+
+g.add(torso);
+
+const limbs=[];
+
+for(const side of [-1,1]){
+
+const arm=new THREE.Group();
+
+mesh(
+new THREE.CapsuleGeometry(.28,1.5,4,8),
+silver,0,-1,0,arm
+);
+
+mesh(
+new THREE.SphereGeometry(.36,12,10),
+dark,0,-2,0,arm
+);
+
+arm.position.set(side*1.25,6.2,0);
+g.add(arm);
+
+limbs.push({part:arm,type:'arm',side});
+
+const leg=new THREE.Group();
+
+mesh(
+new THREE.CapsuleGeometry(.32,1.6,4,8),
+dark,0,-1,0,leg
+);
+
+mesh(
+new THREE.BoxGeometry(.85,.35,1.1),
+silver,0,-2,0,leg
+);
+
+leg.position.set(side*.58,3.5,0);
+g.add(leg);
+
+limbs.push({part:leg,type:'leg',side});
+}
+
+mesh(
+new THREE.BoxGeometry(1.1,.3,1.1),
+eyeMat,0,4.2,.2,g
+);
+
+g.position.set(x,0,z);
+
+g.userData={
+limbs,index,
+baseX:x,
+baseZ:z,
+phase:index*1.7
+};
+
+add(g);
+robots.push(g);
+}
+
+/* YO‘LDAGI CHIROQLAR */
+
+function makeStreetLights(){
+
+for(let i=-5;i<=5;i++){
+
+for(const side of [-1,1]){
+
+const x=i*28;
+const z=side*17;
+
+const pole=mesh(
+new THREE.CylinderGeometry(.18,.25,9,8),
+mat(0x7896aa,.1),
+x,4.5,z,scene
+);
+
+const lamp=mesh(
+new THREE.SphereGeometry(.65,12,8),
+mat(0x00cfff,0x00cfff),
+x,9,z,scene
+);
+
+}
+}
+}
+
+/* YULDUZLAR */
+
 function makeStars(){
- const p=[];
- for(let i=0;i<1300;i++){
-  p.push((Math.random()-.5)*1100,Math.random()*300+30,(Math.random()-.5)*1100);
- }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
- stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0x9bdcff,size:1.5}));
- add(stars);
+
+const positions=[];
+
+for(let i=0;i<1800;i++){
+positions.push(
+(Math.random()-.5)*1600,
+Math.random()*450+70,
+(Math.random()-.5)*1600
+);
 }
-function makeDome(x,z,r,color){
- const dome=new THREE.Mesh(
-  new THREE.SphereGeometry(r,24,16,0,Math.PI*2,0,Math.PI/2),
-  material(color,0x0055aa)
- );
- dome.position.set(x,0,z);add(dome);
+
+const geo=new THREE.BufferGeometry();
+geo.setAttribute(
+'position',
+new THREE.Float32BufferAttribute(positions,3)
+);
+
+stars=new THREE.Points(
+geo,
+new THREE.PointsMaterial({
+color:0xb7eaff,
+size:1.7,
+transparent:true
+})
+);
+
+add(stars);
 }
+
+/* SAYYORALAR */
+
 function makePlanet(x,y,z,r,color){
- const p=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),material(color,0x102c55));
- p.position.set(x,y,z);add(p);
+
+const p=mesh(
+new THREE.SphereGeometry(r,40,32),
+mat(color,0x102c55,.25,.8),
+x,y,z,scene
+);
+
+const ring=mesh(
+new THREE.TorusGeometry(r*1.5,.5,8,100),
+mat(0x6bceff,0x0755aa),
+x,y,z,scene
+);
+
+ring.rotation.x=Math.PI/2.4;
 }
+
+/* DUNYO YARATISH */
+
 function createWorld(){
- clearWorld();
- const groundColors={
-  neo:0x071629,dubai:0x8b7250,tokyo:0x10152d,newyork:0x111b2c,
-  green:0x174b35,water:0x062d49,mars:0x683d36,moon:0x454b5c,
-  space:0x020817,cyber:0x170a35
- };
- const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(750,750),
-  material(groundColors[cityType]||0x071629)
- );
- ground.rotation.x=-Math.PI/2;ground.position.y=-.55;add(ground);
 
- if(cityType==='water'){
-  const water=new THREE.Mesh(
-   new THREE.PlaneGeometry(700,700),
-   new THREE.MeshStandardMaterial({
-    color:0x006c99,transparent:true,opacity:.22,metalness:.5,roughness:.15
-   })
-  );
-  water.rotation.x=-Math.PI/2;water.position.y=1;add(water);
-  for(let i=0;i<12;i++){
-   makeDome((i%4-2)*45,(Math.floor(i/4)-1)*55,13,0x20b9dd);
-  }
- }
- if(cityType==='space'){
-  makePlanet(0,0,0,22,0x1766aa);
-  for(let i=0;i<8;i++){
-   const ring=new THREE.Mesh(
-    new THREE.TorusGeometry(35+i*8,.25,8,100),
-    material(0x39caff,0x0077ff)
-   );
-   ring.rotation.x=Math.PI/2;ring.position.y=2+i*.4;add(ring);
-   animated.push({obj:ring,speed:.1+i*.02});
-  }
-  for(let i=0;i<5;i++){
-   makePlanet(-100+i*48,35+(i%2)*20,-90,8+i%3*3,
-    [0x5c8bd8,0x8d6cae,0x9b6549][i%3]);
-  }
- }
- if(cityType==='mars'||cityType==='moon'){
-  for(let i=0;i<18;i++){
-   const crater=new THREE.Mesh(
-    new THREE.CylinderGeometry(3+Math.random()*7,5+Math.random()*8,.6,24),
-    material(cityType==='mars'?0x4a2825:0x343b4a)
-   );
-   crater.position.set(Math.random()*350-175,.05,Math.random()*350-175);
-   add(crater);
-  }
- }
- const road=new THREE.Mesh(new THREE.PlaneGeometry(24,620),material(0x101f35,0x073d79));
- road.rotation.x=-Math.PI/2;road.position.y=.02;add(road);
- const road2=new THREE.Mesh(new THREE.PlaneGeometry(620,24),material(0x101f35,0x073d79));
- road2.rotation.x=-Math.PI/2;road2.position.y=.03;add(road2);
+clearWorld();
 
- for(let x=-132;x<=132;x+=22){
-  for(let z=-132;z<=132;z+=22){
-   if(Math.abs(x)<20||Math.abs(z)<20)continue;
-   let h=22+Math.random()*75;
-   if(cityType==='mars'||cityType==='moon')h=10+Math.random()*40;
-   if(cityType==='water')h=18+Math.random()*55;
-   let color=cityType==='mars'?0x9c5346:
-    cityType==='water'?0x08728d:
-    cityType==='green'?0x17634b:
-    cityType==='moon'?0x747d91:
-    cityType==='cyber'?0x42206e:
-    cityType==='dubai'?0x987b52:0x123c66;
-   makeBuilding(x,z,h,8+Math.random()*5,8+Math.random()*5,color);
-  }
- }
- makeBuilding(0,-38,cityType==='dubai'?165:135,18,18,0x07518c);
- makeBuilding(-38,0,85,15,15,0x0872a5);
- makeBuilding(38,0,105,15,15,0x0872a5);
+const groundColors={
+neo:0x081827,
+dubai:0x574c3c,
+tokyo:0x10152d,
+newyork:0x111b2c,
+green:0x174b35,
+water:0x062d49,
+mars:0x683d36,
+moon:0x454b5c,
+space:0x020817,
+cyber:0x170a35
+};
 
- if(cityType==='green'){
-  for(let i=0;i<45;i++){
-   const x=Math.random()*260-130,z=Math.random()*260-130;
-   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.5,.8,5,7),material(0x75502c));
-   trunk.position.set(x,2.5,z);add(trunk);
-   const leaves=new THREE.Mesh(new THREE.SphereGeometry(3+Math.random()*2,9,8),material(0x20a65a));
-   leaves.position.set(x,6,z);add(leaves);
-  }
- }
- if(cityType==='water'){
-  for(let i=0;i<10;i++){
-   makeDome(Math.random()*180-90,Math.random()*180-90,9+Math.random()*5,0x087eaa);
-  }
- }
- for(let i=0;i<18;i++)makeCar(i);
- for(let i=0;i<8;i++)makeRobot(Math.random()*90-45,Math.random()*90-45,i);
- makeStars();
+const ground=mesh(
+new THREE.PlaneGeometry(1000,1000),
+mat(groundColors[cityType]||0x081827,.02),
+0,-.6,0,scene
+);
+ground.rotation.x=-Math.PI/2;
 
- camera.position.set(100,85,130);
- controls.target.set(0,15,0);controls.update();
- document.getElementById('cityTitle').textContent=worldNames[cityType];
- document.getElementById('worldInfo').textContent=worldDescriptions[cityType];
- document.getElementById('carState').textContent=carsOn?'FAOL':'O‘CHIQ';
- document.getElementById('robotState').textContent=robotsOn?'FAOL':'O‘CHIQ';
- cars.forEach(c=>c.visible=carsOn);
- robots.forEach(r=>r.visible=robotsOn);
+/* Yo‘llar */
+
+const roadMat=mat(0x111c2c,.05,.25,.8);
+
+for(let z=-300;z<=300;z+=100){
+mesh(
+new THREE.PlaneGeometry(850,25),
+roadMat,0,-.45,z,scene
+).rotation.x=-Math.PI/2;
 }
+
+for(let x=-300;x<=300;x+=100){
+mesh(
+new THREE.PlaneGeometry(25,850),
+roadMat,x,-.44,0,scene
+).rotation.x=-Math.PI/2;
+}
+
+/* Yo‘l chiziqlari */
+
+for(let i=-350;i<350;i+=18){
+
+mesh(
+new THREE.BoxGeometry(9,.08,.3),
+mat(0xe4f5ff),
+i,-.25,0,scene
+);
+
+mesh(
+new THREE.BoxGeometry(.3,.08,9),
+mat(0xe4f5ff),
+0,-.25,i,scene
+);
+}
+
+/* Shahar binolari */
+
+let index=0;
+
+for(let x=-240;x<=240;x+=42){
+
+for(let z=-240;z<=240;z+=42){
+
+if(Math.abs(x)<35||Math.abs(z)<35)continue;
+
+let h=35+Math.random()*100;
+
+if(cityType==='mars'||cityType==='moon'){
+h=15+Math.random()*50;
+}
+
+if(cityType==='water'){
+h=20+Math.random()*65;
+}
+
+if(cityType==='space')continue;
+
+makeBuilding(x,z,h,index++);
+}
+}
+
+/* Markaziy minoralar */
+
+if(cityType!=='space'){
+
+makeBuilding(0,-65,190,80,80,999);
+makeBuilding(-65,0,125,100,100,998);
+makeBuilding(65,0,145,100,100,997);
+}
+
+/* Tabiat */
+
+if(cityType==='green'){
+
+for(let i=0;i<55;i++){
+
+const x=Math.random()*400-200;
+const z=Math.random()*400-200;
+
+mesh(
+new THREE.CylinderGeometry(.5,.8,7,8),
+mat(0x75502c),x,3.5,z,scene
+);
+
+mesh(
+new THREE.SphereGeometry(4+Math.random()*3,12,10),
+mat(0x20a65a),x,8,z,scene
+);
+}
+}
+
+/* Kosmik olam */
+
+if(cityType==='space'){
+
+makePlanet(0,10,0,30,0x1766aa);
+makePlanet(130,70,-100,22,0xb17b55);
+makePlanet(-150,40,80,18,0x9b65a9);
+
+for(let i=0;i<5;i++){
+
+const ring=mesh(
+new THREE.TorusGeometry(45+i*15,.35,8,100),
+mat(0x39caff,0x0077ff),
+0,5+i,0,scene
+);
+
+ring.rotation.x=Math.PI/2;
+animated.push({obj:ring,speed:.1+i*.02});
+}
+}
+
+/* Mars va Oy */
+
+if(cityType==='mars'||cityType==='moon'){
+
+for(let i=0;i<30;i++){
+
+const r=4+Math.random()*10;
+
+mesh(
+new THREE.CylinderGeometry(r,r+2,.7,24),
+mat(cityType==='mars'?0x4a2825:0x343b4a),
+Math.random()*450-225,
+-.1,
+Math.random()*450-225,
+scene
+);
+}
+}
+
+/* Suvosti */
+
+if(cityType==='water'){
+
+for(let i=0;i<14;i++){
+
+const dome=mesh(
+new THREE.SphereGeometry(13,24,16,0,Math.PI*2,0,Math.PI/2),
+mat(0x168db5,0x0055aa,.5,.2),
+Math.random()*300-150,
+0,
+Math.random()*300-150,
+scene
+);
+
+}
+}
+
+/* Ko‘cha chiroqlari */
+
+makeStreetLights();
+
+/* Transport va robotlar */
+
+for(let i=0;i<15;i++)makeCar(i);
+
+for(let i=0;i<8;i++){
+makeRobot(
+Math.random()*120-60,
+Math.random()*120-60,
+i
+);
+}
+
+makeStars();
+
+camera.position.set(135,105,160);
+controls.target.set(0,25,0);
+controls.update();
+
+document.getElementById('cityTitle').textContent=worldNames[cityType];
+document.getElementById('worldInfo').textContent=worldDescriptions[cityType];
+
+cars.forEach(c=>c.visible=carsOn);
+robots.forEach(r=>r.visible=robotsOn);
+
+document.getElementById('carState').textContent=carsOn?'FAOL':'O‘CHIQ';
+document.getElementById('robotState').textContent=robotsOn?'FAOL':'O‘CHIQ';
+}
+
+/* SHAHAR NOMLARI */
+
 const worldNames={
- neo:'NEO TOSHKENT 2076',dubai:'DUBAY 2076',tokyo:'TOKIO 2076',
- newyork:'NYU-YORK 2076',green:'YASHIL SHAHAR',water:'SUVOSTI SHAHRI',
- mars:'MARS KOLONIYASI',moon:'OY SIVILIZATSIYASI',
- space:'KOSMIK STANSIYA',cyber:'CYBERPUNK OLAMI'
+neo:'NEO TOSHKENT 2076',
+dubai:'DUBAY 2076',
+tokyo:'TOKIO 2076',
+newyork:'NYU-YORK 2076',
+green:'YASHIL SHAHAR',
+water:'SUVOSTI SHAHRI',
+mars:'MARS KOLONIYASI',
+moon:'OY SIVILIZATSIYASI',
+space:'KOSMIK STANSIYA',
+cyber:'CYBERPUNK OLAMI'
 };
+
 const worldDescriptions={
- neo:'Kelajak O‘zbekistonining aqlli shahri',
- dubai:'Cho‘l o‘rtasidagi ulkan megapolis',
- tokyo:'Neon chiroqli texnologik shahar',
- newyork:'Kelajak osmono‘par binolari',
- green:'Tabiat va texnologiya uyg‘unligi',
- water:'Dengiz ostidagi fantastik shahar',
- mars:'Qizil sayyoradagi inson koloniyasi',
- moon:'Oy yuzasidagi sivilizatsiya',
- space:'Sayyoralararo kosmik markaz',
- cyber:'Neon va fantastika olami'
+neo:'Kelajak O‘zbekistonining aqlli megapolis shahri',
+dubai:'Cho‘l o‘rtasidagi futuristik megapolis',
+tokyo:'Neon chiroqli texnologik shahar',
+newyork:'Kelajak osmono‘par binolari',
+green:'Tabiat va texnologiya uyg‘unligi',
+water:'Dengiz ostidagi fantastik shahar',
+mars:'Qizil sayyoradagi inson koloniyasi',
+moon:'Oy yuzasidagi sivilizatsiya',
+space:'Sayyoralararo kosmik markaz',
+cyber:'Neon va fantastika olami'
 };
+
 const cityButtons=[
- ['neo','🇺🇿 Neo Toshkent'],['dubai','🏙️ Dubay 2076'],
- ['tokyo','🌆 Tokio 2076'],['newyork','🗽 Nyu-York'],
- ['green','🌳 Yashil shahar'],['water','🌊 Suvosti shahri'],
- ['mars','🔴 Mars shahri'],['moon','🌕 Oy shahri'],
- ['space','🚀 Kosmik stansiya'],['cyber','🌌 Cyberpunk']
+['neo','🇺🇿 Neo Toshkent'],
+['dubai','🏙️ Dubay 2076'],
+['tokyo','🌆 Tokio 2076'],
+['newyork','🗽 Nyu-York'],
+['green','🌳 Yashil shahar'],
+['water','🌊 Suvosti shahri'],
+['mars','🔴 Mars shahri'],
+['moon','🌕 Oy shahri'],
+['space','🚀 Kosmik stansiya'],
+['cyber','🌌 Cyberpunk']
 ];
+
 const otherWorlds=[
- ['space','🚀 Galaktikalar'],['mars','👽 Begona sayyoralar'],
- ['water','🐠 Okean olami'],['green','🌿 Kelajak tabiati'],
- ['cyber','✨ Sirli olamlar'],['moon','🪐 Oy va kosmos']
+['space','🚀 Galaktikalar'],
+['mars','👽 Begona sayyoralar'],
+['water','🐠 Okean olami'],
+['green','🌿 Kelajak tabiati'],
+['cyber','✨ Sirli olamlar'],
+['moon','🪐 Oy va kosmos']
 ];
+
 function addWorldButtons(target,items){
- items.forEach(([id,label])=>{
-  const b=document.createElement('button');
-  b.textContent=label;b.onclick=()=>selectWorld(id);
-  target.appendChild(b);
- });
+
+items.forEach(([id,label])=>{
+
+const b=document.createElement('button');
+b.textContent=label;
+b.onclick=()=>selectWorld(id);
+target.appendChild(b);
+
+});
 }
+
 addWorldButtons(document.getElementById('cities'),cityButtons);
 addWorldButtons(document.getElementById('worldTypes'),otherWorlds);
 
 function selectWorld(id){
- cityType=id;createWorld();
- document.getElementById('status').textContent='● '+worldNames[id]+' YUKLANDI';
+
+cityType=id;
+createWorld();
+
+document.getElementById('status').textContent=
+'● '+worldNames[id]+' YUKLANDI';
 }
+
 window.toggleDay=()=>{
- day=!day;
- scene.background=new THREE.Color(day?0x020817:0x243d65);
- scene.fog.color.set(day?0x020817:0x243d65);
- sun.intensity=day?3:.45;glow.intensity=day?4:1.5;
-};
-window.toggleMotion=()=>{
- moving=!moving;
- document.getElementById('motionBtn').textContent=moving?'⏸ To‘xtatish':'▶ Davom ettirish';
-};
-window.toggleCars=()=>{
- carsOn=!carsOn;cars.forEach(c=>c.visible=carsOn);
- document.getElementById('carState').textContent=carsOn?'FAOL':'O‘CHIQ';
-};
-window.toggleRobots=()=>{
- robotsOn=!robotsOn;robots.forEach(r=>r.visible=robotsOn);
- document.getElementById('robotState').textContent=robotsOn?'FAOL':'O‘CHIQ';
-};
-window.resetCamera=()=>{
- camera.position.set(100,85,130);
- controls.target.set(0,15,0);controls.update();
+
+day=!day;
+
+scene.background=new THREE.Color(day?0x020817:0x243d65);
+scene.fog.color.set(day?0x020817:0x243d65);
+
+sun.intensity=day?3:.45;
+cityLight.intensity=day?5:2;
 };
 
-function animate(time){
- requestAnimationFrame(animate);
- const t=time*.001;
- if(moving){
-  cars.forEach(c=>{
-   const a=c.userData.angle+t*c.userData.speed;
-   c.position.set(
-    Math.cos(a)*c.userData.radius,
-    c.userData.height+Math.sin(t*2+a)*3,
-    Math.sin(a)*c.userData.radius
-   );
-   c.rotation.y=-a;
-  });
-  robots.forEach(r=>{
-   const phase=t*3+r.userData.phase;
-   r.userData.limbs.forEach(l=>{
-    const swing=Math.sin(phase)*(l.type==='leg'?.48:.3);
-    l.part.rotation.x=l.type==='leg'?swing:-swing;
-   });
-   r.position.x=r.userData.baseX+Math.sin(phase*.3)*1.2;
-   r.position.z=r.userData.baseZ+Math.cos(phase*.3)*1.2;
-  });
-  if(stars)stars.rotation.y+=.00015;
-  animated.forEach(a=>a.obj.rotation.y+=a.speed*.001);
- }
- controls.update();renderer.render(scene,camera);
-}
+window.toggleMotion=()=>{
+
+moving=!moving;
+
+document.getElementById('motionBtn').textContent=
+moving?'⏸ To‘xtatish':'▶ Davom ettirish';
+};
+
+window.toggleCars=()=>{
+
+carsOn=!carsOn;
+cars.forEach(c=>c.visible=carsOn);
+
+document.getElementById('carState').textContent=
+carsOn?'FAOL':'O‘CHIQ';
+};
+
+window.toggleRobots=()=>{
+
+robotsOn=!robotsOn;
+robots.forEach(r=>r.visible=robotsOn);
+
+document.getElementById('robotState').textContent=
+robotsOn?'FAOL':'O‘CHIQ';
+};
+
+window.resetCamera=()=>{
+
+camera.position.set(135,105,160);
+controls.target.set(0,25,0);
+controls.update();
+};
+
+/* ANIMATSIYA */
+
+function animate(){
+
 requestAnimationFrame(animate);
 
-new ResizeObserver(()=>{
- const w=root.clientWidth,h=root.clientHeight;
- camera.aspect=w/h;camera.updateProjectionMatrix();
- renderer.setSize(w,h);
-}).observe(root);
+const t=clock3D.getElapsedTime();
+
+if(moving){
+
+cars.forEach(c=>{
+
+const a=c.userData.angle+t*c.userData.speed;
+
+c.position.set(
+Math.cos(a)*c.userData.radius,
+c.userData.height+Math.sin(t*2+a)*3,
+Math.sin(a)*c.userData.radius
+);
+
+c.rotation.y=-a;
+});
+
+robots.forEach(r=>{
+
+const phase=t*2.2+r.userData.phase;
+
+r.userData.limbs.forEach(l=>{
+
+const swing=Math.sin(phase)*(l.type==='leg'?.48:.3);
+
+l.part.rotation.x=l.type==='leg'?swing:-swing;
+});
+
+r.position.x=r.userData.baseX+Math.sin(phase*.3)*1.2;
+r.position.z=r.userData.baseZ+Math.cos(phase*.3)*1.2;
+});
+
+if(stars)stars.rotation.y+=.00015;
+
+animated.forEach(a=>{
+a.obj.rotation.y+=a.speed*.001;
+});
+}
+
+controls.update();
+renderer.render(scene,camera);
+}
+
+animate();
+
+const resizeObserver=new ResizeObserver(()=>{
+
+const w=root.clientWidth;
+const h=root.clientHeight;
+
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+
+renderer.setSize(w,h);
+
+});
+
+resizeObserver.observe(root);
 
 setInterval(()=>{
- document.getElementById('clock').textContent='LIVE • '+new Date().toLocaleTimeString('uz-UZ');
+
+document.getElementById('clock').textContent=
+'LIVE • '+new Date().toLocaleTimeString('uz-UZ');
+
 },1000);
 
 createWorld();
 
-/* 10 000 TA TASVIR KATALOGI */
+/* ==================================
+   2. 10 000 TA RASM KATALOGI
+================================== */
+
 const categories=[
-'Kelajak shaharlari','Uchuvchi mashinalar','Robotlar','Kosmik kemalar',
-'Begona sayyoralar','Suvosti shaharlari','Kelajak O‘zbekiston',
-'Mars koloniyalari','Sehrli olamlar','Kelajak texnologiyalari',
-'Androidlar','Kosmik janglar','Aqlli uylar','Kelajak transporti',
-'Galaktikalar','Fantastik hayvonlar','Kelajak tabiat',
-'Kosmik stansiyalar','Virtual olamlar','Kelajak insoniyati'
+'Kelajak shaharlari',
+'Uchuvchi mashinalar',
+'Robotlar',
+'Kosmik kemalar',
+'Begona sayyoralar',
+'Suvosti shaharlari',
+'Kelajak O‘zbekiston',
+'Mars koloniyalari',
+'Sehrli olamlar',
+'Kelajak texnologiyalari',
+'Androidlar',
+'Kosmik janglar',
+'Aqlli uylar',
+'Kelajak transporti',
+'Galaktikalar',
+'Fantastik hayvonlar',
+'Kelajak tabiat',
+'Kosmik stansiyalar',
+'Virtual olamlar',
+'Kelajak insoniyati'
 ];
+
 const prompts={
-'Kelajak shaharlari':'futuristic megacity 2076',
-'Uchuvchi mashinalar':'flying futuristic cars',
-'Robotlar':'advanced humanoid robots',
-'Kosmik kemalar':'interstellar spaceship',
-'Begona sayyoralar':'alien planet science fiction',
-'Suvosti shaharlari':'underwater futuristic city',
-'Kelajak O‘zbekiston':'futuristic Uzbekistan Tashkent',
-'Mars koloniyalari':'Mars human colony',
-'Sehrli olamlar':'fantasy magical floating islands',
-'Kelajak texnologiyalari':'futuristic holographic technology',
-'Androidlar':'realistic humanoid android',
-'Kosmik janglar':'science fiction space battle',
-'Aqlli uylar':'futuristic smart house',
-'Kelajak transporti':'future autonomous transport',
-'Galaktikalar':'deep space galaxy nebula',
-'Fantastik hayvonlar':'fantasy mythical creatures',
-'Kelajak tabiat':'futuristic green nature',
-'Kosmik stansiyalar':'orbital space station',
-'Virtual olamlar':'virtual reality futuristic world',
-'Kelajak insoniyati':'future human civilization'
+
+'Kelajak shaharlari':
+'photorealistic futuristic megacity 2076, breathtaking real architectural visualization, cinematic aerial photography, skyscrapers, realistic lighting',
+
+'Uchuvchi mashinalar':
+'ultra realistic flying futuristic electric cars above a massive modern city, cinematic automotive photography',
+
+'Robotlar':
+'photorealistic advanced humanoid robot, realistic metal details, human proportions, cinematic science fiction photography',
+
+'Kosmik kemalar':
+'photorealistic giant interstellar spaceship near a planet, cinematic science fiction movie still',
+
+'Begona sayyoralar':
+'photorealistic alien planet landscape, realistic mountains, atmosphere, spectacular cinematic space photography',
+
+'Suvosti shaharlari':
+'photorealistic underwater futuristic city, glass domes, ocean creatures, realistic blue ocean lighting',
+
+'Kelajak O‘zbekiston':
+'photorealistic futuristic Tashkent Uzbekistan 2076, modern Central Asian megacity, beautiful architecture',
+
+'Mars koloniyalari':
+'photorealistic human colony on Mars, futuristic glass buildings, realistic red planet landscape',
+
+'Sehrli olamlar':
+'cinematic photorealistic fantasy world, giant floating islands, realistic clouds and waterfalls',
+
+'Kelajak texnologiyalari':
+'photorealistic futuristic holographic technology laboratory, advanced artificial intelligence',
+
+'Androidlar':
+'photorealistic humanoid android, realistic human-like face, advanced robotics, cinematic portrait',
+
+'Kosmik janglar':
+'photorealistic science fiction space battle, giant spaceships, realistic stars and explosions',
+
+'Aqlli uylar':
+'photorealistic futuristic luxury smart home, glass architecture, advanced technology',
+
+'Kelajak transporti':
+'photorealistic futuristic high speed transport, advanced electric vehicles, cinematic architecture',
+
+'Galaktikalar':
+'photorealistic deep space galaxy, colorful nebula, realistic stars, astronomy photography',
+
+'Fantastik hayvonlar':
+'cinematic realistic fantasy creatures, detailed natural textures, spectacular environment',
+
+'Kelajak tabiat':
+'photorealistic futuristic green city, vertical forests, waterfalls, sustainable architecture',
+
+'Kosmik stansiyalar':
+'photorealistic orbital space station above planet Earth, cinematic NASA style photography',
+
+'Virtual olamlar':
+'photorealistic futuristic virtual reality world, immersive digital architecture',
+
+'Kelajak insoniyati':
+'cinematic photorealistic future human civilization, futuristic architecture and technology'
 };
 
 const totalImages=10000;
 const perPage=24;
+
 let page=1;
+let activeImages=[];
+
 const categorySelect=document.getElementById('category');
 
 categories.forEach(c=>{
- const o=document.createElement('option');
- o.value=c;o.textContent=c;categorySelect.appendChild(o);
+
+const o=document.createElement('option');
+o.value=c;
+o.textContent=c;
+
+categorySelect.appendChild(o);
+
 });
 
 function getItem(id){
- const category=categories[Math.floor((id-1)/500)];
- return {
-  id,category,
-  title:category+' — '+id,
-  prompt:prompts[category]+', cinematic photorealistic science fiction, highly detailed'
- };
+
+const category=categories[Math.floor((id-1)/500)];
+
+return{
+id,
+category,
+title:category+' — '+id,
+prompt:prompts[category]+
+', ultra detailed, photorealistic, realistic materials, cinematic lighting, 8k architectural photography, not cartoon, not toy, not illustration'
+};
 }
+
+/* RASM MANZILI */
+
 function makeImageURL(item){
- return 'https://image.pollinations.ai/prompt/'+
-  encodeURIComponent(item.prompt)+
-  '?width=768&height=576&seed='+item.id+'&nologo=true';
+
+return 'https://image.pollinations.ai/prompt/'+
+encodeURIComponent(item.prompt)+
+'?width=768&height=576&seed='+item.id+
+'&nologo=true&model=flux';
 }
+
+/* RASM YUKLANMAGANDA ZAXIRA */
+
 function placeholder(item){
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
- <defs><linearGradient id="g"><stop stop-color="#07152d"/><stop offset="1" stop-color="#174c83"/></linearGradient></defs>
- <rect width="100%" height="100%" fill="url(#g)"/>
- <text x="50%" y="44%" text-anchor="middle" fill="#67e8f9" font-size="26">FANTASY ${item.id}</text>
- <text x="50%" y="58%" text-anchor="middle" fill="white" font-size="16">MUZAFFAR AI</text>
- </svg>`;
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+
+const svg=`
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
+<defs>
+<linearGradient id="g" x2="1" y2="1">
+<stop stop-color="#06152d"/>
+<stop offset="1" stop-color="#123c65"/>
+</linearGradient>
+</defs>
+<rect width="100%" height="100%" fill="url(#g)"/>
+<circle cx="240" cy="130" r="45" fill="none" stroke="#36cfff" stroke-width="2" opacity=".4"/>
+<path d="M160 235 L240 165 L320 235" fill="none" stroke="#36cfff" stroke-width="3"/>
+<text x="50%" y="78%" text-anchor="middle" fill="#67e8f9" font-size="22">MUZAFFAR AI</text>
+<text x="50%" y="88%" text-anchor="middle" fill="#ffffff" font-size="14">IMAGE '+item.id+'</text>
+</svg>`;
+
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
+
+/* RASM YARATISH VA YUKLASH */
+
+function loadImage(item,img,btn){
+
+let finished=false;
+
+btn.disabled=true;
+btn.textContent='⏳ Yuklanmoqda...';
+
+img.src=placeholder(item);
+
+const timeout=setTimeout(()=>{
+
+if(finished)return;
+
+finished=true;
+
+btn.disabled=false;
+btn.textContent='🔄 Qayta urinish';
+
+document.getElementById('status').textContent=
+'● Rasm xizmati javob bermadi. Qayta urinib ko‘ring.';
+
+},90000);
+
+img.onload=()=>{
+
+if(finished)return;
+
+if(img.dataset.loaded==='true'){
+
+finished=true;
+clearTimeout(timeout);
+
+btn.disabled=false;
+btn.textContent='🔍 Kattalashtirish';
+
+btn.onclick=()=>openViewer(item,img.src);
+
+document.getElementById('status').textContent=
+'● RASM MUVAFFAQIYATLI YUKLANDI';
+
+}
+};
+
+img.onerror=()=>{
+
+if(finished)return;
+
+finished=true;
+clearTimeout(timeout);
+
+img.src=placeholder(item);
+
+btn.disabled=false;
+btn.textContent='🔄 Qayta urinish';
+
+document.getElementById('status').textContent=
+'● Rasm yuklanmadi. Internet yoki rasm xizmatini tekshiring.';
+
+};
+
+img.dataset.loaded='true';
+img.src=makeImageURL(item);
+}
+
+/* GALEREYA */
 
 function renderGallery(){
- const search=document.getElementById('search').value.toLowerCase().trim();
- const category=categorySelect.value;
- const filtered=[];
 
- for(let i=1;i<=totalImages;i++){
-  const item=getItem(i);
-  if(category!=='all'&&item.category!==category)continue;
-  const searchable=(item.title+' '+item.category+' '+item.prompt).toLowerCase();
-  if(search&&!searchable.includes(search))continue;
-  filtered.push(item);
- }
+const search=document.getElementById('search').value.toLowerCase().trim();
+const category=categorySelect.value;
 
- const totalPages=Math.max(1,Math.ceil(filtered.length/perPage));
- page=Math.min(page,totalPages);
- const current=filtered.slice((page-1)*perPage,page*perPage);
+const filtered=[];
 
- document.getElementById('count').textContent=
-  filtered.length.toLocaleString('uz-UZ')+
-  ' ta tasvir • '+page+' / '+totalPages+' sahifa';
+for(let i=1;i<=totalImages;i++){
 
- const gallery=document.getElementById('gallery');
- gallery.replaceChildren();
+const item=getItem(i);
 
- current.forEach(item=>{
-  const card=document.createElement('div');
-  card.className='card';
+if(category!=='all'&&item.category!==category)continue;
 
-  const img=document.createElement('img');
-  img.loading='lazy';
-  img.alt=item.title;
-  img.src=placeholder(item);
+const searchable=(
+item.title+' '+item.category+' '+item.prompt
+).toLowerCase();
 
-  const info=document.createElement('div');
-  info.className='info';
-  info.textContent=item.title;
+if(search&&!searchable.includes(search))continue;
 
-  const small=document.createElement('small');
-  small.textContent=item.category;
-  info.append(document.createElement('br'),small);
-
-  const btn=document.createElement('button');
-  btn.textContent='🖼️ Rasmni yaratish';
-  btn.onclick=()=>generateImage(item,img,btn);
-
-  card.append(img,info,btn);
-  gallery.appendChild(card);
- });
-
- const pages=document.getElementById('pages');
- pages.replaceChildren();
-
- const prev=document.createElement('button');
- prev.textContent='← Oldingi';
- prev.disabled=page===1;
- prev.onclick=()=>{page--;renderGallery();};
- pages.appendChild(prev);
-
- const next=document.createElement('button');
- next.textContent='Keyingi →';
- next.disabled=page===totalPages;
- next.onclick=()=>{page++;renderGallery();};
- pages.appendChild(next);
+filtered.push(item);
 }
 
-/* RASMNI BEVOSITA KARTAGA YUKLASH */
-function generateImage(item,img,btn){
- btn.disabled=true;
- btn.textContent='⏳ Rasm yuklanmoqda...';
- img.src=placeholder(item);
+const totalPages=Math.max(1,Math.ceil(filtered.length/perPage));
 
- const url=makeImageURL(item);
- let finished=false;
+page=Math.min(page,totalPages);
 
- const timeout=setTimeout(()=>{
-  if(finished)return;
-  finished=true;
-  btn.disabled=false;
-  btn.textContent='🔄 Qayta urinish';
-  document.getElementById('status').textContent=
-   'Rasm xizmati vaqtida javob bermadi. Qayta urinib ko‘ring.';
- },60000);
+const current=filtered.slice(
+(page-1)*perPage,
+page*perPage
+);
 
- img.onload=()=>{
-  if(finished)return;
-  if(!img.src.startsWith('data:')){
-   finished=true;
-   clearTimeout(timeout);
-   btn.disabled=false;
-   btn.textContent='🔍 Kattalashtirish';
-   btn.onclick=()=>openViewer(item,img.src);
-   document.getElementById('status').textContent='● RASM MUVAFFAQIYATLI YUKLANDI';
-  }
- };
+document.getElementById('count').textContent=
+filtered.length.toLocaleString('uz-UZ')+
+' ta tasvir • '+page+' / '+totalPages+' sahifa';
 
- img.onerror=()=>{
-  if(finished)return;
-  finished=true;
-  clearTimeout(timeout);
-  img.src=placeholder(item);
-  btn.disabled=false;
-  btn.textContent='🔄 Qayta urinish';
-  document.getElementById('status').textContent=
-   'Rasm yuklanmadi. Internet yoki rasm xizmati bilan bog‘liq xato.';
- };
+const gallery=document.getElementById('gallery');
 
- img.src=url;
+gallery.replaceChildren();
+
+current.forEach(item=>{
+
+const card=document.createElement('div');
+card.className='card';
+
+const img=document.createElement('img');
+
+img.loading='lazy';
+img.alt=item.title;
+img.src=placeholder(item);
+
+const info=document.createElement('div');
+info.className='info';
+info.textContent=item.title;
+
+const small=document.createElement('small');
+small.textContent=item.category;
+
+info.append(document.createElement('br'),small);
+
+const btn=document.createElement('button');
+btn.textContent='🖼️ Rasmni yuklash';
+
+btn.onclick=()=>loadImage(item,img,btn);
+
+card.append(img,info,btn);
+gallery.appendChild(card);
+
+/* Kartalar ko‘ringanda rasmlar yuklanadi */
+if('IntersectionObserver' in window){
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+observer.disconnect();
+loadImage(item,img,btn);
+
 }
+
+});
+
+});
+
+observer.observe(card);
+
+}else{
+
+loadImage(item,img,btn);
+
+}
+
+});
+
+const pages=document.getElementById('pages');
+
+pages.replaceChildren();
+
+const prev=document.createElement('button');
+prev.textContent='← Oldingi';
+prev.disabled=page===1;
+
+prev.onclick=()=>{
+page--;
+renderGallery();
+};
+
+pages.appendChild(prev);
+
+const next=document.createElement('button');
+next.textContent='Keyingi →';
+next.disabled=page===totalPages;
+
+next.onclick=()=>{
+page++;
+renderGallery();
+};
+
+pages.appendChild(next);
+}
+
+/* KATTA RASM */
 
 function openViewer(item,url){
- document.getElementById('viewerTitle').textContent=item.title;
- document.getElementById('viewerImage').src=url;
- document.getElementById('viewer').style.display='flex';
+
+document.getElementById('viewerTitle').textContent=item.title;
+document.getElementById('viewerImage').src=url;
+document.getElementById('viewer').style.display='flex';
 }
+
 window.closeViewer=()=>{
- document.getElementById('viewer').style.display='none';
+
+document.getElementById('viewer').style.display='none';
+
 };
 
 document.getElementById('search').addEventListener('input',()=>{
- page=1;renderGallery();
+
+page=1;
+renderGallery();
+
 });
+
 categorySelect.addEventListener('change',()=>{
- page=1;renderGallery();
+
+page=1;
+renderGallery();
+
 });
 
 renderGallery();
+
 document.getElementById('status').textContent=
- '● FUTURE UNIVERSE ONLINE • 10 000 TA KATALOG TAYYOR';
+'● FUTURE UNIVERSE 4.1 ONLINE • 10 000 TA KATALOG TAYYOR';
 
 </script>
 </body>
