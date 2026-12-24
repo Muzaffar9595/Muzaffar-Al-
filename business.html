@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030611">
+<title>MUZAFFAR AI — GLOBAL BUSINESS 2.0</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--bg:#030611;
+--panel:#101a2c;
+--gold:#ffda79;
+--cyan:#65eaff;
+--muted:#a0b2c9;
+--border:#28415b
+}
+body{
+margin:0;color:#fff;
+font-family:Arial,sans-serif;
+background:radial-gradient(ellipse at top,#153450,var(--bg) 55%);
+min-height:100vh
+}
+main{max-width:1250px;margin:auto;padding:18px}
+header{text-align:center;padding:35px 10px}
+h1{font-size:clamp(28px,6vw,48px);color:var(--gold);margin:12px 0}
+h2{font-size:21px;color:var(--cyan)}
+p{line-height:1.6}
+.subtitle{color:var(--muted);letter-spacing:2px;font-size:12px}
+a{color:var(--cyan);text-decoration:none}
+.panel{
+background:linear-gradient(145deg,#142337,#080f1e);
+border:1px solid var(--border);
+border-radius:20px;padding:20px;margin:20px 0
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:12px
+}
+.service{
+text-align:left;background:var(--panel);
+color:white;border:1px solid var(--border);
+padding:17px;border-radius:15px;
+cursor:pointer;min-height:100px
+}
+.service:hover,.service.active{
+border-color:var(--cyan);
+background:#16324a
+}
+.service span{display:block;font-size:27px;margin-bottom:9px}
+input,textarea,select{
+width:100%;padding:13px;margin:7px 0 15px;
+border:1px solid var(--border);
+border-radius:10px;background:#060d19;
+color:white;font-size:16px
+}
+textarea{resize:vertical}
+label{color:#c5d5e7;font-size:14px}
+button{font-size:15px;cursor:pointer}
+.primary{
+width:100%;padding:15px;border:0;
+border-radius:12px;font-weight:bold;
+background:linear-gradient(120deg,#65eaff,#3888ff);
+color:#02111d;margin:6px 0
+}
+.secondary{
+padding:12px;border:1px solid var(--border);
+border-radius:10px;background:#122238;color:white
+}
+button:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+#status{color:var(--muted);font-size:14px}
+.resource{
+display:block;border:1px solid var(--border);
+border-radius:12px;padding:15px;background:#0b1525
+}
+.resource strong{display:block;color:var(--cyan);margin-bottom:7px}
+.resource small{color:var(--muted)}
+.result{font-size:20px;color:var(--gold);line-height:1.8}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.notice{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<a href="index.html">← MUZAFFAR AI bosh sahifasi</a>
+
+<header>
+<div class="subtitle">ARTIFICIAL INTELLIGENCE • GLOBAL ECONOMY</div>
+<h1>MUZAFFAR AI</h1>
+<h2>🌐 GLOBAL BUSINESS & INVESTMENT</h2>
+<p>Jahon iqtisodiyoti, biznes, investorlar va xalqaro hamkorlik markazi</p>
+<div class="subtitle">PROFESSIONAL BUSINESS STUDIO 2.0</div>
+</header>
+
+<section class="panel">
+<h2>Biznes xizmatlari</h2>
+<div class="grid" id="services"></div>
+</section>
+
+<section class="panel" id="workspace">
+<h2 id="selectedTitle">🌐 Jahon iqtisodiyoti</h2>
+
+<label>Davlat yoki bozor</label>
+<input id="country" value="O‘zbekiston" placeholder="Germaniya, AQSh, Xitoy...">
+
+<label>Biznes sohasi</label>
+<input id="industry" placeholder="Qishloq xo‘jaligi, sanoat, IT...">
+
+<label>Sarmoya miqdori va valyutasi</label>
+<input id="capital" placeholder="Masalan: 50 000 USD">
+
+<label>Topshiriq va loyiha haqida ma’lumot</label>
+<textarea id="question" rows="7" placeholder="Maqsadingiz, loyihangiz va talablaringizni yozing..."></textarea>
+
+<button class="primary" id="run" onclick="analyze()">
+AI TAHLILNI BOSHLASH
+</button>
+
+<p id="status" aria-live="polite"></p>
+<div id="answer" aria-live="polite"></div>
+
+<div class="actions">
+<button class="secondary" onclick="copyAnswer()">Nusxalash</button>
+<button class="secondary" onclick="downloadAnswer()">Hujjatni saqlash</button>
+<button class="secondary" onclick="saveProject()">Loyihani saqlash</button>
+<button class="secondary" onclick="clearAnswer()">Tozalash</button>
+</div>
+
+<p class="notice">
+AI natijalari tekshirilishi kerak. Investitsiya daromadi kafolatlanmaydi. Maxfiy bank ma’lumotlari va parollarni kiritmang.
+</p>
+</section>
+
+<section class="panel">
+<h2>🤝 Xalqaro investorlar va hamkorlar</h2>
+<div class="grid">
+
+<a class="resource" href="https://www.ifc.org/" target="_blank" rel="noopener noreferrer">
+<strong>IFC</strong>
+<small>Xususiy sektor loyihalarini moliyalashtirish</small>
+</a>
+
+<a class="resource" href="https://www.ebrd.com/" target="_blank" rel="noopener noreferrer">
+<strong>EBRD</strong>
+<small>Biznes va investitsiya loyihalari</small>
+</a>
+
+<a class="resource" href="https://www.adb.org/" target="_blank" rel="noopener noreferrer">
+<strong>ADB</strong>
+<small>Osiyo taraqqiyot banki</small>
+</a>
+
+<a class="resource" href="https://www.isdb.org/" target="_blank" rel="noopener noreferrer">
+<strong>IsDB</strong>
+<small>Islom taraqqiyot banki</small>
+</a>
+
+<a class="resource" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+<strong>LinkedIn</strong>
+<small>Investorlar va professional hamkorlar</small>
+</a>
+
+<a class="resource" href="https://www.f6s.com/" target="_blank" rel="noopener noreferrer">
+<strong>F6S</strong>
+<small>Startaplar va moliyalashtirish dasturlari</small>
+</a>
+
+<a class="resource" href="https://www.crunchbase.com/" target="_blank" rel="noopener noreferrer">
+<strong>Crunchbase</strong>
+<small>Kompaniyalar va investorlar ma’lumotlari</small>
+</a>
+
+<a class="resource" href="https://een.ec.europa.eu/" target="_blank" rel="noopener noreferrer">
+<strong>Enterprise Europe Network</strong>
+<small>Xalqaro biznes hamkorligi</small>
+</a>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>📊 Jahon iqtisodiyoti va qonunchilik</h2>
+<div class="grid">
+
+<a class="resource" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">
+<strong>Jahon banki</strong>
+<small>Jahon iqtisodiy ko‘rsatkichlari</small>
+</a>
+
+<a class="resource" href="https://www.imf.org/" target="_blank" rel="noopener noreferrer">
+<strong>Xalqaro valyuta jamg‘armasi</strong>
+<small>Makroiqtisodiy tahlillar</small>
+</a>
+
+<a class="resource" href="https://www.wto.org/" target="_blank" rel="noopener noreferrer">
+<strong>Jahon savdo tashkiloti</strong>
+<small>Xalqaro savdo qoidalari</small>
+</a>
+
+<a class="resource" href="https://www.trademap.org/" target="_blank" rel="noopener noreferrer">
+<strong>Trade Map</strong>
+<small>Eksport va import statistikasi</small>
+</a>
+
+<a class="resource" href="https://unctad.org/" target="_blank" rel="noopener noreferrer">
+<strong>UNCTAD</strong>
+<small>Xalqaro savdo va investitsiyalar</small>
+</a>
+
+<a class="resource" href="https://lex.uz/" target="_blank" rel="noopener noreferrer">
+<strong>Lex.uz</strong>
+<small>O‘zbekiston qonunchiligi</small>
+</a>
+
+<a class="resource" href="https://my.gov.uz/" target="_blank" rel="noopener noreferrer">
+<strong>Davlat xizmatlari</strong>
+<small>Rasmiy xizmatlar va arizalar</small>
+</a>
+
+<a class="resource" href="https://soliq.uz/" target="_blank" rel="noopener noreferrer">
+<strong>Soliq qo‘mitasi</strong>
+<small>Soliq va tadbirkorlik ma’lumotlari</small>
+</a>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>📚 Xalqaro biznes kutubxonasi</h2>
+
+<div class="grid">
+
+<a class="resource" href="https://openstax.org/" target="_blank" rel="noopener noreferrer">
+<strong>OpenStax</strong>
+<small>Iqtisodiyot va biznes darsliklari</small>
+</a>
+
+<a class="resource" href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">
+<strong>Open Library</strong>
+<small>Elektron kitoblar katalogi</small>
+</a>
+
+<a class="resource" href="https://books.google.com/" target="_blank" rel="noopener noreferrer">
+<strong>Google Books</strong>
+<small>Biznes kitoblarini qidirish</small>
+</a>
+
+<a class="resource" href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">
+<strong>MIT OpenCourseWare</strong>
+<small>Iqtisodiyot va menejment kurslari</small>
+</a>
+
+</div>
+
+<p class="notice">
+Ayrim tashqi manbalar xorijiy tilda yoki pullik bo‘lishi mumkin.
+</p>
+</section>
+
+<section class="panel">
+<h2>💰 Investitsiya kalkulyatori</h2>
+
+<label>Valyuta</label>
+<select id="currency">
+<option>UZS</option>
+<option>USD</option>
+<option>EUR</option>
+</select>
+
+<label>Boshlang‘ich sarmoya</label>
+<input id="investment" type="number" min="0" placeholder="50000">
+
+<label>Oylik daromad</label>
+<input id="revenue" type="number" min="0" placeholder="10000">
+
+<label>Oylik jami xarajatlar</label>
+<input id="expenses" type="number" min="0" placeholder="6000">
+
+<button class="primary" onclick="calculate()">
+MOLIYAVIY HISOBLASH
+</button>
+
+<div class="result" id="finance"></div>
+<p class="notice">Hisob-kitoblar o‘zgarmas oylik daromad va xarajat faraziga asoslanadi.</p>
+</section>
+
+<section class="panel">
+<h2>📁 Saqlangan biznes loyihalari</h2>
+<div id="projects"></div>
+</section>
+
+<footer>
+<p>MUZAFFAR AI — Bugunning aqli, kelajakning imkoniyati!</p>
+<p>Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</p>
+<p>GLOBAL BUSINESS & INVESTMENT STUDIO 2.0</p>
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+const API="https://muzaffar-al-3.onrender.com";
+const el=id=>document.getElementById(id);
+
+const services=[
+["🌐","Jahon iqtisodiyoti","Jahon iqtisodiyoti va dolzarb bozor ko‘rsatkichlarini tahlil qil."],
+["🏢","Qonuniy biznes","Tanlangan davlatda qonuniy biznes boshlash yo‘llarini tushuntir."],
+["💰","Investor qidirish","Mos investorlar va investitsiya tashkilotlarini rasmiy manbalari bilan qidir."],
+["🤝","Hamkor topish","Haqiqiy biznes hamkorlari va rasmiy aloqa sahifalarini qidir."],
+["📋","Biznes-reja","Professional biznes-reja, xarajatlar va amalga oshirish bosqichlarini tuz."],
+["🚀","Investitsiya loyihasi","Investitsiya loyihasi, moliyalashtirish talabi va xavflarini tayyorla."],
+["🏦","Bank va moliyalashtirish","Qonuniy kredit va moliyalashtirish imkoniyatlarini tahlil qil."],
+["🎯","Grantlar","Mos grant dasturlari, talablar va ariza topshirish manbalarini qidir."],
+["📦","Eksport va import","Eksport-import bozorlari, bojxona va logistika talablarini tushuntir."],
+["⚖️","Biznes qonunchiligi","Amaldagi qonunchilik, litsenziya va rasmiy manbalarni aniqlashga yordam ber."],
+["🧾","Soliq tizimi","Soliq majburiyatlari va rasmiy tekshirish manbalarini tushuntir."],
+["📈","Bozor tahlili","Talab, taklif, raqobatchilar va bozor xavflarini tahlil qil."],
+["🏭","Sanoat biznesi","Ishlab chiqarish korxonasi loyihasini tayyorla."],
+["🌱","Qishloq xo‘jaligi","Qishloq xo‘jaligi biznesi va mahsulot sotish rejasini tuz."],
+["💻","IT va startap","Texnologik startap biznes modelini ishlab chiq."],
+["📣","Marketing","Marketing va reklama strategiyasini tayyorla."],
+["✉️","Hamkorlarga xat","Professional hamkorlik murojaati va tijorat taklifini yoz."],
+["📑","Investor taqdimoti","Investor uchun slaydlar bo‘yicha taqdimot matnini tayyorla."],
+["📚","Biznes kitoblari","Qonuniy biznes kitoblari va o‘quv manbalarini tavsiya qil."],
+["🛡️","Xavflarni tekshirish","Moliyaviy, huquqiy va firibgarlik xavflarini bahola."],
+["📊","Moliyaviy strategiya","Pul oqimi, xarajatlar va moliyaviy ssenariylarni tahlil qil."],
+["🌍","Xalqaro kompaniya","Xalqaro bozorga chiqish va kompaniya ochish talablarini tushuntir."],
+["🛒","Elektron savdo","Elektron tijorat biznes modelini tuz."],
+["🗺️","Loyiha yo‘l xaritasi","Loyihani amalga oshirish uchun bosqichma-bosqich reja tuz."]
+];
+
+let selected=0;
+let busy=false;
+
+services.forEach((item,i)=>{
+ const b=document.createElement("button");
+ b.className="service"+(i===0?" active":"");
+ const icon=document.createElement("span");
+ icon.textContent=item[0];
+ b.appendChild(icon);
+ b.appendChild(document.createTextNode(item[1]));
+ b.onclick=()=>selectService(i);
+ el("services").appendChild(b);
+});
+
+function selectService(i){
+ selected=i;
+ document.querySelectorAll(".service").forEach((b,n)=>{
+  b.classList.toggle("active",i===n);
+ });
+ el("selectedTitle").textContent=services[i][0]+" "+services[i][1];
+ el("workspace").scrollIntoView({behavior:"smooth"});
+}
+
+async function analyze(){
+ if(busy)return;
+ const question=el("question").value.trim();
+ if(!question){
+  el("status").textContent="Topshiriq yoki loyiha ma’lumotini kiriting.";
+  return;
+ }
+ busy=true;
+ el("run").disabled=true;
+ el("answer").textContent="";
+ el("status").textContent="MUZAFFAR AI tahlil qilmoqda...";
+
+ const message=`
+Sen MUZAFFAR AI xalqaro biznes studiyasining yordamchisisan.
+Asosiy javob tili: o‘zbek tili.
+Xizmat: ${services[selected][1]}
+Vazifa: ${services[selected][2]}
+Davlat: ${el("country").value}
+Soha: ${el("industry").value}
+Sarmoya: ${el("capital").value}
+Mijoz topshirig‘i: ${question}
+
+Talablar:
+1. Professional va tushunarli tahlil ber.
+2. Qonuniy imkoniyatlarni tushuntir.
+3. Dolzarb ma’lumotlar uchun internet qidiruvidan foydalan, agar mavjud bo‘lsa.
+4. Rasmiy manbalar va havolalarni ko‘rsat.
+5. Investor, telefon, email yoki qonun moddalarini o‘ylab topma.
+6. Tasdiqlangan faktlar va taxminlarni ajrat.
+7. Xarajatlar, xavflar va amaliy qadamlarni yoz.
+8. Investitsiya daromadini kafolatlama.
+9. Aloqa o‘rnatilgan yoki pul o‘tkazilgan deb da’vo qilma.
+10. Internet ishlamasa yoki ma’lumot tasdiqlanmasa, ochiq ayt.
+`;
+
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),150000);
+
+ try{
+  const r=await fetch(API+"/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message:message,
+    voice:"female"
+   }),
+   signal:controller.signal
+  });
+
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const data=await r.json();
+  const answer=data.answer||data.reply||data.response||data.text;
+
+  if(typeof answer!=="string"||!answer.trim()){
+   throw new Error("Server javobi formati mos kelmadi");
+  }
+
+  el("answer").textContent=answer;
+  el("status").textContent="AI tahlili tayyor.";
+
+ }catch(error){
+  el("status").textContent="Xatolik: "+error.message;
+ }finally{
+  clearTimeout(timer);
+  busy=false;
+  el("run").disabled=false;
+ }
+}
+
+async function copyAnswer(){
+ const answer=el("answer").textContent;
+ if(!answer)return;
+ try{
+  await navigator.clipboard.writeText(answer);
+  el("status").textContent="Natija nusxalandi.";
+ }catch{
+  el("status").textContent="Matnni qo‘lda nusxalang.";
+ }
+}
+
+function downloadAnswer(){
+ const answer=el("answer").textContent;
+ if(!answer)return;
+ const content="MUZAFFAR AI GLOBAL BUSINESS\n\n"+
+ services[selected][1]+"\n\n"+answer;
+ const blob=new Blob([content],{
+  type:"text/plain;charset=utf-8"
+ });
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="MUZAFFAR-AI-BIZNES.txt";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function clearAnswer(){
+ if(busy)return;
+ el("answer").textContent="";
+ el("status").textContent="";
+}
+
+function calculate(){
+ const investment=Number(el("investment").value);
+ const revenue=Number(el("revenue").value);
+ const expenses=Number(el("expenses").value);
+ const currency=el("currency").value;
+
+ if([investment,revenue,expenses].some(n=>!Number.isFinite(n)||n<0)){
+  el("finance").textContent="To‘g‘ri musbat qiymatlar kiriting.";
+  return;
+ }
+
+ const profit=revenue-expenses;
+ const annual=profit*12;
+ const roi=investment>0?(annual/investment*100).toFixed(1)+"%":"Hisoblanmaydi";
+ const payback=profit>0&&investment>0?(investment/profit).toFixed(1)+" oy":"Hisoblanmaydi";
+
+ el("finance").style.whiteSpace="pre-line";
+ el("finance").textContent=
+ "Oylik sof natija: "+profit.toLocaleString()+" "+currency+"\n"+
+ "Yillik sof natija: "+annual.toLocaleString()+" "+currency+"\n"+
+ "Taxminiy yillik ROI: "+roi+"\n"+
+ "Sarmoyani qoplash muddati: "+payback;
+}
+
+function getProjects(){
+ try{
+  const data=JSON.parse(localStorage.getItem("muzaffarBusinessProjects")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch{return []}
+}
+
+function saveProject(){
+ const answer=el("answer").textContent;
+ if(!answer){
+  el("status").textContent="Avval loyiha yarating.";
+  return;
+ }
+ const projects=getProjects();
+ projects.unshift({
+  title:services[selected][1],
+  country:el("country").value,
+  industry:el("industry").value,
+  capital:el("capital").value,
+  question:el("question").value,
+  selected:selected,
+  answer:answer,
+  date:new Date().toLocaleString("uz-UZ")
+ });
+ try{
+  localStorage.setItem("muzaffarBusinessProjects",JSON.stringify(projects.slice(0,30)));
+  el("status").textContent="Loyiha ushbu brauzerda saqlandi.";
+  renderProjects();
+ }catch{
+  el("status").textContent="Brauzer xotirasiga saqlab bo‘lmadi.";
+ }
+}
+
+function renderProjects(){
+ const container=el("projects");
+ container.replaceChildren();
+ const projects=getProjects();
+
+ if(!projects.length){
+  container.textContent="Hozircha saqlangan loyihalar yo‘q.";
+  return;
+ }
+
+ projects.forEach((p,i)=>{
+  const card=document.createElement("div");
+  card.className="panel";
+
+  const title=document.createElement("h3");
+  title.textContent=p.title+" — "+p.country;
+  card.appendChild(title);
+
+  const date=document.createElement("p");
+  date.textContent=p.date;
+  card.appendChild(date);
+
+  const open=document.createElement("button");
+  open.className="secondary";
+  open.textContent="Loyihani ochish";
+  open.onclick=()=>{
+   if(busy)return;
+   selectService(p.selected);
+   el("country").value=p.country;
+   el("industry").value=p.industry;
+   el("capital").value=p.capital;
+   el("question").value=p.question;
+   el("answer").textContent=p.answer;
+  };
+  card.appendChild(open);
+
+  const remove=document.createElement("button");
+  remove.className="secondary";
+  remove.textContent="O‘chirish";
+  remove.onclick=()=>{
+   if(!confirm("Loyihani o‘chirasizmi?"))return;
+   const list=getProjects();
+   list.splice(i,1);
+   try{
+    localStorage.setItem("muzaffarBusinessProjects",JSON.stringify(list));
+    renderProjects();
+   }catch{
+    alert("Loyihani o‘chirib bo‘lmadi.");
+   }
+  };
+  card.appendChild(remove);
+  container.appendChild(card);
+ });
+}
+
+renderProjects();
+</script>
+</body>
+</html>
