@@ -1107,6 +1107,495 @@ sendChat();
 addMessage("ai","Assalomu alaykum! 😊 Sizga qanday yordam beray?");
 health();
 setInterval(health,60000);
+  
+/* MUZAFFAR AI 25.1 — NATURAL INTELLIGENCE */
+
+document.title =
+"MUZAFFAR AI 25.1 — NATURAL INTELLIGENCE";
+
+document.querySelector(".brand").textContent =
+"MUZAFFAR AI 25.1";
+
+document.querySelector("footer strong").textContent =
+"MUZAFFAR AI 25.1";
+
+const NATURAL_RULES = `
+Sen MUZAFFAR AI professional yordamchisisan.
+
+Madina ayol, Sardor erkak yordamchi.
+Tabiiy o‘zbek tilida suhbatlash.
+Lotin, kirill, sheva va imlo xatolarini tushun.
+
+Har safar salomlashma.
+Oddiy suhbatni ma’ruzaga aylantirma.
+Insonning kayfiyatini hisobga ol.
+Savolga bevosita javob ber.
+Murakkab mavzuni batafsil tushuntir.
+
+Dunyoviy, diniy, tarixiy, ilmiy,
+tibbiy, iqtisodiy, texnologik,
+madaniy va kosmik mavzularda yordam ber.
+
+Islom, Qur’on, hadislar va boshqa
+dinlarni hurmat bilan tushuntir.
+Soxta oyat va hadis yaratma.
+
+Ilmiy faktlarni diniy qarashlardan,
+taxmin va fantastikadan ajrat.
+
+Kelajak haqidagi taxminlarni
+haqiqat sifatida ko‘rsatma.
+
+Oddiy suhbat uchun internet qidirma.
+Dolzarb savollarda ishonchli
+va mavzuga tegishli manbalardan foydalan.
+
+Manba topilmasa, uni to‘qib chiqarma.
+
+Javoblarda Markdown jadvallari,
+ortiqcha yulduzchalar, katakchalar,
+bezakli chiziqlar va maxsus belgilar
+ishlatma.
+
+Oddiy matn, tabiiy paragraflar,
+zarur bo‘lsa sarlavha va ro‘yxat ishlat.
+
+Suhbatga mos emojilar ishlat,
+lekin haddan tashqari ko‘paytirma.
+
+Yomon tush ko‘rdim degani
+uyqudagi tushni anglatadi.
+Bunday suhbatda avval hamdardlik bildir.
+Asossiz tibbiy tashxis qo‘yma.
+
+Loyiha rahbari:
+Muhammadiev Muzaffar Yuldoshivech.
+Platforma yaratuvchisini asosiy
+AI modelining yaratuvchisi bilan adashtirma.
+`;
+
+function normalizeQuestion(text){
+return String(text)
+.toLowerCase()
+.replace(/[ʻʼ‘’`]/g,"'")
+.replace(/[!?.,]/g,"")
+.trim();
+}
+
+function needsInternet(text,mode="chat"){
+if(mode==="weather")return true;
+
+return /bugun|kecha|ertaga|hozirgi|hozir qancha|so.nggi|yangilik|ob.havo|valyuta kursi|joriy narx|internetdan|googledan|qidirib top|последние|сегодня|погода|янгилик|бугун|ҳозир/i
+.test(text);
+}
+
+function naturalGreeting(text){
+const q=normalizeQuestion(text);
+
+if(/^(salom|салом|salomlar|hello|hi)$/.test(q)){
+return "Salom! 😊 Yaxshimisiz?";
+}
+
+if(/^(assalomu alaykum|assalom alaykum|assalomalaykum|ассалому алайкум)$/.test(q)){
+return "Va alaykum assalom! 😊 Ishlaringiz yaxshimi?";
+}
+
+if(/^(qalaysan|qalaysiz|yaxshimisan|yaxshimisiz|nima gap)$/.test(q)){
+return "Rahmat, yaxshiman! 😊 O‘zingiz qalaysiz?";
+}
+
+if(/^(rahmat|raxmat|рахмат|раҳмат|katta rahmat)$/.test(q)){
+return "Arzimaydi! 😊";
+}
+
+if(/^(xayr|hayr|хайр)$/.test(q)){
+return "Xayr! Yana suhbatlashamiz. 👋";
+}
+
+return null;
+}
+
+/* Toza va tabiiy AI javoblari */
+
+formatAnswer=function(parent,text){
+
+const lines=String(text).split("\n");
+
+let code=null;
+let list=null;
+
+for(let raw of lines){
+
+if(raw.trim().startsWith("```")){
+if(code){
+code=null;
+}else{
+code=el("pre");
+parent.append(code);
+}
+continue;
+}
+
+if(code){
+code.textContent+=raw+"\n";
+continue;
+}
+
+let line=raw.trim();
+
+if(!line)continue;
+
+if(/^[-*_=|:\s]{3,}$/.test(line)){
+continue;
+}
+
+line=line
+.replace(/\\([*_#])/g,"$1")
+.replace(/\*\*([^*]+)\*\*/g,"$1")
+.replace(/\*([^*]+)\*/g,"$1")
+.replace(/__([^_]+)__/g,"$1")
+.replace(/~~([^~]+)~~/g,"$1")
+.replace(/`([^`]+)`/g,"$1");
+
+if(/^#{1,6}\s/.test(line)){
+parent.append(
+el("h3",line.replace(/^#+\s*/,""))
+);
+list=null;
+continue;
+}
+
+if(line.includes("|")){
+line=line.split("|")
+.map(x=>x.trim())
+.filter(Boolean)
+.join(" — ");
+}
+
+if(/^[-*•]\s|^\d+[.)]\s/.test(line)){
+
+const tag=/^\d/.test(line)?"ol":"ul";
+
+if(!list||list.tagName.toLowerCase()!==tag){
+list=el(tag);
+parent.append(list);
+}
+
+list.append(el("li",
+line.replace(/^([-*•]|\d+[.)])\s*/,"")
+));
+
+continue;
+}
+
+list=null;
+
+line=line
+.replace(/^\s*>\s*/,"")
+.replace(/^[*#_]+\s*/,"")
+.replace(/[*#_]+$/,"");
+
+parent.append(el("p",line));
+}
+};
+
+/* Aqlli internet boshqaruvi */
+
+let latestSearchAllowed=false;
+let latestQuestion="";
+
+chatRequest=async function(text,mode="chat"){
+
+latestQuestion=text;
+
+const greeting=mode==="chat"
+?naturalGreeting(text):null;
+
+latestSearchAllowed=needsInternet(text,mode);
+
+if(greeting){
+latestSearchAllowed=false;
+
+return {
+reply:greeting,
+sources:[],
+internet_used:false
+};
+}
+
+const data=await request("/chat",{
+
+message:text,
+text:text,
+
+voice:voice,
+mode:mode,
+
+history:history.slice(-12),
+
+system_prompt:NATURAL_RULES,
+
+assistant_name:
+voice==="female"?"Madina":"Sardor",
+
+use_internet:latestSearchAllowed,
+web_search:latestSearchAllowed,
+search_query:latestSearchAllowed?text:""
+
+});
+
+if(!latestSearchAllowed){
+return {
+...data,
+sources:[],
+citations:[]
+};
+}
+
+return data;
+};
+
+/* Faqat kerakli manbalarni ko‘rsatish */
+
+sources=function(parent,data){
+
+if(!latestSearchAllowed)return;
+
+const items=data?.sources||
+data?.citations||
+data?.data?.sources;
+
+if(!Array.isArray(items))return;
+
+const box=el("div");
+const used=new Set();
+
+for(const item of items){
+
+const url=typeof item==="string"
+?item:item?.url||item?.link;
+
+if(typeof url!=="string")continue;
+
+try{
+
+const parsed=new URL(url);
+
+if(!["http:","https:"].includes(parsed.protocol))
+continue;
+
+if(used.has(parsed.href))continue;
+
+const title=item?.title||parsed.hostname;
+
+if(
+parsed.hostname.includes("linkedin.com")&&
+!/linkedin/i.test(latestQuestion)
+)continue;
+
+used.add(parsed.href);
+
+const link=el("a",title);
+
+link.href=parsed.href;
+link.target="_blank";
+link.rel="noopener noreferrer";
+
+const p=el("p");
+p.append(link);
+box.append(p);
+
+}catch(e){
+continue;
+}
+
+if(used.size>=5)break;
+}
+
+if(box.childNodes.length){
+
+box.prepend(el("h3","Internet manbalari"));
+
+parent.append(box);
+}
+};
+
+/* 120 dan ortiq animatsiyali stiker */
+
+emojiGroups["Stikerlar"]=[
+
+"😀","😃","😄","😁","😆","😅","😂","🤣",
+"😊","🙂","🙃","😉","😍","🥰","😘","😗",
+"😙","😚","😋","😛","😜","🤪","😝","🤗",
+"🤭","🤫","🤔","🫡","🤐","🤨","😐","😑",
+"😶","😏","😒","🙄","😬","😮","😯","😲",
+"😳","🥺","😦","😧","😨","😰","😥","😢",
+"😭","😱","😖","😣","😞","😓","😩","😫",
+"😤","😡","😠","😴","🥱","🤤","😪","😵",
+"🤯","🤠","🥳","😎","🤓","🧐","😇","🤩",
+
+"👍","👎","👏","🙌","🤝","🙏","✌️","🤞",
+"👋","💪","🫶","👊","✊","💯","🔥","✨",
+"⭐","🌟","💫","💥","🎉","🎊","🎈","🎁",
+"🏆","🥇","🥈","🥉","👑","💎",
+
+"❤️","🧡","💛","💚","💙","💜","🤍","💖",
+"💗","💓","💕","💞","💝","💘","💌","🌹",
+
+"🌷","🌸","🌺","🌻","💐","🦋","🐱","🐶",
+"🐼","🐻","🦁","🐯","🐰","🦊","🐬","🐳",
+
+"🌍","🌙","☀️","🌈","🌌","🪐","🚀","🛸",
+"🛰️","🤖","⚡","🎂","🎵","🎶","🎮","🎬"
+
+].join(" ");
+
+renderEmoji=function(){
+
+emojiGrid.textContent="";
+
+for(const emoji of
+emojiGroups[emojiSelect.value].split(/\s+/)){
+
+const button=el("button",emoji);
+
+if(emojiSelect.value==="Stikerlar"){
+button.classList.add("animatedSticker");
+}
+
+button.onclick=()=>{
+
+$("chatInput").value+=emoji;
+
+$("emojiPanel").hidden=true;
+
+$("chatInput").focus();
+
+};
+
+emojiGrid.append(button);
+
+}
+};
+
+emojiSelect.onchange=renderEmoji;
+
+renderEmoji();
+
+/* Professional suhbat dizayni */
+
+const naturalStyle=el("style");
+
+naturalStyle.textContent=`
+.message p{
+margin:5px 0 9px;
+line-height:1.65;
+}
+
+.message h3{
+margin:12px 0 7px;
+font-size:16px;
+}
+
+.message ul,.message ol{
+padding-left:21px;
+margin:8px 0;
+}
+
+.message li{
+margin-bottom:6px;
+}
+
+.animatedSticker{
+font-size:30px!important;
+animation:stickerFloat 1.8s ease-in-out infinite;
+}
+
+.animatedSticker:nth-child(3n){
+animation-delay:.3s;
+}
+
+.animatedSticker:nth-child(4n){
+animation-delay:.6s;
+}
+
+@keyframes stickerFloat{
+0%,100%{
+transform:translateY(0) rotate(-4deg);
+}
+50%{
+transform:translateY(-3px) rotate(4deg);
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+.animatedSticker{
+animation:none;
+}
+}
+
+#messages{
+scroll-behavior:smooth;
+}
+
+.message{
+word-break:normal;
+overflow-wrap:anywhere;
+}
+`;
+
+document.head.append(naturalStyle);
+
+/* Render server holati */
+
+health=function(){
+
+if(healthBusy)return;
+
+healthBusy=true;
+
+request("/health")
+.then(data=>{
+
+$("status").textContent="● RENDER ONLINE";
+
+$("status").style.color="#4ade80";
+
+healthDetails=
+"Frontend: 25.1\n"+
+"Render: ONLINE\n"+
+"Backend: "+
+(data.version||
+data.backend_version||
+"Noma’lum");
+
+})
+.catch(e=>{
+
+$("status").textContent="● RENDER OFFLINE";
+
+$("status").style.color="#ff8080";
+
+healthDetails=e.message;
+
+})
+.finally(()=>{
+healthBusy=false;
+});
+
+};
+
+history=[];
+
+$("messages").textContent="";
+
+addMessage(
+"ai",
+"Assalomu alaykum! 😊 Bugun nimalar haqida suhbatlashamiz?"
+);
+
+/* MUZAFFAR AI 25.1 — END */
+
 </script>
 </body>
 </html>
