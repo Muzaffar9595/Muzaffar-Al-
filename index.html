@@ -1,274 +1,2008 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030611">
-<title>MUZAFFAR AI 20.0 — PROFESSIONAL INTELLIGENCE EDITION</title>
+<title>MUZAFFAR AI 21.1 — GLOBAL LIVE INTELLIGENCE</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
+:root{
+ --bg:#030611;
+ --panel:#09162b;
+ --cyan:#65eaff;
+ --gold:#ffda75;
+ --green:#50e6a5;
+ --red:#ff657d;
+ --text:#eff8ff;
+ --muted:#9bb0c9;
+ --border:#284665;
+}
 *{box-sizing:border-box}
-:root{--bg:#030611;--panel:#0a1730;--cyan:#65eaff;--gold:#ffda75;--green:#50e6a5;--red:#ff657d;--text:#eff8ff;--muted:#9bb0c9;--border:#284665}
-body{margin:0;background:radial-gradient(ellipse at top left,#142d55,transparent 45%),#030611;color:var(--text);font:15px Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:100;background:#030817f5;border-bottom:1px solid var(--border);padding:14px}
-.header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:21px;font-weight:900;color:var(--cyan)}small,.note{color:var(--muted);font-size:12px;line-height:1.6}
-.logo small{display:block;font-size:8px;color:var(--gold);letter-spacing:1px}
-#status{font-size:10px;color:var(--green)}
-main{max-width:1200px;margin:auto;padding:12px}
-.hero,.panel{background:linear-gradient(135deg,#102744,#071124);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:14px}
-.hero h1{font-size:clamp(26px,6vw,46px);margin:12px 0}
-h1 span,h2,h3,a{color:var(--cyan)}h2{font-size:20px}h3{font-size:16px}
-.assistants,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.assistant,.service{background:#071329;border:1px solid var(--border);border-radius:15px;padding:12px;color:var(--text)}
-.assistant{text-align:center}.assistant.selected{border-color:var(--cyan);box-shadow:0 0 20px #65eaff33}
-.assistant img{width:100%;height:180px;object-fit:cover;object-position:top;border-radius:10px}
-.assistant strong{display:block;color:var(--cyan);margin:8px}
-.wave{display:flex;justify-content:center;align-items:center;gap:4px;height:22px}
-.wave i{width:4px;height:4px;background:var(--cyan);border-radius:4px}
-.speaking .wave i{animation:wave .5s infinite alternate}.wave i:nth-child(2n){animation-delay:.2s}
-@keyframes wave{to{height:20px}}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-button{border:1px solid var(--border);background:#142e4c;color:var(--text);border-radius:11px;padding:11px}
-button.primary{background:#1265a1;border-color:#398ac1;font-weight:bold}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#142c50,#030611 65%);
+ background-attachment:fixed;
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+#stars{
+ position:fixed;inset:0;
+ pointer-events:none;z-index:-1;
+}
+.star{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.1}
+ to{opacity:1;box-shadow:0 0 10px #65eaff}
+}
+header{
+ position:sticky;top:0;z-index:1000;
+ background:#030611ed;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+ padding:12px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.brand{
+ display:flex;align-items:center;gap:10px;
+ color:var(--cyan);font-weight:bold;
+}
+.logo{
+ width:44px;height:44px;
+ display:grid;place-items:center;
+ border:2px solid var(--cyan);
+ border-radius:50%;
+ animation:glow 3s infinite;
+}
+@keyframes glow{
+ 0%,100%{box-shadow:0 0 10px #65eaff44}
+ 50%{box-shadow:0 0 35px #65eaffaa}
+}
+#serverStatus{
+ font-size:11px;color:var(--gold);
+}
+nav{
+ display:flex;gap:8px;overflow:auto;
+ padding:12px;max-width:1200px;margin:auto;
+}
+button,input,textarea,select{font:inherit}
+button{
+ cursor:pointer;color:var(--text);
+ background:linear-gradient(135deg,#17334f,#101b32);
+ border:1px solid var(--border);
+ border-radius:12px;padding:12px;
+ transition:.2s;
+}
+button:hover{
+ border-color:var(--cyan);
+ box-shadow:0 0 20px #65eaff33;
+}
 button:disabled{opacity:.5;cursor:not-allowed}
-.service{text-align:left;min-height:105px}.service b{display:block;margin:8px 0;font-size:13px}.service span{font-size:26px}
-nav,.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-nav{flex-wrap:nowrap;overflow:auto}nav button{white-space:nowrap;font-size:12px}
-.row button{flex:1;font-size:12px}
-label{display:block;margin:12px 0 6px;color:var(--muted);font-size:12px}
-input,textarea,select{width:100%;background:#030b1b;border:1px solid var(--border);border-radius:10px;color:white;padding:12px}
-textarea{min-height:100px;resize:vertical}input:focus,textarea:focus{outline:1px solid var(--cyan)}
+nav button{white-space:nowrap;font-size:13px}
+.primary{
+ background:linear-gradient(135deg,#007ba9,#4934b9);
+ border-color:var(--cyan);font-weight:bold;
+}
+main{max-width:1200px;margin:auto;padding:12px}
+.hero{
+ text-align:center;
+ padding:30px 12px;
+ background:linear-gradient(145deg,#102741aa,#080c20aa);
+ border:1px solid var(--border);
+ border-radius:24px;
+ overflow:hidden;
+}
+.eyebrow{
+ color:var(--cyan);font-size:10px;
+ letter-spacing:3px;
+}
+.core{
+ position:relative;
+ width:180px;height:180px;
+ margin:25px auto;
+ display:grid;place-items:center;
+}
+.core-center{
+ width:105px;height:105px;
+ display:grid;place-items:center;
+ background:radial-gradient(circle,#167ba4,#06172e);
+ border:2px solid var(--cyan);
+ border-radius:50%;
+ font-size:35px;font-weight:bold;
+ animation:glow 3s infinite;
+}
+.orbit{
+ position:absolute;inset:5px;
+ border:1px solid #65eaff88;
+ border-radius:50%;
+ animation:rotate 7s linear infinite;
+}
+.orbit:nth-child(2){
+ inset:15px;
+ border-color:#ad78ff;
+ animation-duration:4s;
+ animation-direction:reverse;
+}
+.orbit:nth-child(3){
+ inset:0;animation-duration:11s;
+}
+.orbit:after{
+ content:"";position:absolute;
+ top:0;left:50%;
+ width:9px;height:9px;
+ border-radius:50%;
+ background:var(--gold);
+ box-shadow:0 0 14px var(--gold);
+}
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+h1{
+ font-size:clamp(28px,6vw,52px);
+ color:var(--cyan);
+ margin:10px 0;
+ text-shadow:0 0 25px #65eaff66;
+}
+h2{font-size:21px;color:var(--cyan)}
+h3{font-size:17px}
+.edition{
+ color:var(--gold);
+ font-size:12px;letter-spacing:2px;
+}
+.muted{
+ color:var(--muted);
+ font-size:13px;line-height:1.6;
+}
+.avatars{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;max-width:600px;
+ margin:25px auto 0;
+}
+.avatar{
+ border:1px solid var(--border);
+ border-radius:18px;
+ background:#071325;padding:10px;
+ overflow:hidden;
+}
+.avatar.active{
+ border-color:var(--cyan);
+ box-shadow:0 0 20px #65eaff44;
+}
+.avatar img{
+ width:100%;height:190px;
+ object-fit:cover;object-position:center top;
+ border-radius:12px;
+}
+.avatar button{width:100%}
+.wave{
+ display:flex;align-items:center;
+ justify-content:center;gap:4px;height:24px;
+}
+.wave i{
+ width:3px;height:5px;
+ background:var(--cyan);border-radius:4px;
+}
+.speaking .wave i{
+ animation:wave .6s infinite alternate;
+}
+.wave i:nth-child(2n){animation-delay:.2s}
+.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes wave{to{height:23px}}
+.panel{
+ background:#09162bed;
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:16px;margin:16px 0;
+}
 .hidden{display:none!important}
-#messages{height:clamp(300px,55vh,700px);overflow:auto;padding:10px;background:#030a18;border:1px solid var(--border);border-radius:14px}
-.message{margin:12px 0;padding:13px;border-radius:14px;line-height:1.65;overflow-wrap:anywhere}
-.message.user{background:#153c60;margin-left:12%;white-space:pre-wrap}
-.message.assistant{background:#101e35;border:1px solid var(--border)}
-.message.system{color:var(--gold);font-size:12px;white-space:pre-wrap}
-.message-head{font-size:11px;color:var(--cyan);margin-bottom:8px}
-.message-actions{display:flex;gap:8px;margin-top:10px}.message-actions button{font-size:11px;padding:6px 10px}
-.result{background:#030b1b;border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
-.plain{white-space:pre-wrap}
-.markdown p{margin:8px 0}.markdown pre{overflow:auto;background:#02050c;padding:12px;border-radius:8px;white-space:pre}
-.markdown code{font-family:monospace}.markdown table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}
-.markdown th,.markdown td{border:1px solid var(--border);padding:8px}.markdown img{max-width:100%}
-.preview{display:block;width:100%;max-height:480px;object-fit:contain;background:#02050c;border-radius:12px;margin-top:12px}
-#map{height:350px;border-radius:12px;z-index:1}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:12px;line-height:1.8}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.assistants{max-width:600px}.assistant img{height:260px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.services{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+.service{
+ min-height:135px;
+ background:linear-gradient(145deg,#102b45,#090e20);
+ border-radius:18px;
+ text-align:center;padding:15px 8px;
+}
+.service-icon{
+ display:grid;place-items:center;
+ width:60px;height:60px;
+ margin:0 auto 12px;
+ background:linear-gradient(135deg,#154766,#29164b);
+ border-radius:20px;font-size:30px;
+ animation:float 4s ease-in-out infinite;
+ box-shadow:0 0 18px #65eaff33;
+}
+.service:nth-child(2n) .service-icon{animation-delay:1s}
+.service:nth-child(3n) .service-icon{animation-delay:2s}
+@keyframes float{
+ 50%{transform:translateY(-6px) rotate(5deg)}
+}
+.service-name{font-size:13px;font-weight:bold}
+.service-state{font-size:10px;color:var(--muted);margin-top:6px}
+input,textarea,select{
+ width:100%;padding:13px;
+ color:var(--text);
+ background:#050e20;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin:6px 0 12px;
+ outline:none;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--cyan);
+}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+.actions{
+ display:flex;flex-wrap:wrap;gap:8px;
+ margin:10px 0;
+}
+.actions button{flex:1}
+.messages{
+ display:flex;flex-direction:column;gap:12px;
+ min-height:220px;max-height:65vh;
+ overflow:auto;padding:8px 0 18px;
+}
+.message{
+ padding:14px;max-width:96%;
+ border-radius:16px;line-height:1.65;
+ overflow-wrap:anywhere;
+}
+.message.user{
+ align-self:flex-end;
+ background:#14345a;
+ white-space:pre-wrap;
+}
+.message.assistant{
+ align-self:flex-start;
+ background:#101e34;
+ border:1px solid #253e5b;
+}
+.message.system{font-size:13px;color:var(--muted)}
+.message-name{
+ font-size:11px;color:var(--cyan);
+ font-weight:bold;margin-bottom:7px;
+}
+.message p{margin:5px 0 10px}
+pre{
+ background:#030916;padding:12px;
+ border-radius:10px;overflow:auto;
+}
+table{border-collapse:collapse}
+td,th{border:1px solid var(--border);padding:8px}
+a{color:var(--cyan)}
+.result{
+ margin-top:15px;line-height:1.65;
+ overflow-wrap:anywhere;
+}
+.result img,.result video,.message img,.message video{
+ display:block;max-width:100%;max-height:550px;
+ border-radius:15px;margin:12px auto;
+}
+.preview{
+ display:block;max-width:100%;max-height:250px;
+ border-radius:15px;margin:10px auto;
+}
+.download{
+ display:inline-block;padding:12px;
+ border:1px solid var(--cyan);
+ border-radius:10px;
+ background:#123e51;
+ text-decoration:none;margin:8px 0;
+}
+.health-row{
+ display:flex;justify-content:space-between;
+ gap:10px;padding:8px 0;
+ border-bottom:1px solid #24334a;
+ font-size:13px;
+}
+.ok{color:var(--green)}
+.warn{color:var(--gold)}
+.error{color:var(--red)}
+#map{
+ height:420px;
+ border-radius:15px;background:#0b172a;
+}
+footer{
+ text-align:center;padding:35px 15px;
+ color:var(--muted);
+ font-size:12px;line-height:1.8;
+}
+@media(max-width:600px){
+ .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .avatar img{height:150px}
+ .panel{padding:12px}
+ #map{height:330px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important}
+}
 </style>
 </head>
+
 <body>
-<header><div class="header-inner"><div class="logo">MUZAFFAR AI<small>PROFESSIONAL INTELLIGENCE • 2076</small></div><div id="status">● TEKSHIRILMOQDA</div></div></header>
+
+<div id="stars"></div>
+
+<header>
+ <div class="brand">
+  <div class="logo">AI</div>
+  <div>MUZAFFAR AI<br>
+   <small class="muted">GLOBAL AI 21.1</small>
+  </div>
+ </div>
+ <div id="serverStatus">● Tekshirilmoqda</div>
+</header>
+
+<nav>
+ <button onclick="show('home')">🏠 Bosh sahifa</button>
+ <button onclick="show('chat')">💬 AI Chat</button>
+ <button onclick="openStudio('image')">🎨 Rasm</button>
+ <button onclick="openStudio('video')">🎬 Video</button>
+ <button onclick="openLab('robotics')">🤖 Robot</button>
+ <button onclick="show('satellite')">🛰️ Satellite</button>
+</nav>
+
 <main>
-<section class="hero" id="hero">
-<small>ARTIFICIAL INTELLIGENCE • GLOBAL SYSTEM</small>
-<h1>MUZAFFAR <span>AI 20.0</span></h1>
-<p>Bugunning aqli, kelajakning imkoniyati!</p>
-<div class="assistants">
-<div class="assistant" id="maleCard"><img src="./file_00000000af608210b14bac56001732b2.png" alt="Sardor"><strong>SARDOR</strong><small>Erkak AI yordamchi</small><div class="wave"><i></i><i></i><i></i><i></i></div><button onclick="selectVoice('male')">Sardorni tanlash</button></div>
-<div class="assistant selected" id="femaleCard"><img src="./file_0000000034bc81f49216456ca9d20490.png" alt="Madina"><strong>MADINA</strong><small>Ayol AI yordamchi</small><div class="wave"><i></i><i></i><i></i><i></i></div><button onclick="selectVoice('female')">Madinani tanlash</button></div>
-</div></section>
-<nav><button onclick="show('home')">Bosh sahifa</button><button onclick="show('chat')">AI suhbat</button><button onclick="openLab('robotics')">Robotlar</button><button onclick="openLab('business')">Biznes</button><button onclick="openLab('future')">Kelajak 2076</button><button onclick="show('satellite')">ISS</button></nav>
-<section id="home" class="panel"><h2>21 TA AI XIZMAT</h2><div id="services" class="grid"></div><h3>GLOBAL SYSTEM STATUS</h3><div id="health" class="result plain">Tekshirilmoqda...</div><button onclick="checkHealth()">Qayta tekshirish</button></section>
-<section id="chat" class="panel hidden">
-<h2>Professional AI suhbat</h2><p class="note">Yordamchi: <b id="voiceName">Madina</b> · 40 xabargacha kontekst</p>
-<div id="messages" role="log" aria-live="polite"></div>
-<label for="question">Xabaringiz</label><textarea id="question" maxlength="20000" placeholder="Istalgan savolingizni yozing..."></textarea>
-<div class="row"><button class="primary" id="send" onclick="sendChat()">Yuborish</button><button id="mic" onclick="recordVoice()">🎙 Gapirish</button><button onclick="clearChat()">Yangi suhbat</button></div>
-<div class="row"><button id="voiceToggle" onclick="toggleVoice()">🔊 Ovoz yoqilgan</button><button onclick="speak(lastAnswer)">Qayta eshitish</button><button onclick="stopAudio()">To‘xtatish</button></div>
-<div id="audioStatus" class="note"></div>
-<p class="note">Suhbat tarixi ushbu brauzerda saqlanadi. Umumiy telefonda maxfiy ma’lumot kiritmang. Yangi suhbat tugmasi mahalliy tarixni tozalaydi.</p>
+
+<section id="hero" class="hero">
+ <div class="eyebrow">ARTIFICIAL INTELLIGENCE • 2076</div>
+
+ <div class="core">
+  <div class="orbit"></div>
+  <div class="orbit"></div>
+  <div class="orbit"></div>
+  <div class="core-center">AI</div>
+ </div>
+
+ <h1>MUZAFFAR AI</h1>
+ <div class="edition">GLOBAL LIVE INTELLIGENCE EDITION</div>
+ <p>Bugunning aqli, kelajakning imkoniyati!</p>
+ <p class="muted">24 ta professional AI xizmati</p>
+
+ <div class="avatars">
+  <div id="maleAvatar" class="avatar">
+   <img src="./file_00000000af608210b14bac56001732b2.png"
+    alt="Sardor" onerror="this.style.display='none'">
+   <h3>SARDOR</h3>
+   <p class="muted">Erkak AI yordamchi</p>
+   <div class="wave">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+   </div>
+   <button onclick="selectVoice('male');show('chat')">
+    Sardorni tanlash
+   </button>
+  </div>
+
+  <div id="femaleAvatar" class="avatar active">
+   <img src="./file_0000000034bc81f49216456ca9d20490.png"
+    alt="Madina" onerror="this.style.display='none'">
+   <h3>MADINA</h3>
+   <p class="muted">Ayol AI yordamchi</p>
+   <div class="wave">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+   </div>
+   <button onclick="selectVoice('female');show('chat')">
+    Madinani tanlash
+   </button>
+  </div>
+ </div>
 </section>
-<section id="studio" class="panel hidden"><h2 id="studioTitle"></h2><div id="studioContent"></div></section>
-<section id="lab" class="panel hidden"><h2 id="labTitle"></h2><div id="labFields"></div><label for="labInput">Savol yoki vazifa</label><textarea id="labInput"></textarea><div class="row"><button id="labRun" class="primary" onclick="runLab()">AI tahlil</button><button onclick="copyText(labAnswer)">Nusxalash</button></div><div id="labResult" class="result markdown"></div></section>
-<section id="satellite" class="panel hidden"><h2>🛰 ISS kuzatuvi</h2><div id="issInfo" class="result plain"></div><div id="map"></div><div class="row"><button onclick="updateISS()">Yangilash</button><button onclick="focusISS()">ISS</button><button onclick="map&&map.setView([41.3,64.6],6)">O‘zbekiston</button></div><p class="note">Ochiq manbadagi koordinatalar. Jonli kamera videosi emas.</p></section>
+
+<section id="home" class="panel page">
+ <h2>MUZAFFAR AI — 24 TA XIZMAT</h2>
+ <div id="services" class="services"></div>
+ <h2>Server va tizim holati</h2>
+ <div id="healthInfo">Tekshirilmoqda...</div>
+ <button onclick="checkHealth()">↻ Qayta tekshirish</button>
+</section>
+
+<section id="chat" class="panel page hidden">
+ <h2>💬 Professional AI Chat</h2>
+
+ <div class="actions">
+  <button onclick="selectVoice('male')">Sardor</button>
+  <button onclick="selectVoice('female')">Madina</button>
+  <button id="voiceToggle" onclick="toggleVoice()">🔊 ON</button>
+ </div>
+
+ <p class="muted">
+  Faol yordamchi: <strong id="voiceName">Madina</strong>
+ </p>
+
+ <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+ <textarea id="question" maxlength="20000"
+  placeholder="Istalgan mavzuda savol bering..."></textarea>
+
+ <div id="chatAttachment" class="hidden">
+  <input id="chatImage" type="file"
+   accept="image/png,image/jpeg,image/webp">
+ </div>
+
+ <div class="actions">
+  <button onclick="$('chatAttachment').classList.toggle('hidden')">📎 Rasm</button>
+  <button id="micButton" onclick="recordVoice()">🎙️ Ovoz</button>
+  <button id="sendButton" class="primary" onclick="sendChat()">➤ Yuborish</button>
+ </div>
+
+ <div class="actions">
+  <button onclick="speak(lastAnswer)">🔊 Takrorlash</button>
+  <button onclick="stopAudio()">⏹ To‘xtatish</button>
+  <button onclick="clearChat()">🗑 Tozalash</button>
+ </div>
+
+ <div id="audioStatus" class="muted"></div>
+ <p class="muted">Suhbat tarixi ushbu brauzerda saqlanadi.</p>
+</section>
+
+<section id="studio" class="panel page hidden">
+ <h2 id="studioTitle"></h2>
+ <div id="studioContent"></div>
+ <div id="studioResult" class="result"></div>
+</section>
+
+<section id="lab" class="panel page hidden">
+ <h2 id="labTitle"></h2>
+ <div id="labFields"></div>
+ <textarea id="labInput" placeholder="Topshiriq yoki savolingiz..."></textarea>
+ <button id="labRun" class="primary" onclick="runLab()">AI bilan boshlash</button>
+ <div id="labResult" class="result"></div>
+</section>
+
+<section id="satellite" class="panel page hidden">
+ <h2>🛰️ LIVE SATELLITE STUDIO</h2>
+ <p class="muted">Xalqaro kosmik stansiya kuzatuvi</p>
+ <p id="issInfo">Yuklanmoqda...</p>
+ <div id="map"></div>
+ <div class="actions">
+  <button onclick="updateISS()">↻ Yangilash</button>
+  <button onclick="focusISS()">ISS</button>
+  <button onclick="map?.setView([41.3,64.6],5)">O‘zbekiston</button>
+  <button onclick="map?.setView([38.4,68],9)">Uzun tumani</button>
+ </div>
+</section>
+
 </main>
-<footer>MUZAFFAR AI 20.0 — PROFESSIONAL INTELLIGENCE EDITION<br>Bugunning aqli, kelajakning imkoniyati!<br>Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech</footer>
+
+<footer>
+ <strong style="color:#65eaff">MUZAFFAR AI 21.1</strong><br>
+ GLOBAL LIVE INTELLIGENCE EDITION<br>
+ Bugunning aqli, kelajakning imkoniyati!<br>
+ Loyiha rahbari: Muhammadiev Muzaffar Yuldoshivech<br>
+ © 2026 MUZAFFAR AI
+</footer>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
 <script>
 "use strict";
-const API="https://muzaffar-al-3.onrender.com", $=id=>document.getElementById(id);
+
+const API="https://muzaffar-al-3.onrender.com";
+const $=id=>document.getElementById(id);
 const KEY="muzaffar_ai_20_history";
-let history=[],voice="female",voiceEnabled=true,busy=false,lastAnswer="",audio=null,audioURL="",audioSeq=0,recorder=null,micPending=false,stream=null,current="home",studioType="",studioSeq=0,labType="",labSeq=0,labAnswer="",map=null,marker=null,issTimer=null,issPosition=null,issBusy=false;
+
+let voice="female";
+let voiceEnabled=true;
+let history=[];
+let busy=false;
+let lastAnswer="";
+let audio=null;
+let audioURL=null;
+let audioSeq=0;
+let recorder=null;
+let stream=null;
+let micPending=false;
+let current="home";
+let studioType="image";
+let studioSeq=0;
+let labType="science";
+let labSeq=0;
+let health=null;
+let schema=null;
+let schemaPromise=null;
+let map=null;
+let marker=null;
+let issTimer=null;
+let issPosition=null;
+let issBusy=false;
 const urls=new Set();
+
 const services=[
-["🤖","AI SUHBAT","chat","chat"],["🎨","AI RASM","studio","image"],["📕","PDF HUJJAT","studio","pdf"],["📘","WORD DOCX","studio","docx"],["📊","EXCEL XLSX","studio","xlsx"],["🎙️","OVOZLI AI","chat","chat"],["🦾","ROBOTOTEXNIKA","lab","robotics"],["🌌","KOSMOS","lab","cosmic"],["🔬","ILM-FAN","lab","science"],["🌍","YER SAYYORASI","lab","earth"],["🛰️","SUN’IY YO‘LDOSH","satellite","satellite"],["🏙️","KELAJAK 2076","lab","future"],["✨","FANTASTIKA","lab","fantasy"],["🎬","SSENARIY","lab","script"],["💼","GLOBAL BIZNES","lab","business"],["🎓","TA’LIM","lab","education"],["🌐","TARJIMA","lab","translation"],["💻","KOD YOZISH","lab","code"],["🚀","KARYERA","lab","career"],["✈️","SAYOHAT","lab","travel"],["🎥","AI VIDEO","studio","video"]];
-function show(name){
-current=name;["home","chat","studio","lab","satellite"].forEach(x=>$(x).classList.toggle("hidden",x!==name));
-$("hero").classList.toggle("hidden",name!=="home");
-if(issTimer){clearInterval(issTimer);issTimer=null}
-if(name==="satellite")initMap();
-if(name!=="chat"&&recorder&&recorder.state==="recording")recorder.stop();
-window.scrollTo(0,0);
+ ["💬","Professional AI Chat","chat","chat"],
+ ["🎨","AI Rasm yaratish","studio","image"],
+ ["📕","PDF yaratish","studio","pdf"],
+ ["📘","Word DOCX","studio","docx"],
+ ["📊","Excel XLSX","studio","xlsx"],
+ ["🎙️","Ovozli yordamchi","chat","voice"],
+ ["🤖","Robototexnika","lab","robotics"],
+ ["🌌","Koinot va galaktika","lab","cosmic"],
+ ["🔬","Ilm-fan","lab","science"],
+ ["🌍","Yer sayyorasi","lab","earth"],
+ ["🛰️","Sun’iy yo‘ldosh","satellite","satellite"],
+ ["🚀","Kelajak 2076","lab","future"],
+ ["🔮","Fantastika","lab","fantasy"],
+ ["🎭","Ssenariy yaratish","lab","script"],
+ ["💼","Biznes AI","lab","business"],
+ ["🎓","Ta’lim","lab","education"],
+ ["🌐","Tarjimon","lab","translation"],
+ ["💻","Dasturlash","lab","code"],
+ ["👔","Kasb va karyera","lab","career"],
+ ["✈️","Sayohat","lab","travel"],
+ ["🎬","WAN 2.2 Video","studio","video"],
+ ["📽️","PowerPoint PPTX","studio","pptx"],
+ ["👁️","Rasm tahlili","studio","vision"],
+ ["✨","Rasm tahrirlash","studio","edit"]
+];
+
+const providerKeys={
+ chat:"groq_chat",
+ image:"cloudflare_image",
+ pdf:"pdf",docx:"docx",xlsx:"xlsx",pptx:"pptx",
+ voice:"text_to_speech",
+ video:"wan_video",
+ vision:"groq_vision",
+ edit:"image_edit",
+ satellite:"satellite"
+};
+
+const titles=Object.fromEntries(
+ services.map(s=>[s[3],s[0]+" "+s[1]])
+);
+
+function createStars(){
+ for(let i=0;i<70;i++){
+  const s=document.createElement("span");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.width=s.style.height=(1+Math.random()*2)+"px";
+  s.style.animationDelay=Math.random()*4+"s";
+  $("stars").appendChild(s);
+ }
 }
-services.forEach(([emoji,title,type,id])=>{
-const b=document.createElement("button");b.className="service";
-const s=document.createElement("span");s.textContent=emoji;
-const t=document.createElement("b");t.textContent=title;b.append(s,t);
-b.onclick=()=>type==="studio"?openStudio(id):type==="lab"?openLab(id):show(type);
-$("services").append(b);
-});
+
+function renderServices(){
+ $("services").replaceChildren();
+
+ services.forEach(([emoji,name,type,id])=>{
+  const b=document.createElement("button");
+  b.className="service";
+
+  const icon=document.createElement("div");
+  icon.className="service-icon";
+  icon.textContent=emoji;
+
+  const title=document.createElement("div");
+  title.className="service-name";
+  title.textContent=name;
+
+  const status=document.createElement("div");
+  status.className="service-state";
+
+  const configured=health?.providers?.[providerKeys[id]];
+  status.textContent=configured===false?
+   "Sozlash kerak":configured===true?
+   "● Ulangan":"AI xizmat";
+
+  b.append(icon,title,status);
+
+  b.onclick=()=>{
+   if(type==="studio")openStudio(id);
+   else if(type==="lab")openLab(id);
+   else show(type);
+  };
+
+  $("services").appendChild(b);
+ });
+}
+
+function show(page){
+ if(current==="chat"&&page!=="chat"){
+  current=page;
+  stopRecording();
+ }else current=page;
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("hidden",p.id!==page);
+ });
+
+ $("hero").classList.toggle("hidden",page!=="home");
+
+ clearInterval(issTimer);
+
+ if(page==="satellite"){
+  initMap();
+  updateISS();
+  issTimer=setInterval(updateISS,10000);
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
 async function request(path,options={},timeout=180000){
-const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);
-try{
-const r=await fetch(API+path,{...options,signal:c.signal});
-if(!r.ok){let msg=await r.text();try{const j=JSON.parse(msg);msg=j.error||j.detail||j.message||msg}catch(e){}throw Error(typeof msg==="string"?msg:JSON.stringify(msg))}
-return r;
-}catch(e){throw Error(e.name==="AbortError"?"Server javobi kechikdi. Qayta urinib ko‘ring.":e.message)}
-finally{clearTimeout(timer)}
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeout);
+
+ try{
+  const r=await fetch(API+path,{
+   ...options,
+   signal:controller.signal
+  });
+
+  if(!r.ok){
+   const raw=await r.text();
+   let detail=raw;
+
+   try{
+    const j=JSON.parse(raw);
+    detail=j.detail||j.error||j.message||raw;
+   }catch{}
+
+   throw new Error("HTTP "+r.status+": "+
+    (typeof detail==="string"?detail:JSON.stringify(detail)));
+  }
+
+  const type=r.headers.get("content-type")||"";
+
+  if(type.includes("json"))return await r.json();
+  if(type.startsWith("text/"))return {text:await r.text()};
+
+  return await r.blob();
+
+ }catch(e){
+  if(e.name==="AbortError")
+   throw new Error("Server javob berish vaqti tugadi.");
+
+  throw e;
+ }finally{
+  clearTimeout(timer);
+ }
 }
+
 async function post(path,data,timeout){
-const r=await request(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)},timeout);
-const j=await r.json();if(j.success===false)throw Error(j.error||j.message||"Xizmat xatosi");return j;
+ return request(path,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(data)
+ },timeout);
 }
-function answer(j){return String(j.answer||j.script||j.text||j.response||j.message||JSON.stringify(j))}
-function safeURL(v,kind){
-if(typeof v!=="string")return "";
-if(kind==="image"&&/^data:image\/(png|jpeg|webp);base64,/i.test(v))return v;
-if(kind==="audio"&&/^data:audio\/[a-z0-9.+-]+;base64,/i.test(v))return v;
-try{const u=new URL(v,API+"/");return u.protocol==="https:"?u.href:""}catch(e){return ""}
+
+async function multipart(path,data,timeout){
+ return request(path,{
+  method:"POST",
+  body:data
+ },timeout);
 }
+
+async function loadSchema(){
+ if(schema)return schema;
+ if(schemaPromise)return schemaPromise;
+
+ schemaPromise=(async()=>{
+  try{
+   schema=await request("/openapi.json",{},30000);
+   return schema;
+  }catch{
+   return null;
+  }finally{
+   schemaPromise=null;
+  }
+ })();
+
+ return schemaPromise;
+}
+
+function resolveSchema(s){
+ if(s?.$ref){
+  return s.$ref.split("/").slice(1)
+   .reduce((o,k)=>o?.[k],schema)||{};
+ }
+ return s||{};
+}
+
+async function bodySchema(path,type){
+ await loadSchema();
+
+ return resolveSchema(
+  schema?.paths?.[path]?.post?.requestBody?.content?.[type]?.schema
+ );
+}
+
+async function adaptJSON(path,data,aliases={}){
+ const s=await bodySchema(path,"application/json");
+
+ if(!s.properties)return data;
+
+ const out={};
+
+ for(const k of Object.keys(s.properties)){
+  if(data[k]!==undefined)out[k]=data[k];
+  else if(aliases[k]!==undefined)out[k]=aliases[k];
+ }
+
+ return out;
+}
+
+async function imageForm(path,file,values={}){
+ const s=await bodySchema(path,"multipart/form-data");
+ const props=s.properties||{};
+ const keys=Object.keys(props);
+
+ const key=keys.find(k=>
+  props[k].format==="binary"||
+  props[k].anyOf?.some(x=>x.format==="binary")
+ )||keys.find(k=>["image","file","photo"].includes(k))||"image";
+
+ const f=new FormData();
+ f.append(key,file,file.name);
+
+ for(const [k,v] of Object.entries(values)){
+  if(v!==undefined&&(!keys.length||keys.includes(k))){
+   f.append(k,typeof v==="object"?JSON.stringify(v):String(v));
+  }
+ }
+
+ return f;
+}
+
+function answer(j){
+ if(typeof j==="string")return j;
+
+ const a=j?.answer??j?.script??j?.text??j?.response??
+  j?.analysis??j?.result??j?.message;
+
+ if(typeof a==="string")return a;
+
+ return a?JSON.stringify(a,null,2):"";
+}
+
+function ensureSuccess(j){
+ if(j?.success===false){
+  throw new Error(answer(j)||j.error||"Xizmatda xatolik.");
+ }
+ return j;
+}
+
+function objectURL(blob){
+ const u=URL.createObjectURL(blob);
+ urls.add(u);
+ return u;
+}
+
+function safeURL(value){
+ if(typeof value!=="string"||!value.trim())return null;
+
+ if(urls.has(value))return value;
+
+ if(/^data:image\/(png|jpeg|webp);base64,/i.test(value))return value;
+ if(/^data:audio\/(mpeg|mp3|wav|ogg);base64,/i.test(value))return value;
+
+ try{
+  const u=new URL(value,API);
+  return u.protocol==="https:"?u.href:null;
+ }catch{
+  return null;
+ }
+}
+
 function render(el,text){
-el.replaceChildren();
-if(window.marked&&window.DOMPurify){
-el.innerHTML=DOMPurify.sanitize(marked.parse(String(text)),{FORBID_TAGS:["img","iframe","form","style","video","audio","svg","math"],FORBID_ATTR:["style"]});
-el.querySelectorAll("a").forEach(a=>{const u=safeURL(a.getAttribute("href"));if(u){a.href=u;a.target="_blank";a.rel="noopener noreferrer"}else a.removeAttribute("href")});
-}else{el.textContent=text;el.style.whiteSpace="pre-wrap"}
+ if(window.marked&&window.DOMPurify){
+  el.innerHTML=DOMPurify.sanitize(marked.parse(String(text)),{
+   FORBID_TAGS:["img","iframe","form","style","video","audio","svg","math"],
+   FORBID_ATTR:["style"]
+  });
+
+  el.querySelectorAll("a").forEach(a=>{
+   const u=safeURL(a.getAttribute("href"));
+
+   if(u&&u.startsWith("https:")){
+    a.href=u;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+   }else a.removeAttribute("href");
+  });
+
+ }else el.textContent=text;
 }
-async function copyText(text){try{await navigator.clipboard.writeText(text)}catch(e){alert("Matnni qo‘lda belgilab nusxalang.")}}
-function sources(el,data){
-if(data.internet_error){const p=document.createElement("p");p.className="note";p.textContent="Qidiruv: "+data.internet_error;el.append(p)}
-if(!Array.isArray(data.sources)||!data.sources.length)return;
-const h=document.createElement("p");h.textContent="Internet manbalari:";el.append(h);
-data.sources.forEach(s=>{if(!s)return;const u=safeURL(typeof s==="string"?s:s.url);if(!u)return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.title||u;const p=document.createElement("p");p.append(a);el.append(p)});
+
+function sources(el,j){
+ if(j?.internet_error){
+  const p=document.createElement("p");
+  p.className="warn";
+  p.textContent="Internet: "+j.internet_error;
+  el.appendChild(p);
+ }
+
+ const list=j?.sources||j?.search_results||j?.citations;
+
+ if(!Array.isArray(list)||!list.length)return;
+
+ const h=document.createElement("h3");
+ h.textContent="🌐 Internet manbalari";
+ el.appendChild(h);
+
+ list.slice(0,12).forEach(s=>{
+  const u=safeURL(typeof s==="string"?s:s.url||s.link);
+
+  if(!u||!u.startsWith("https:"))return;
+
+  const p=document.createElement("p");
+  const a=document.createElement("a");
+
+  a.href=u;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.textContent=typeof s==="string"?s:s.title||u;
+
+  p.appendChild(a);
+  el.appendChild(p);
+ });
 }
-function message(role,text,data={}){
-const el=document.createElement("div");el.className="message "+role;
-const head=document.createElement("div");head.className="message-head";head.textContent=role==="user"?"Siz":role==="assistant"?"MUZAFFAR AI":"Tizim";
-const body=document.createElement("div");body.className="markdown";if(role==="assistant")render(body,text);else body.textContent=text;
-el.append(head,body);
-if(role==="assistant"){
-sources(el,data);const row=document.createElement("div");row.className="message-actions";
-[["Nusxalash",()=>copyText(text)],["🔊 Eshitish",()=>speak(text)]].forEach(([label,fn])=>{const b=document.createElement("button");b.textContent=label;b.onclick=fn;row.append(b)});el.append(row);
+
+function downloadLink(el,url,name){
+ const u=safeURL(url);
+ if(!u)return;
+
+ const a=document.createElement("a");
+
+ a.className="download";
+ a.href=u;
+ a.download=name;
+ a.target="_blank";
+ a.rel="noopener noreferrer";
+ a.textContent="⬇ "+name+" — yuklab olish";
+
+ el.appendChild(a);
 }
-$("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight;return el;
+
+function artifacts(el,j){
+ if(!j||typeof j!=="object")return false;
+
+ const items=[j];
+ let found=false;
+
+ if(j.artifact&&typeof j.artifact==="object")
+  items.push(j.artifact);
+
+ if(j.data&&typeof j.data==="object")
+  items.push(j.data);
+
+ if(Array.isArray(j.artifacts))
+  items.push(...j.artifacts);
+
+ for(const item of items){
+  if(!item||typeof item!=="object")continue;
+
+  const type=String(item.type||item.kind||"").toLowerCase();
+
+  const image=safeURL(
+   item.image_url||
+   (item.image_base64?
+    (item.image_base64.startsWith("data:")?
+     item.image_base64:
+     "data:image/png;base64,"+item.image_base64):
+    type==="image"?item.url:null)
+  );
+
+  const video=safeURL(
+   item.video_url||item.video?.url||
+   (type==="video"?item.url:null)
+  );
+
+  if(image){
+   const img=document.createElement("img");
+   img.src=image;
+   img.alt="MUZAFFAR AI rasmi";
+   el.appendChild(img);
+   downloadLink(el,image,"MUZAFFAR-AI.png");
+   found=true;
+  }
+
+  if(video){
+   const v=document.createElement("video");
+   v.src=video;
+   v.controls=true;
+   v.playsInline=true;
+   el.appendChild(v);
+   downloadLink(el,video,"MUZAFFAR-AI.mp4");
+   found=true;
+  }
+
+  const doc=item.download_url||item.file_url||
+   (["pdf","docx","xlsx","pptx","document"].includes(type)?
+    item.url:null);
+
+  if(doc){
+   downloadLink(el,doc,item.filename||"MUZAFFAR-AI");
+   found=true;
+  }
+ }
+
+ return found;
 }
-function limitHistory(items){
-const out=[];let n=0;
-for(const x of items.slice(-40).reverse()){
-if(!x||!["user","assistant"].includes(x.role)||typeof x.content!=="string")continue;
-const content=x.content.slice(0,20000);if(n+content.length>48000)break;
-out.unshift({role:x.role,content});n+=content.length;
+
+function message(role,text,j=null){
+ const box=document.createElement("div");
+ box.className="message "+role;
+
+ const name=document.createElement("div");
+ name.className="message-name";
+ name.textContent=role==="user"?"SIZ":
+  role==="assistant"?"MUZAFFAR AI":"TIZIM";
+
+ const content=document.createElement("div");
+
+ if(role==="assistant")render(content,text);
+ else content.textContent=text;
+
+ box.append(name,content);
+
+ if(j){
+  artifacts(box,j);
+  sources(box,j);
+ }
+
+ if(role==="assistant"&&text){
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const copy=document.createElement("button");
+  copy.textContent="Nusxa";
+
+  copy.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(text);
+    copy.textContent="Nusxalandi";
+   }catch{
+    copy.textContent="Nusxalash imkoni yo‘q";
+   }
+  };
+
+  const read=document.createElement("button");
+  read.textContent="🔊";
+  read.onclick=()=>speak(text);
+
+  actions.append(copy,read);
+  box.appendChild(actions);
+ }
+
+ $("messages").appendChild(box);
+ $("messages").scrollTop=$("messages").scrollHeight;
+
+ return box;
 }
-return out;
+
+function limitHistory(){
+ history=history.slice(-40);
+
+ while(history.reduce((n,m)=>n+m.content.length,0)>48000){
+  history.shift();
+ }
 }
-function save(){history=limitHistory(history);try{localStorage.setItem(KEY,JSON.stringify(history))}catch(e){$("audioStatus").textContent="Mahalliy tarixni saqlab bo‘lmadi."}}
-try{history=limitHistory(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){history=[]}
-if(history.length){history.forEach(x=>message(x.role,x.content));lastAnswer=history.filter(x=>x.role==="assistant").at(-1)?.content||""}else message("assistant","Assalomu alaykum! Men MUZAFFAR AI yordamchisiman. Sizga qanday yordam beray?");
-function setBusy(v){busy=v;$("send").disabled=v;$("mic").disabled=v}
-function remember(q,a){history.push({role:"user",content:q},{role:"assistant",content:a});lastAnswer=a;save()}
-async function ask(q,h=[],v=voice){return post("/chat",{message:q,history:h,language:"uz",mode:"assistant",voice:v})}
+
+function remember(role,content){
+ history.push({
+  role,
+  content:String(content).slice(0,20000)
+ });
+
+ limitHistory();
+
+ try{
+  localStorage.setItem(KEY,JSON.stringify(history));
+ }catch{}
+}
+
+function restoreHistory(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+  history=Array.isArray(saved)?saved.filter(m=>
+   ["user","assistant"].includes(m.role)&&
+   typeof m.content==="string"
+  ):[];
+
+  limitHistory();
+ }catch{
+  history=[];
+ }
+
+ history.forEach(m=>message(m.role,m.content));
+
+ if(!history.length){
+  message("assistant",
+   "Assalomu alaykum! Men MUZAFFAR AI yordamchisiman. Sizga qanday yordam bera olaman?");
+ }
+}
+
+function clearChat(){
+ if(busy)return;
+ if(!confirm("Suhbat tarixini tozalaysizmi?"))return;
+
+ history=[];
+ lastAnswer="";
+
+ try{
+  localStorage.removeItem(KEY);
+ }catch{}
+
+ $("messages").replaceChildren();
+ message("assistant","Yangi suhbat boshlandi.");
+}
+
+function identityAnswer(q){
+ const t=q.toLowerCase()
+  .replace(/[‘’ʻʼ`']/g,"")
+  .replace(/[?!.,]/g," ").trim();
+
+ if(
+  /^(seni|sizni|sen|siz)\s+kim\s+(yarat|yas|ishlab chiq)/.test(t)||
+  /^(yaratuvching|yaratuvchingiz|asosching|rahbaring|raxbaring)\s+kim/.test(t)||
+  /^кто тебя создал/.test(t)
+ ){
+  return "MUZAFFAR AI loyihasini Muhammadiev Muzaffar Yuldoshivech yaratgan. U mening loyiha rahbarim. U 1995-yil 5-mayda O‘zbekiston Respublikasi, Surxondaryo viloyati, Uzun tumanida tug‘ilgan.";
+ }
+
+ const founder=/muzaffar|muhammadiev|rahbaring|raxbaring|yaratuvching/.test(t);
+
+ const previous=history.slice(-4).some(m=>
+  /Muhammadiev Muzaffar Yuldoshivech/.test(m.content)
+ );
+
+ if((founder||previous)&&/yomon inson|yomon odam/.test(t)){
+  return "Yo‘q, menda uni yomon inson deb baholash uchun asos yo‘q. Inson haqida professional va xolis fikr bildirishda ishonchli ma’lumotlar hamda dalillarga tayanaman.";
+ }
+
+ if((founder||previous)&&/qanday inson|qanaqa inson|qanday odam/.test(t)){
+  return "Menda mavjud loyiha ma’lumotlariga ko‘ra, Muhammadiev Muzaffar Yuldoshivech sun’iy intellekt va zamonaviy texnologiyalarni rivojlantirishga qiziqadigan, MUZAFFAR AI loyihasiga rahbarlik qiluvchi inson. Uning shaxsiy fazilatlari haqida tasdiqlanmagan ma’lumotlarni keltirmayman.";
+ }
+
+ return null;
+}
+
+async function ask(q,h=[],v=voice){
+ const data={
+  message:q,
+  history:h,
+  language:"uz",
+  mode:"assistant",
+  voice:v,
+  internet:"auto"
+ };
+
+ return ensureSuccess(await post(
+  "/chat",
+  await adaptJSON("/chat",data)
+ ));
+}
+
+function setBusy(v){
+ busy=v;
+ $("sendButton").disabled=v;
+ $("micButton").disabled=v;
+}
+
 async function sendChat(){
-if(busy||recorder||micPending)return;
-const q=$("question").value.trim();if(!q)return;
-const h=limitHistory(history),v=voice;$("question").value="";message("user",q);setBusy(true);
-const loading=message("system","AI javob tayyorlamoqda...");
-try{const j=await ask(q,h,v),a=answer(j);loading.remove();message("assistant",a,j);remember(q,a);if(voiceEnabled)speak(a,v)}
-catch(e){loading.textContent="Xatolik: "+e.message;$("question").value=q}finally{setBusy(false)}
+ if(busy)return;
+
+ const q=$("question").value.trim();
+ const file=$("chatImage").files[0];
+
+ if(!q&&!file)return;
+ if(file&&!validImage(file))return;
+
+ if(file&&health?.providers?.groq_vision===false){
+  message("system","Rasm tahlili provayderi hali sozlanmagan.");
+  return;
+ }
+
+ const previous=history.slice();
+ const text=q||"Ushbu rasmni tahlil qil.";
+ const local=file?null:identityAnswer(text);
+
+ setBusy(true);
+ $("question").value="";
+
+ message("user",text);
+ remember("user",text);
+
+ const pending=message("system","✨ MUZAFFAR AI javob tayyorlamoqda...");
+
+ try{
+  let j;
+
+  if(local){
+   j={answer:local};
+  }else if(file){
+   const f=await imageForm("/chat/image",file,{
+    prompt:text,message:text,question:text,
+    language:"uz",voice,history:previous
+   });
+
+   j=ensureSuccess(await multipart("/chat/image",f));
+  }else{
+   j=await ask(text,previous);
+  }
+
+  pending.remove();
+
+  if(j instanceof Blob){
+   const box=message("assistant","Tayyor natija:");
+   const u=objectURL(j);
+
+   if(j.type.startsWith("image/")){
+    const img=document.createElement("img");
+    img.src=u;
+    box.appendChild(img);
+   }
+
+   downloadLink(box,u,"MUZAFFAR-AI");
+   remember("assistant","Fayl tayyorlandi.");
+   return;
+  }
+
+  const a=answer(j)||"So‘rov natijasi:";
+
+  message("assistant",a,j);
+  remember("assistant",a);
+
+  lastAnswer=a;
+  $("chatImage").value="";
+
+  if(voiceEnabled)speak(a);
+
+ }catch(e){
+  pending.remove();
+  message("system","Xatolik: "+e.message);
+  $("question").value=q;
+ }finally{
+  setBusy(false);
+ }
 }
-$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendChat()}});
-function clearChat(){if(busy||recorder||micPending)return;if(!confirm("Suhbat tarixini tozalaysizmi?"))return;stopAudio();history=[];lastAnswer="";try{localStorage.removeItem(KEY)}catch(e){}$("messages").replaceChildren();message("assistant","Yangi suhbat boshlandi.")}
-function selectVoice(v){stopAudio();voice=v;$("voiceName").textContent=v==="male"?"Sardor":"Madina";$("maleCard").classList.toggle("selected",v==="male");$("femaleCard").classList.toggle("selected",v==="female")}
-function stopAudio(){audioSeq++;if(audio){audio.pause();audio=null}if(audioURL){URL.revokeObjectURL(audioURL);audioURL=""}["maleCard","femaleCard"].forEach(x=>$(x).classList.remove("speaking"));$("audioStatus").textContent=""}
-async function play(url,v,object=false){stopAudio();const a=new Audio(url);audio=a;if(object)audioURL=url;
-a.onplaying=()=>{if(audio===a){$(v==="male"?"maleCard":"femaleCard").classList.add("speaking");$("audioStatus").textContent="Ovoz ijro etilmoqda..."}};
-a.onended=()=>{if(audio===a)stopAudio()};a.onerror=()=>{if(audio===a){stopAudio();$("audioStatus").textContent="Ovoz ijro etilmadi."}};
-try{await a.play()}catch(e){if(audio===a){stopAudio();$("audioStatus").textContent="Ovozni eshitish tugmasini bosing."}}}
-async function speak(text,v=voice){if(!text)return;stopAudio();const seq=audioSeq;$("audioStatus").textContent="Ovoz tayyorlanmoqda...";
-try{const r=await request("/voice/speak",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text.slice(0,12000),voice:v,rate:0})});const b=await r.blob();if(seq===audioSeq)await play(URL.createObjectURL(b),v,true)}catch(e){if(seq===audioSeq)$("audioStatus").textContent=e.message}}
-function toggleVoice(){voiceEnabled=!voiceEnabled;$("voiceToggle").textContent=voiceEnabled?"🔊 Ovoz yoqilgan":"🔇 Ovoz o‘chirilgan";if(!voiceEnabled)stopAudio()}
+
+$("question").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){
+  e.preventDefault();
+  sendChat();
+ }
+});
+
+function selectVoice(v){
+ voice=v==="male"?"male":"female";
+
+ $("voiceName").textContent=voice==="male"?"Sardor":"Madina";
+
+ $("maleAvatar").classList.toggle("active",voice==="male");
+ $("femaleAvatar").classList.toggle("active",voice==="female");
+
+ stopAudio();
+}
+
+function toggleVoice(){
+ voiceEnabled=!voiceEnabled;
+
+ $("voiceToggle").textContent="🔊 "+(voiceEnabled?"ON":"OFF");
+
+ if(!voiceEnabled)stopAudio();
+}
+
+function stopAudio(){
+ audioSeq++;
+
+ if(audio){
+  audio.pause();
+  audio=null;
+ }
+
+ if(audioURL){
+  URL.revokeObjectURL(audioURL);
+  urls.delete(audioURL);
+  audioURL=null;
+ }
+
+ $("maleAvatar").classList.remove("speaking");
+ $("femaleAvatar").classList.remove("speaking");
+ $("audioStatus").textContent="";
+}
+
+async function playAudio(src,seq){
+ if(seq!==audioSeq)return;
+
+ const u=safeURL(src);
+
+ if(!u)throw new Error("Audio manzili noto‘g‘ri.");
+
+ audio=new Audio(u);
+
+ const avatar=$(voice+"Avatar");
+
+ audio.onplay=()=>{
+  avatar.classList.add("speaking");
+  $("audioStatus").textContent="🔊 Yordamchi gapirmoqda...";
+ };
+
+ audio.onended=()=>{
+  if(seq===audioSeq)stopAudio();
+ };
+
+ audio.onerror=()=>{
+  if(seq===audioSeq)stopAudio();
+ };
+
+ await audio.play();
+}
+
+async function speak(text){
+ if(!text)return;
+
+ stopAudio();
+
+ const seq=audioSeq;
+
+ $("audioStatus").textContent="Ovoz tayyorlanmoqda...";
+
+ try{
+  const j=await post("/voice/speak",{
+   text:String(text).slice(0,12000),
+   voice,rate:0
+  });
+
+  if(seq!==audioSeq)return;
+
+  if(j instanceof Blob){
+   audioURL=objectURL(j);
+   await playAudio(audioURL,seq);
+  }else{
+   ensureSuccess(j);
+
+   const src=j.audio_url||
+    (j.audio_base64?
+     (j.audio_base64.startsWith("data:")?
+      j.audio_base64:
+      "data:audio/mpeg;base64,"+j.audio_base64):
+     null);
+
+   await playAudio(src,seq);
+  }
+
+ }catch(e){
+  if(seq===audioSeq){
+   stopAudio();
+   $("audioStatus").textContent="Ovoz: "+e.message;
+  }
+ }
+}
+
+function stopRecording(){
+ if(recorder?.state==="recording"){
+  recorder.stop();
+ }
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+}
+
 async function recordVoice(){
-if(recorder&&recorder.state==="recording"){recorder.stop();return}
-if(busy||micPending)return;
-if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert("Mikrofon uchun Chrome brauzeridan foydalaning.");return}
-micPending=true;stopAudio();
-try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(current!=="chat"){stream.getTracks().forEach(t=>t.stop());stream=null;return}
-const r=new MediaRecorder(stream),chunks=[],v=voice;recorder=r;
-r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-r.onstop=async()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;$("mic").textContent="🎙 Gapirish";const b=new Blob(chunks,{type:r.mimeType||"audio/webm"});if(b.size&&b.size<=20*1024*1024)await sendVoice(b,v);else alert("Ovoz bo‘sh yoki 20 MB dan katta.")};
-r.onerror=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;$("mic").textContent="🎙 Gapirish"};
-r.start();$("mic").textContent="⏹ Tugatish";
-}catch(e){stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;alert("Mikrofon: "+e.message)}finally{micPending=false}}
-async function sendVoice(b,v){
-setBusy(true);const loading=message("system","Ovoz aniqlanmoqda...");
-const f=new FormData(),ext=b.type.includes("mp4")?"m4a":b.type.includes("ogg")?"ogg":b.type.includes("wav")?"wav":"webm";
-f.append("file",b,"voice."+ext);f.append("voice",v);f.append("language","uz");f.append("history",JSON.stringify(limitHistory(history)));
-try{const r=await request("/voice/conversation",{method:"POST",body:f},240000),j=await r.json();if(j.success===false)throw Error(j.error||j.message);const q=j.user_text||"",a=answer(j);loading.remove();if(q)message("user",q);message("assistant",a,j);remember(q,a);if(voiceEnabled){const u=safeURL(j.audio_url,"audio")||safeURL(j.audio_base64?"data:audio/mpeg;base64,"+j.audio_base64:"","audio");if(u)await play(u,v);else speak(a,v)}}catch(e){loading.textContent="Ovoz xatosi: "+e.message}finally{setBusy(false)}}
-function objectURL(b){const u=URL.createObjectURL(b);urls.add(u);return u}
-function releaseURLs(){urls.forEach(u=>URL.revokeObjectURL(u));urls.clear()}
+ if(recorder?.state==="recording"){
+  stopRecording();
+  return;
+ }
+
+ if(busy||micPending)return;
+
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  message("system","Brauzer mikrofon yozuvini qo‘llamaydi.");
+  return;
+ }
+
+ micPending=true;
+
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+
+  if(current!=="chat"){
+   stopRecording();
+   return;
+  }
+
+  const chunks=[];
+  recorder=new MediaRecorder(stream);
+
+  recorder.ondataavailable=e=>{
+   if(e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onstop=()=>{
+   const mime=recorder.mimeType||"audio/webm";
+   const blob=new Blob(chunks,{type:mime});
+
+   $("micButton").textContent="🎙️ Ovoz";
+
+   if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+    stream=null;
+   }
+
+   if(current==="chat"&&blob.size)sendVoice(blob);
+  };
+
+  recorder.start();
+
+  $("micButton").textContent="⏹ Tugatish";
+
+ }catch(e){
+  message("system","Mikrofon: "+e.message);
+ }finally{
+  micPending=false;
+ }
+}
+
+async function sendVoice(blob){
+ if(busy)return;
+
+ if(blob.size>20*1024*1024){
+  message("system","Audio 20 MB dan oshmasligi kerak.");
+  return;
+ }
+
+ setBusy(true);
+
+ const pending=message("system","Ovoz tahlil qilinmoqda...");
+
+ try{
+  const f=new FormData();
+
+  const ext=blob.type.includes("mp4")?"m4a":
+   blob.type.includes("ogg")?"ogg":"webm";
+
+  f.append("file",blob,"voice."+ext);
+  f.append("voice",voice);
+  f.append("language","uz");
+  f.append("history",JSON.stringify(history));
+
+  const j=ensureSuccess(await multipart("/voice/conversation",f));
+
+  pending.remove();
+
+  const q=j.user_text||j.transcription||j.transcript||"Ovozli savol";
+  const local=identityAnswer(q);
+  const a=local||answer(j)||"Javob olinmadi.";
+
+  message("user",q);
+  remember("user",q);
+
+  message("assistant",a,j);
+  remember("assistant",a);
+
+  lastAnswer=a;
+
+  if(voiceEnabled){
+   const src=!local&&(j.audio_url||
+    (j.audio_base64?
+     (j.audio_base64.startsWith("data:")?
+      j.audio_base64:
+      "data:audio/mpeg;base64,"+j.audio_base64):
+     null));
+
+   if(src){
+    stopAudio();
+    try{
+     await playAudio(src,audioSeq);
+    }catch{
+     await speak(a);
+    }
+   }else speak(a);
+  }
+
+ }catch(e){
+  pending.remove();
+  message("system","Ovoz xizmati: "+e.message);
+ }finally{
+  setBusy(false);
+ }
+}
+
+function validImage(file){
+ if(!file){
+  alert("Avval rasm tanlang.");
+  return false;
+ }
+
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+  alert("PNG, JPG yoki WEBP rasm tanlang.");
+  return false;
+ }
+
+ if(file.size>8*1024*1024){
+  alert("Rasm 8 MB dan oshmasligi kerak.");
+  return false;
+ }
+
+ return true;
+}
+
+function previewImage(){
+ const file=$("studioFile")?.files[0];
+
+ if(!validImage(file))return;
+
+ $("preview").src=objectURL(file);
+ $("preview").classList.remove("hidden");
+}
+
 function openStudio(type){
-releaseURLs();studioSeq++;studioType=type;show("studio");$("studioTitle").textContent=services.find(x=>x[3]===type)[1];const root=$("studioContent");
-if(type==="image")root.innerHTML=`<label>Rasm tavsifi</label><textarea id="prompt" maxlength="4000" placeholder="2076-yil kelajak shahri..."></textarea><label>Uslub</label><select id="style"><option value="realistic">Realistik</option><option value="cinematic">Kinematik</option><option value="futuristic">Futuristik</option><option value="digital art">Raqamli san’at</option><option value="anime">Anime</option></select>`;
-else if(type==="video")root.innerHTML=`<p class="note">WAN 2.2: rasmni harakatlantirish. Ovoz va lab sinxronizatsiyasi mavjud emas. Tashqi server band bo‘lishi mumkin.</p><label>PNG, JPG yoki WEBP — 8 MB gacha</label><input type="file" id="videoFile" accept="image/png,image/jpeg,image/webp"><img id="videoPreview" class="preview hidden" alt="Tanlangan rasm"><label>Harakat tavsifi</label><textarea id="prompt">Tabassum qilsin va qo‘lini sekin silkitsin.</textarea><label>Davomiylik</label><select id="duration"><option>3.5</option><option>4</option><option>4.5</option></select><label>Model qadamlari</label><select id="steps"><option>6</option><option>8</option><option>10</option></select><button onclick="videoHealth()">Video server holati</button>`;
-else root.innerHTML=`<label>Hujjat nomi</label><input id="docTitle" maxlength="300"><label>Mazmun</label><textarea id="docText" maxlength="100000"></textarea><p class="note">${type==="xlsx"?"CSV jadval: ustunlarni vergul bilan ajrating.":"Matn yozing yoki AI orqali tayyorlang."}</p><button onclick="draftDocument(this)">AI bilan mazmun tayyorlash</button>`;
-root.insertAdjacentHTML("beforeend",`<div class="row"><button id="studioRun" class="primary" onclick="runStudio()">Yaratish</button></div><div id="studioResult" class="result plain"></div>`);
-if(type==="video")$("videoFile").onchange=()=>{const f=$("videoFile").files[0],img=$("videoPreview");if(img.src.startsWith("blob:")){URL.revokeObjectURL(img.src);urls.delete(img.src)}img.classList.add("hidden");img.removeAttribute("src");if(f&&validImage(f)){img.src=objectURL(f);img.classList.remove("hidden");$("studioResult").textContent=f.name}else if(f){$("videoFile").value="";$("studioResult").textContent="Rasm turi yoki hajmi noto‘g‘ri."}};
+ studioType=type;
+ studioSeq++;
+
+ show("studio");
+
+ $("studioTitle").textContent=titles[type]||"AI Studio";
+ $("studioResult").replaceChildren();
+
+ let html="";
+
+ if(type==="image"){
+  html=`
+   <label>Qanday rasm yaratamiz?</label>
+   <textarea id="studioPrompt" placeholder="2076-yil kelajak shahri..."></textarea>
+   <label>Rasm uslubi</label>
+   <select id="studioStyle">
+    <option value="realistic">Realistik</option>
+    <option value="cinematic">Kinematik</option>
+    <option value="futuristic">Kelajak</option>
+    <option value="digital art">Digital Art</option>
+    <option value="anime">Anime</option>
+   </select>`;
+
+ }else if(["video","vision","edit"].includes(type)){
+  html=`
+   <label>Rasm yuklang — 8 MB gacha</label>
+   <input type="file" id="studioFile"
+    accept="image/png,image/jpeg,image/webp"
+    onchange="previewImage()">
+   <img id="preview" class="preview hidden" alt="Rasm">
+   <label>AI uchun topshiriq</label>
+   <textarea id="studioPrompt"
+    placeholder="Nima qilish kerakligini yozing..."></textarea>`;
+
+  if(type==="video"){
+   html+=`
+    <label>Video davomiyligi</label>
+    <select id="duration">
+     <option value="3.5">3.5 soniya</option>
+     <option value="4">4 soniya</option>
+     <option value="4.5">4.5 soniya</option>
+    </select>
+    <label>Generatsiya qadamlari</label>
+    <select id="steps">
+     <option>6</option>
+     <option>8</option>
+     <option>10</option>
+    </select>
+    <p class="muted">WAN 2.2 — rasmni harakatlantirish. Ovoz va lab sinxronizatsiyasi mavjud emas.</p>
+    <button onclick="videoHealth()">Video server holati</button>`;
+  }
+
+ }else{
+  html=`
+   <label>Hujjat nomi</label>
+   <input id="docTitle" value="MUZAFFAR AI">
+   <label>Hujjat mazmuni</label>
+   <textarea id="studioPrompt" placeholder="Hujjat matni yoki topshiriq..."></textarea>
+   <button id="draftButton" onclick="draftDocument()">✨ AI bilan matn tayyorlash</button>`;
+
+  if(type==="xlsx"){
+   html+=`<p class="muted">Ustunlarni vergul bilan, qatorlarni yangi satr bilan ajrating.</p>`;
+  }
+
+  if(type==="pptx"){
+   html+=`<p class="muted">Slaydlarni bo‘sh satr bilan ajrating.</p>`;
+  }
+ }
+
+ if(health?.providers?.[providerKeys[type]]===false){
+  html+=`<p class="warn">Provayder hali faollashtirilmagan.</p>`;
+ }
+
+ html+=`
+  <div class="actions">
+   <button id="studioRun" class="primary" onclick="runStudio()">
+    ✨ Boshlash
+   </button>
+  </div>`;
+
+ $("studioContent").innerHTML=html;
 }
-function validImage(f){return ["image/png","image/jpeg","image/webp"].includes(f.type)&&f.size<=8*1024*1024}
-function downloadLink(el,url,name,label){const a=document.createElement("a");a.href=url;a.download=name;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;el.append(a)}
-async function draftDocument(b){const seq=studioSeq,type=studioType,result=$("studioResult");b.disabled=true;result.textContent="Mazmun tayyorlanmoqda...";
-try{const j=await ask("O‘zbek tilida hujjat tayyorla. Mavzu: "+$("docTitle").value+"\nTalab: "+$("docText").value+(type==="xlsx"?"\nFaqat CSV, Markdown ishlatma.":""));if(seq===studioSeq){$("docText").value=answer(j);result.textContent="Mazmun tayyor."}}catch(e){result.textContent=e.message}finally{b.disabled=false}}
+
+async function draftDocument(){
+ const q=$("studioPrompt").value.trim();
+ if(!q)return;
+
+ const seq=studioSeq;
+ $("draftButton").disabled=true;
+
+ try{
+  const j=await ask(
+   "Faqat hujjat matnini tayyorla, fayl yaratma. "+
+   studioType+" formatiga mos yoz. Topshiriq: "+q
+  );
+
+  if(seq===studioSeq){
+   $("studioPrompt").value=answer(j);
+  }
+
+ }catch(e){
+  if(seq===studioSeq)$("studioResult").textContent=e.message;
+ }finally{
+  if(seq===studioSeq)$("draftButton").disabled=false;
+ }
+}
+
+function parseCSV(text){
+ const rows=[];
+ let row=[],cell="",quoted=false;
+
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+
+  if(c==='"'){
+   if(quoted&&text[i+1]==='"'){
+    cell+='"';
+    i++;
+   }else quoted=!quoted;
+
+  }else if(c===","&&!quoted){
+   row.push(cell);
+   cell="";
+
+  }else if(c==="\n"&&!quoted){
+   row.push(cell);
+   rows.push(row);
+   row=[];
+   cell="";
+
+  }else if(c!=="\r"){
+   cell+=c;
+  }
+ }
+
+ row.push(cell);
+ rows.push(row);
+
+ return rows.filter(r=>r.some(x=>x.trim()));
+}
+
 async function runStudio(){
-const type=studioType,seq=studioSeq,b=$("studioRun"),out=$("studioResult");b.disabled=true;out.textContent="AI ishlamoqda. Iltimos, kuting...";
-try{
-if(type==="image"){
-const prompt=$("prompt").value.trim();if(!prompt)throw Error("Rasm tavsifini yozing.");
-const j=await post("/studio/image",{prompt,style:$("style").value,width:1024,height:1024,response_format:"json"},180000);if(seq!==studioSeq)return;
-const u=safeURL(j.image_url||j.url||(j.image_base64?"data:image/png;base64,"+j.image_base64:""),"image");if(!u)throw Error("Rasm manzili olinmadi.");
-const img=document.createElement("img");img.className="preview";img.src=u;img.alt="AI rasmi";out.textContent="Rasm tayyor.";out.append(img);downloadLink(out,u,"muzaffar-ai.png","Rasmni saqlash");
-}else if(type==="video"){
-const f=$("videoFile").files[0];if(!f||!validImage(f))throw Error("8 MB gacha PNG, JPG yoki WEBP tanlang.");
-const prompt=$("prompt").value.trim();if(!prompt)throw Error("Harakat tavsifini yozing.");
-const form=new FormData();form.append("image",f);form.append("prompt",prompt);form.append("duration_seconds",$("duration").value);form.append("steps",$("steps").value);
-out.textContent="WAN 2.2 video yaratmoqda. Bir necha daqiqa kuting...";
-const r=await request("/studio/video",{method:"POST",body:form},340000);let u="";
-if((r.headers.get("content-type")||"").includes("json")){const j=await r.json();if(j.success===false)throw Error(j.error||j.message);u=safeURL(j.video_url||j.url)}else{const blob=await r.blob();if(seq!==studioSeq)return;if(!blob.size)throw Error("Video bo‘sh.");u=objectURL(blob)}
-if(seq!==studioSeq)return;if(!u)throw Error("Video manzili olinmadi.");
-const video=document.createElement("video");video.className="preview";video.controls=true;video.playsInline=true;video.src=u;video.onerror=()=>{out.textContent="Video ijro etilmadi."};out.textContent="Video natijasi:";out.append(video);downloadLink(out,u,"muzaffar-ai-video.mp4","Videoni ochish");
-}else{
-const title=$("docTitle").value.trim()||"MUZAFFAR AI",content=$("docText").value.trim();if(!content)throw Error("Hujjat mazmunini kiriting.");
-const r=await request("/documents/"+type,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,content,author:"MUZAFFAR AI"})});const blob=await r.blob();if(seq!==studioSeq)return;if(!blob.size)throw Error("Hujjat bo‘sh.");out.textContent="Hujjat tayyor. ";downloadLink(out,objectURL(blob),title.replace(/[\\/:*?"<>|]/g,"_")+"."+type,"Yuklab olish");
+ const type=studioType;
+ const seq=studioSeq;
+ const out=$("studioResult");
+ const prompt=$("studioPrompt").value.trim();
+ const file=$("studioFile")?.files[0];
+
+ if(["video","vision","edit"].includes(type)&&!validImage(file))return;
+
+ if(!prompt&&type!=="vision"){
+  alert("Topshiriq yozing.");
+  return;
+ }
+
+ if(health?.providers?.[providerKeys[type]]===false){
+  out.textContent="Avval ushbu provayderni faollashtiring.";
+  return;
+ }
+
+ $("studioRun").disabled=true;
+ out.textContent="✨ AI ishlamoqda. Iltimos, kuting...";
+
+ try{
+  let j;
+
+  if(type==="image"){
+   j=await post("/studio/image",{
+    prompt,
+    style:$("studioStyle").value,
+    width:1024,
+    height:1024,
+    response_format:"json"
+   },240000);
+
+  }else if(type==="video"){
+   const f=await imageForm("/studio/video",file,{
+    prompt,
+    duration_seconds:$("duration").value,
+    steps:$("steps").value
+   });
+
+   j=await multipart("/studio/video",f,340000);
+
+  }else if(type==="vision"||type==="edit"){
+   const path=type==="vision"?
+    "/studio/vision":"/studio/image/edit";
+
+   const q=prompt||"Rasmni batafsil tahlil qil.";
+
+   const f=await imageForm(path,file,{
+    prompt:q,question:q,message:q,
+    instruction:q,language:"uz"
+   });
+
+   j=await multipart(path,f,240000);
+
+  }else{
+   const title=$("docTitle").value.trim()||"MUZAFFAR AI";
+   const path="/documents/"+type;
+
+   const data={
+    title,
+    content:prompt,
+    author:"MUZAFFAR AI",
+    include_logo_text:true
+   };
+
+   if(type==="xlsx"){
+    const rows=parseCSV(prompt);
+
+    data.headers=rows[0]||[];
+    data.rows=rows.slice(1);
+    data.sheet_name="MUZAFFAR AI";
+   }
+
+   if(type==="pptx"){
+    data.slides=prompt.split(/\n\s*\n/).filter(Boolean).map((p,i)=>({
+     title:p.split("\n")[0]||"Slayd "+(i+1),
+     content:p,
+     bullets:p.split("\n").slice(1)
+    }));
+   }
+
+   j=await post(path,await adaptJSON(path,data,{
+    text:prompt,
+    topic:title,
+    subtitle:"MUZAFFAR AI"
+   }),240000);
+  }
+
+  if(seq!==studioSeq)return;
+
+  ensureSuccess(j);
+  out.replaceChildren();
+
+  if(j instanceof Blob){
+   const u=objectURL(j);
+
+   if(j.type.startsWith("image/")){
+    const img=document.createElement("img");
+    img.src=u;
+    out.appendChild(img);
+   }
+
+   if(j.type.startsWith("video/")){
+    const v=document.createElement("video");
+    v.src=u;
+    v.controls=true;
+    v.playsInline=true;
+    out.appendChild(v);
+   }
+
+   const ext=type==="image"||type==="edit"?"png":
+    type==="video"?"mp4":type;
+
+   downloadLink(out,u,"MUZAFFAR-AI."+ext);
+
+  }else{
+   const normalized={...j};
+
+   if(type==="image"||type==="edit"){
+    normalized.image_url=j.image_url||j.url;
+   }
+
+   if(type==="video"){
+    normalized.video_url=j.video_url||j.url;
+   }
+
+   const a=answer(j);
+
+   if(a){
+    const text=document.createElement("div");
+    render(text,a);
+    out.appendChild(text);
+   }
+
+   const found=artifacts(out,normalized);
+
+   sources(out,j);
+
+   if(!found&&!a){
+    out.textContent=JSON.stringify(j,null,2);
+   }
+  }
+
+ }catch(e){
+  if(seq===studioSeq)out.textContent="Xatolik: "+e.message;
+ }finally{
+  if(seq===studioSeq)$("studioRun").disabled=false;
+ }
 }
-}catch(e){out.textContent="Xatolik: "+e.message}finally{b.disabled=false}}
-async function videoHealth(){const out=$("studioResult");try{const r=await request("/studio/video/health");out.textContent=JSON.stringify(await r.json(),null,2)+"\nBu tekshiruv video yaratilishini kafolatlamaydi."}catch(e){out.textContent=e.message}}
+
+async function videoHealth(){
+ const seq=studioSeq;
+
+ try{
+  const j=await request("/studio/video/health");
+
+  if(seq===studioSeq){
+   $("studioResult").textContent=JSON.stringify(j,null,2);
+  }
+
+ }catch(e){
+  if(seq===studioSeq)$("studioResult").textContent=e.message;
+ }
+}
+
 function openLab(type){
-labType=type;labSeq++;labAnswer="";show("lab");$("labTitle").textContent=services.find(x=>x[3]===type)[1];$("labInput").value="";$("labResult").replaceChildren();
-const fields=$("labFields");fields.replaceChildren();
-const configs={robotics:[["Robot nomi","MUZAFFAR ROBOT"],["Robot turi","Uy yordamchisi / sanoat / qutqaruv"],["Xavfsizlik va ish muhiti",""]],business:[["Loyiha nomi",""],["Mablag‘",""],["Hudud",""],["Yo‘nalish",""],["Hamkor nomi (ixtiyoriy)",""]],future:[["Yo‘nalish","Aqlli shahar / transport / Mars / ekologiya / markaziy AI"]]};
-(configs[type]||[]).forEach(([label,placeholder])=>{const l=document.createElement("label");l.textContent=label;const i=document.createElement("input");i.placeholder=placeholder;i.dataset.label=label;fields.append(l,i)});
-$("labInput").placeholder=type==="business"?"Biznes-reja yoki hamkorlik xati talablarini yozing":type==="robotics"?"Tinch maqsaddagi robot vazifasini yozing":"Savol yoki loyiha tafsilotlarini yozing";
+ labType=type;
+ labSeq++;
+
+ show("lab");
+
+ $("labTitle").textContent=titles[type]||"AI laboratoriya";
+ $("labInput").value="";
+ $("labResult").replaceChildren();
+ $("labRun").disabled=false;
+
+ let html="";
+
+ if(type==="robotics"){
+  html=`
+   <label>Robot nomi</label>
+   <input data-field="Robot nomi">
+   <label>Robot vazifasi</label>
+   <input data-field="Vazifa" placeholder="Ta’lim, uy, sanoat...">
+   <label>Xavfsizlik talablari</label>
+   <input data-field="Xavfsizlik">`;
+ }
+
+ if(type==="business"){
+  html=`
+   <label>Biznes nomi</label>
+   <input data-field="Biznes nomi">
+   <label>Budjet</label>
+   <input data-field="Budjet">
+   <label>Hudud</label>
+   <input data-field="Hudud">
+   <label>Yo‘nalish</label>
+   <input data-field="Yo‘nalish">
+   <label>Hamkorlar</label>
+   <input data-field="Hamkorlar">`;
+ }
+
+ if(type==="future"){
+  html=`
+   <label>Kelajak yo‘nalishi</label>
+   <select data-field="Yo‘nalish">
+    <option>2076-yil kelajak shaharlari</option>
+    <option>Robotlar</option>
+    <option>Uchar avtomobillar</option>
+    <option>Kosmik koloniyalar</option>
+    <option>Kelajak tibbiyoti</option>
+   </select>`;
+ }
+
+ $("labFields").innerHTML=html;
 }
+
 async function runLab(){
-const q=$("labInput").value.trim();if(!q)return;const type=labType,seq=labSeq,b=$("labRun"),out=$("labResult");b.disabled=true;out.textContent="AI tahlil qilmoqda...";
-const extra=[...$("labFields").querySelectorAll("input")].map(i=>i.dataset.label+": "+i.value).join("\n");
-const instructions={robotics:"Tinch maqsadli robot konsepsiyasi, xavfsizlik va texnik cheklovlar. Haqiqiy qurilma boshqarilmaydi.",business:"Professional biznes-reja yoki hamkorlik xati. Taxminlarni fakt deb ko‘rsatma.",future:"2076-yil konsepsiyasi. Ilmiy fakt, taxmin va fantastikani ajrat."};
-try{const j=await post(type==="script"?"/studio/script":"/labs/"+type,{prompt:[instructions[type]||"",extra,q].join("\n"),language:"uz"});if(seq!==labSeq)return;labAnswer=answer(j);render(out,labAnswer);sources(out,j)}catch(e){out.textContent="Xatolik: "+e.message}finally{b.disabled=false}}
-function initMap(){if(!window.L){$("issInfo").textContent="Xarita kutubxonasi yuklanmadi.";return}if(!map){map=L.map("map").setView([20,0],2);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map)}setTimeout(()=>map.invalidateSize(),200);updateISS();issTimer=setInterval(updateISS,10000)}
-async function updateISS(){if(issBusy)return;issBusy=true;try{const r=await request("/satellite/iss",{},30000),j=await r.json();if(j.success===false)throw Error(j.error);const lat=Number(j.latitude),lon=Number(j.longitude),alt=Number(j.altitude),speed=Number(j.velocity);if(![lat,lon,alt,speed].every(Number.isFinite)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error("Koordinatalar noto‘g‘ri.");issPosition=[lat,lon];if(map){if(marker)marker.setLatLng(issPosition);else marker=L.marker(issPosition,{icon:L.divIcon({html:"🛰️",className:"iss-icon",iconSize:[32,32]})}).addTo(map).bindPopup("ISS")} $("issInfo").textContent=`Kenglik: ${lat.toFixed(3)}°\nUzunlik: ${lon.toFixed(3)}°\nBalandlik: ${alt.toFixed(1)} km\nTezlik: ${speed.toFixed(0)} km/soat\nHolati: ${j.visibility||"Noma’lum"}\nManba: Where the ISS at`;}catch(e){$("issInfo").textContent=e.message}finally{issBusy=false}}
-function focusISS(){if(map&&issPosition)map.setView(issPosition,5)}
+ const q=$("labInput").value.trim();
+ if(!q)return;
+
+ const seq=labSeq;
+ const type=labType;
+
+ $("labRun").disabled=true;
+ $("labResult").textContent="AI tahlil qilmoqda...";
+
+ const fields=[...$("labFields").querySelectorAll("[data-field]")]
+  .map(e=>e.dataset.field+": "+e.value).join("\n");
+
+ const instructions={
+  robotics:"Tinch maqsadli robototexnika va xavfsizlikka e’tibor ber.",
+  future:"Ilmiy fakt, ehtimoliy kelajak va fantastikani ajrat.",
+  fantasy:"Fantastik tasvirlarni haqiqiy faktlardan ajrat.",
+  business:"Taxminlarni ko‘rsat, kafolatlanmagan daromad va’dalarini berma."
+ };
+
+ const prompt=[
+  instructions[type]||"Professional va aniq javob ber.",
+  fields,q
+ ].join("\n");
+
+ try{
+  const path=type==="script"?"/studio/script":"/labs/"+type;
+
+  const j=ensureSuccess(await post(path,await adaptJSON(path,{
+   prompt,language:"uz"
+  },{
+   message:prompt,topic:q
+  })));
+
+  if(seq!==labSeq)return;
+
+  render($("labResult"),answer(j)||JSON.stringify(j,null,2));
+
+  artifacts($("labResult"),j);
+  sources($("labResult"),j);
+
+ }catch(e){
+  if(seq===labSeq)$("labResult").textContent="Xatolik: "+e.message;
+ }finally{
+  if(seq===labSeq)$("labRun").disabled=false;
+ }
+}
+
+function initMap(){
+ if(!window.L){
+  $("issInfo").textContent="Xarita kutubxonasi yuklanmadi.";
+  return;
+ }
+
+ if(!map){
+  map=L.map("map").setView([20,0],2);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+   maxZoom:19,
+   attribution:"© OpenStreetMap contributors"
+  }).addTo(map);
+ }
+
+ setTimeout(()=>map.invalidateSize(),150);
+}
+
+async function updateISS(){
+ if(issBusy)return;
+ issBusy=true;
+
+ try{
+  const j=ensureSuccess(await request("/satellite/iss",{},30000));
+
+  const d=j.iss||j.data||j;
+
+  const lat=Number(d.latitude??d.lat??d.iss_position?.latitude);
+  const lon=Number(d.longitude??d.lon??d.iss_position?.longitude);
+
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||
+   Math.abs(lat)>90||Math.abs(lon)>180){
+   throw new Error("ISS koordinatalari olinmadi.");
+  }
+
+  issPosition=[lat,lon];
+
+  $("issInfo").textContent=
+   "ISS: "+lat.toFixed(4)+"°, "+lon.toFixed(4)+"° | "+
+   "Balandlik: "+(d.altitude??"—")+" km | "+
+   "Tezlik: "+(d.velocity??d.speed??"—")+" km/soat | "+
+   "Holat: "+(d.visibility??"—")+" | "+
+   new Date().toLocaleTimeString("uz-UZ");
+
+  if(map){
+   if(!marker){
+    marker=L.marker(issPosition,{
+     icon:L.divIcon({
+      html:"🛰️",
+      className:"",
+      iconSize:[35,35],
+      iconAnchor:[17,17]
+     })
+    }).addTo(map).bindPopup("International Space Station");
+
+    map.setView(issPosition,3);
+
+   }else marker.setLatLng(issPosition);
+  }
+
+ }catch(e){
+  $("issInfo").textContent="ISS: "+e.message;
+ }finally{
+  issBusy=false;
+ }
+}
+
+function focusISS(){
+ if(map&&issPosition){
+  map.setView(issPosition,4);
+ }
+}
+
 async function checkHealth(){
-$("status").textContent="● TEKSHIRILMOQDA";
-try{const r=await request("/health",{},120000),j=await r.json();if(j.status!=="online")throw Error("Server offline");
-$("status").textContent="● SERVER ONLINE";$("status").style.color="var(--green)";
-const i=j.intelligence||{},p=j.providers||{},s=j.studio||{},yes=x=>x?"FAOL / SOZLANGAN":"FAOL EMAS";
-$("health").textContent=["Backend: "+j.version,"Frontend: 20.0","Xizmatlar: "+j.services_count,"Professional rejim: "+yes(i.professional_mode),"Kontekst: "+yes(i.conversation_context),"Tarix limiti: "+(i.history_limit||"Noma’lum"),"Markdown: "+yes(i.markdown_answers),"Doimiy server xotirasi: "+yes(i.persistent_memory),"Rasm tahlili: "+yes(i.image_understanding),"Streaming: "+yes(i.streaming),...Object.entries(p).map(([k,v])=>k+": "+yes(v)),"Video sinovi: "+(s.video_verified?"TASDIQLANGAN":"AVTOMATIK TASDIQLANMAGAN"),"Jonli avatar: "+yes(s.live_avatar),"Lab sinxronizatsiyasi: "+yes(s.lip_sync),"","Sozlamalar holati. Har bir xizmat alohida sinov talab qiladi."].join("\n");
-}catch(e){$("status").textContent="● ALOQA XATOSI";$("status").style.color="var(--red)";$("health").textContent=e.message+"\nRender bepul serveri uyg‘onishi uchun vaqt kerak bo‘lishi mumkin."}}
-selectVoice("female");checkHealth();
-window.addEventListener("pagehide",()=>{stopAudio();releaseURLs();if(issTimer)clearInterval(issTimer);stream?.getTracks().forEach(t=>t.stop())});
+ $("serverStatus").textContent="● Tekshirilmoqda";
+ $("serverStatus").style.color="#ffda75";
+
+ try{
+  health=await request("/health",{},120000);
+
+  $("serverStatus").textContent="● ONLINE";
+  $("serverStatus").style.color="#50e6a5";
+
+  const out=$("healthInfo");
+  out.replaceChildren();
+
+  const rows=[
+   ["Backend",health.version||"—"],
+   ["Frontend","21.1"],
+   ["Xizmatlar",health.services_count??24],
+   ["AI modeli",health.models?.groq_chat||"—"],
+   ["Internet",health.models?.internet_search||"—"],
+   ...Object.entries(health.providers||{}),
+   ["Video tekshirilgan",health.studio?.video_verified],
+   ["Jonli avatar",health.studio?.live_avatar],
+   ["Lab sinxronizatsiyasi",health.studio?.lip_sync],
+   ["Doimiy xotira",health.intelligence?.persistent_memory]
+  ];
+
+  rows.forEach(([k,v])=>{
+   const row=document.createElement("div");
+   row.className="health-row";
+
+   const name=document.createElement("span");
+   name.textContent=k.replaceAll("_"," ");
+
+   const value=document.createElement("span");
+   value.className=v===true?"ok":v===false?"warn":"";
+   value.textContent=v===true?"✓ Faol":
+    v===false?"Sozlanmagan / yo‘q":String(v??"—");
+
+   row.append(name,value);
+   out.appendChild(row);
+  });
+
+  const note=document.createElement("p");
+  note.className="muted";
+  note.textContent="Provayder ulanganligi xizmat muvaffaqiyatli sinovdan o‘tganini anglatmaydi.";
+
+  out.appendChild(note);
+
+  renderServices();
+
+ }catch(e){
+  $("serverStatus").textContent="● ALOQA YO‘Q";
+  $("serverStatus").style.color="#ff657d";
+  $("healthInfo").textContent="Server: "+e.message+
+   ". Render serveri uyg‘onishi uchun vaqt kerak bo‘lishi mumkin.";
+ }
+}
+
+window.addEventListener("pagehide",()=>{
+ clearInterval(issTimer);
+ stopRecording();
+ stopAudio();
+
+ urls.forEach(u=>URL.revokeObjectURL(u));
+ urls.clear();
+});
+
+createStars();
+renderServices();
+restoreHistory();
+selectVoice("female");
+checkHealth();
+loadSchema();
+
 </script>
 </body>
 </html>
