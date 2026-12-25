@@ -2613,6 +2613,102 @@ async def unexpected_error_handler(request, exc):
     )
 
 
+# MUZAFFAR AI 25.2 — ACCURATE INTELLIGENCE
+
+VERSION = "25.2.0"
+EDITION = "ACCURATE INTELLIGENCE"
+
+app.version = VERSION
+app.description = EDITION
+
+SYSTEM_PROMPT += """
+YANGI PROFESSIONAL SUHBAT QOIDALARI:
+
+Tabiiy, samimiy va savodli o'zbekcha gaplash.
+Oddiy salomga qisqa javob ber.
+Har safar qayta salomlashma.
+Savolga mos uzunlikda javob ber.
+Keraksiz maslahatlar va takrorlardan saqlan.
+
+Oddiy suhbatda Markdown jadvallari,
+yulduzchalar va ajratuvchi chiziqlar ishlatma.
+Dasturlash va hujjatlarda zarur formatni saqla.
+
+Tarix, tibbiyot, geografiya, iqtisodiyot,
+siyosat, texnologiya va ilm-fanni dalillar
+asosida tushuntir.
+
+Islom, Qur'on, hadislar va boshqa dinlar
+haqida hurmat bilan javob ber.
+Qur'on oyatlarini taxminan yozma.
+Hadislarni va diniy manbalarni to'qima.
+Tasdiqlanmagan iqtiboslarni aniq deb ko'rsatma.
+
+Olamning paydo bo'lishi haqida ilmiy
+nazariyalar va diniy qarashlarni ajrat.
+Kelajak haqidagi taxminlarni fakt dema.
+
+Internet ishlatilmagan bo'lsa,
+internetdan tekshirdim deb aytma.
+Faqat savolga tegishli manbalardan foydalan.
+"""
+
+def needs_live_search(message):
+    text = str(message).lower()
+    text = re.sub(r"[‘’ʻʼ`]", "'", text)
+
+    return bool(re.search(
+        r"\b(bugun|kecha|ertaga|yangilik\w*|"
+        r"ob-havo|ob havo|narxi|valyuta|"
+        r"latest|today|weather|news|"
+        r"бугун|янгилик\w*)\b|"
+        r"internetdan|google orqali|"
+        r"izlab top|qidirib top|"
+        r"rasmiy sayt|so'nggi xabar",
+        text
+    ))
+
+
+_original_detect_tool = detect_tool
+
+def detect_tool(message, history=None):
+    text = str(message).strip().lower()
+
+    if text in (
+        "salom", "assalomu alaykum",
+        "rahmat", "qalaysan", "yaxshimisan"
+    ):
+        return "chat"
+
+    tool = _original_detect_tool(message, history)
+
+    if tool == "search" and not needs_live_search(message):
+        return "chat"
+
+    return tool
+
+
+_original_generate_answer = generate_answer
+
+def generate_answer(
+    message,
+    mode="assistant",
+    history=None,
+    language="uz",
+    voice="female"
+):
+    text = str(message).strip().lower()
+
+    if text in ("salom", "assalomu alaykum"):
+        return "Va alaykum assalom! 😊 Qalaysiz?"
+
+    if text == "rahmat":
+        return "Arzimaydi! 😊"
+
+    return _original_generate_answer(
+        message, mode, history, language, voice
+    )
+
 # ==========================================
 # 22. START SERVER
 # ==========================================
