@@ -228,7 +228,7 @@ async function playLiveVoice(text){
         },
         body:JSON.stringify({
           text:cleanAnswer(text),
-          voice:voice
+          voice:selectedAssistant,
         })
       });
 
