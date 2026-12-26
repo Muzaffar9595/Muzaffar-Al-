@@ -113,5 +113,493 @@ function initEarth(){const host=$('earth3d');if(!host||earthInitialized)return;i
 checkServer();loadAvatars();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="initEarth()" onerror="initEarth()"></script>
+ 
+<style>
+.msg.ai .answer-body{
+  color:#e5f5ff;
+  font-size:15px;
+  line-height:1.8;
+}
+.answer-heading{
+  color:#54e7ff;
+  font-weight:800;
+  margin:12px 0 5px;
+}
+.answer-tools,.media-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+.answer-tools button,.media-tools button{
+  font-size:12px;
+  padding:8px 11px;
+}
+.emoji-panel{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:12px;
+  background:#10254a;
+}
+.emoji-panel button{
+  font-size:24px;
+  padding:6px;
+}
+#fullImageView{
+  position:fixed;
+  inset:0;
+  background:#000f;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+#fullImageView img{
+  max-width:100%;
+  max-height:80vh;
+  object-fit:contain;
+}
+#fullImageView button{
+  margin:10px;
+}
+.avatar.speaking{
+  animation:liveSpeaking .7s infinite alternate;
+}
+@keyframes liveSpeaking{
+  from{box-shadow:0 0 5px #54e7ff}
+  to{box-shadow:0 0 28px #54e7ff;
+  transform:scale(1.08)}
+}
+</style>
+
+<script>
+/* MUZAFFAR AI 25.4 LIVE INTELLIGENCE */
+
+let liveVoice=true;
+let activeAudio=null;
+let activeAudioUrl=null;
+let chatBusy=false;
+
+document.title=
+'MUZAFFAR AI 25.4 | Live Intelligence';
+
+document.querySelector('.brand strong')
+.textContent='MUZAFFAR AI 25.4';
+
+function cleanAnswer(value){
+  return String(value??'')
+  .replace(/\*\*/g,'')
+  .replace(/__/g,'')
+  .replace(/^#{1,6}\s*/gm,'')
+  .replace(/^\s*[-*_]{3,}\s*$/gm,'')
+  .replace(/^\s*[-*]\s+/gm,'')
+  .trim();
+}
+
+function stopLiveVoice(){
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio=null;
+  }
+  if(activeAudioUrl){
+    URL.revokeObjectURL(activeAudioUrl);
+    activeAudioUrl=null;
+  }
+  document.querySelectorAll('.speaking')
+  .forEach(x=>x.classList.remove('speaking'));
+}
+
+async function playLiveVoice(text){
+  stopLiveVoice();
+
+  const assistant=selectedAssistant;
+  const voice=assistant==='Madina'
+    ?'female':'male';
+
+  try{
+    const response=await fetch(
+      API_BASE+API.speak,{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+          text:cleanAnswer(text),
+          voice:voice
+        })
+      });
+
+    if(!response.ok){
+      throw new Error('Ovoz serveri: '+response.status);
+    }
+
+    const blob=await response.blob();
+    activeAudioUrl=URL.createObjectURL(blob);
+    activeAudio=new Audio(activeAudioUrl);
+
+    const avatar=$(assistant==='Madina'
+      ?'madinaAvatar':'sardorAvatar');
+
+    avatar.classList.add('speaking');
+
+    activeAudio.onended=stopLiveVoice;
+    activeAudio.onerror=stopLiveVoice;
+
+    await activeAudio.play();
+
+  }catch(e){
+    stopLiveVoice();
+    $('chatState').textContent=
+      'Ovoz ijro etilmadi';
+    console.error(e);
+  }
+}
+
+function makeButton(label,action){
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=action;
+  return b;
+}
+
+function professionalMessage(answer){
+  const box=addMessage('');
+  const body=box.lastElementChild;
+
+  body.className='answer-body';
+
+  String(answer).split('\n').forEach(line=>{
+    const div=document.createElement('div');
+
+    if(/^#{1,6}\s|^\*\*.+\*\*$/.test(line)){
+      div.className='answer-heading';
+    }
+
+    div.textContent=cleanAnswer(line);
+    if(div.textContent){
+      body.appendChild(div);
+    }
+  });
+
+  const tools=document.createElement('div');
+  tools.className='answer-tools';
+
+  tools.append(
+    makeButton('📋 Nusxa',async()=>{
+      try{
+        await navigator.clipboard.writeText(
+          cleanAnswer(answer)
+        );
+      }catch(e){
+        alert('Nusxalash imkoni bo‘lmadi.');
+      }
+    }),
+    makeButton('🔊 Tinglash',()=>{
+      playLiveVoice(answer);
+    }),
+    makeButton('⏹ To‘xtatish',stopLiveVoice),
+    makeButton('📤 Ulashish',async()=>{
+      try{
+        if(navigator.share){
+          await navigator.share({
+            text:cleanAnswer(answer)
+          });
+        }else{
+          await navigator.clipboard.writeText(
+            cleanAnswer(answer)
+          );
+          alert('Matn nusxalandi.');
+        }
+      }catch(e){
+        if(e.name!=='AbortError'){
+          alert('Ulashish imkoni bo‘lmadi.');
+        }
+      }
+    })
+  );
+
+  box.appendChild(tools);
+  $('messages').scrollTop=
+    $('messages').scrollHeight;
+}
+
+sendChat=async function(){
+  const input=$('chatInput');
+  const message=input.value.trim();
+
+  if(!message||chatBusy)return;
+
+  chatBusy=true;
+  input.value='';
+  addMessage(message,'user');
+
+  $('sendBtn').disabled=true;
+  $('chatState').textContent='AI fikrlamoqda...';
+
+  const pending=addMessage(
+    '🧠 Javob tayyorlanmoqda...'
+  );
+
+  const voice=selectedAssistant==='Madina'
+    ?'female':'male';
+
+  try{
+    const payload={
+      message:message,
+      language:'uz',
+      mode:'professional',
+      voice:voice,
+      history:history.slice(-30),
+      internet:true,
+      auto_tools:false
+    };
+
+    const data=await apiFetch(API.chat,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify(payload)
+    });
+
+    const answer=typeof data==='string'
+      ?data
+      :data.answer||
+       data.reply||
+       data.response||
+       data.text||
+       data.message;
+
+    if(typeof answer!=='string'||!answer.trim()){
+      throw new Error(
+        'Server matnli javob qaytarmadi'
+      );
+    }
+
+    pending.remove();
+
+    professionalMessage(answer);
+
+    history.push(
+      {role:'user',content:message},
+      {role:'assistant',content:answer}
+    );
+
+    history=history.slice(-40);
+
+    if(data.attachment){
+      handleAttachment(data.attachment);
+    }
+
+    if(liveVoice){
+      playLiveVoice(answer);
+    }
+
+  }catch(e){
+    pending.remove();
+    addMessage(
+      '⚠️ Server javobida xatolik: '+e.message
+    );
+    input.value=message;
+  }finally{
+    chatBusy=false;
+    $('sendBtn').disabled=false;
+    $('chatState').textContent='Tayyor';
+  }
+};
+
+const emojiPanel=document.createElement('div');
+emojiPanel.className='emoji-panel hidden';
+
+[
+ '😊','😂','❤️','👍','🔥','🚀',
+ '🌍','🤖','✨','🎉','😎','🤔',
+ '👏','💡','🌟','💙','🙏','😇',
+ '😢','😍','🧠','🎯','💯','👋'
+].forEach(emoji=>{
+  emojiPanel.appendChild(
+    makeButton(emoji,()=>{
+      $('chatInput').value+=emoji;
+      $('chatInput').focus();
+    })
+  );
+});
+
+const chatInputBox=
+document.querySelector('.chat-input');
+
+chatInputBox.before(emojiPanel);
+
+chatInputBox.append(
+  makeButton('😊',()=>{
+    emojiPanel.classList.toggle('hidden');
+  }),
+  makeButton('🔊',()=>{
+    liveVoice=!liveVoice;
+    if(!liveVoice)stopLiveVoice();
+    $('chatState').textContent=liveVoice
+      ?'Jonli ovoz yoqildi'
+      :'Jonli ovoz o‘chirildi';
+  }),
+  makeButton('⏹',stopLiveVoice)
+);
+
+function showFullImage(url){
+  const overlay=document.createElement('div');
+  overlay.id='fullImageView';
+
+  const image=document.createElement('img');
+  image.src=url;
+
+  overlay.append(
+    image,
+    makeButton('✕ Yopish',()=>{
+      overlay.remove();
+    })
+  );
+
+  document.body.appendChild(overlay);
+}
+
+async function downloadMedia(url,name){
+  try{
+    const response=await fetch(url);
+    if(!response.ok)throw new Error(
+      'Fayl olinmadi'
+    );
+    downloadBlob(await response.blob(),name);
+  }catch(e){
+    alert('Yuklab olishda xatolik: '+e.message);
+  }
+}
+
+async function shareMedia(url,name){
+  try{
+    const response=await fetch(url);
+    if(!response.ok)throw new Error(
+      'Fayl olinmadi'
+    );
+
+    const blob=await response.blob();
+    const file=new File([blob],name,{
+      type:blob.type
+    });
+
+    if(navigator.share&&navigator.canShare&&
+       navigator.canShare({files:[file]})){
+      await navigator.share({
+        files:[file],
+        title:'MUZAFFAR AI'
+      });
+    }else{
+      downloadBlob(blob,name);
+      alert(
+        'Fayl yuklandi. Uni telefon orqali ulashing.'
+      );
+    }
+  }catch(e){
+    if(e.name!=='AbortError'){
+      alert('Ulashishda xatolik: '+e.message);
+    }
+  }
+}
+
+const originalGenerateImage=generateImage;
+
+generateImage=async function(){
+  lastImageUrl='';
+
+  const old=$('imageExtraTools');
+  if(old)old.remove();
+
+  await originalGenerateImage();
+
+  const image=$('generatedImage');
+
+  if(!image||!lastImageUrl)return;
+
+  const url=lastImageUrl;
+  const tools=document.createElement('div');
+
+  tools.id='imageExtraTools';
+  tools.className='media-tools';
+
+  image.style.cursor='zoom-in';
+  image.onclick=()=>showFullImage(url);
+
+  tools.append(
+    makeButton('⛶ To‘liq ekran',()=>{
+      showFullImage(url);
+    }),
+    makeButton('⬇ Rasmni yuklash',()=>{
+      downloadMedia(url,'muzaffar-ai.png');
+    }),
+    makeButton('📤 Ulashish',()=>{
+      shareMedia(url,'muzaffar-ai.png');
+    })
+  );
+
+  image.after(tools);
+
+  if($('imageDownload')){
+    $('imageDownload').style.display='none';
+  }
+};
+
+const originalGenerateVideo=generateVideo;
+
+generateVideo=async function(){
+  const old=$('videoExtraTools');
+  if(old)old.remove();
+
+  const player=$('videoPlayer');
+
+  if(player){
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    player.style.display='none';
+  }
+
+  await originalGenerateVideo();
+
+  const video=$('videoPlayer');
+
+  if(!video||
+     !video.getAttribute('src')||
+     video.style.display==='none')return;
+
+  const url=video.src;
+  const tools=document.createElement('div');
+
+  tools.id='videoExtraTools';
+  tools.className='media-tools';
+
+  tools.append(
+    makeButton('⬇ Videoni yuklash',()=>{
+      downloadMedia(url,'muzaffar-ai-video.mp4');
+    }),
+    makeButton('📤 Videoni ulashish',()=>{
+      shareMedia(url,'muzaffar-ai-video.mp4');
+    }),
+    makeButton('⛶ To‘liq ekran',()=>{
+      if(video.requestFullscreen){
+        video.requestFullscreen().catch(()=>{
+          alert('Video ekranini ochib bo‘lmadi.');
+        });
+      }else if(video.webkitEnterFullscreen){
+        video.webkitEnterFullscreen();
+      }
+    })
+  );
+
+  video.after(tools);
+};
+
+</script>
+
 </body>
 </html>
